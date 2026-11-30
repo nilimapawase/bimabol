@@ -36,6 +36,20 @@ npm run preview
 
 Open that link on Android Chrome, allow the microphone, and add to Home screen.
 
+## Environment variables and API keys
+
+None. Do not create a `.env` file. `.env.example` only explains that there is no key.
+
+| Name | Required | Purpose |
+|------|----------|---------|
+| — | — | No API key, no database password, no speech-vendor key |
+
+Web Speech, when the browser supports it, sends audio to the browser vendor. That is not a key you put in this repo. If speech is unavailable, the gold microphone shows that, and the same steps still have large buttons.
+
+## What is new in Round 2
+
+From the Round 1 starter: speech hooks, the step flow, and the basic parser. Written for Round 2: SQLite API, phone database when that API is absent, the 72-hour clock, hash-chained log, case screen, evidence, export, operator profiles, Docker Compose, and CI.
+
 ## Docker (production build in a container)
 
 ```bash
@@ -115,7 +129,7 @@ npm run e2e
 
 ## Privacy
 
-Records stay in IndexedDB on the phone. No login, no cloud copy of farmer records. See [SECURITY.md](SECURITY.md).
+With `docker compose`, cases are rows in SQLite on your machine. On the public HTTPS site, the same screens store the case in the phone's own database. No login, no Aadhaar, no GPS, no bank account number, no stored audio. See [SECURITY.md](SECURITY.md).
 
 ## License
 

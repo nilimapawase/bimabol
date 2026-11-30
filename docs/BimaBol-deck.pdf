@@ -1,0 +1,92 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+2 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+3 0 obj
+<< /Length 2209 >>
+stream
+BT
+/F2 18 Tf
+50 760 Td
+(BimaBol \(72 hours\) pitch deck) Tj
+/F2 13 Tf
+1 0 0 1 50 724 Tm
+(Problem and solution) Tj
+/F1 11 Tf
+1 0 0 1 50 704 Tm
+(Under PMFBY, farmers must report localised crop loss within 72 hours. Late intimation is) Tj
+1 0 0 1 50 689 Tm
+(a common rejection reason. BimaBol is a Marathi-first voice app: speak the loss, confirm) Tj
+1 0 0 1 50 674 Tm
+(a record, see a conservative 72-hour clock, get the words for helpline 14447, save the) Tj
+1 0 0 1 50 659 Tm
+(SMS ticket, and keep evidence on the phone. It does not file claims.) Tj
+/F2 13 Tf
+1 0 0 1 50 628 Tm
+(Who it is for and how many) Tj
+/F1 11 Tf
+1 0 0 1 50 608 Tm
+(Insured smallholders in Maharashtra, family members, and service-centre operators. Press) Tj
+1 0 0 1 50 593 Tm
+(reports put unseasonal rain and hail at about 204,835 hectares across 29 districts \(14) Tj
+1 0 0 1 50 578 Tm
+(March to 2 April 2026\) and 61,004 hectares across 27 districts in May and June 2026. Not) Tj
+1 0 0 1 50 563 Tm
+(all of that land was insured. There is no count of farmers who miss the 72-hour window.) Tj
+1 0 0 1 50 548 Tm
+(No pilot users yet. The figures below are targets, not results.) Tj
+/F2 13 Tf
+1 0 0 1 50 517 Tm
+(What it depends on, and if it gets costly or stops) Tj
+/F1 11 Tf
+1 0 0 1 50 497 Tm
+(No paid API and no login. Hosting is a static site plus an optional local SQLite API, so) Tj
+1 0 0 1 50 482 Tm
+(cost per user stays near zero. Web Speech needs a network because the browser vendor) Tj
+1 0 0 1 50 467 Tm
+(recognises speech. If speech fails, large buttons still complete the steps. Helpline) Tj
+1 0 0 1 50 452 Tm
+(numbers and rules can change. 14447, the Crop Insurance App, the bank, and the) Tj
+1 0 0 1 50 437 Tm
+(agriculture office remain the official route.) Tj
+/F2 13 Tf
+1 0 0 1 50 406 Tm
+(Launch plan) Tj
+/F1 11 Tf
+1 0 0 1 50 386 Tm
+(Time the same steps with 5 to 10 farmers first. A later pilot target is about 30 insured) Tj
+1 0 0 1 50 371 Tm
+(farmers in one district, helped by family or a service centre: at least 24 save a 14447) Tj
+1 0 0 1 50 356 Tm
+(ticket within 24 hours of speaking, and at least 27 confirmed records contain crop,) Tj
+1 0 0 1 50 341 Tm
+(village, loss, and time. No farmer has used it yet.) Tj
+ET
+endstream
+endobj
+4 0 obj
+<< /Type /Page /Parent 5 0 R /MediaBox [0 0 612 792] /Contents 3 0 R /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> >>
+endobj
+5 0 obj
+<< /Type /Pages /Kids [4 0 R] /Count 1 >>
+endobj
+6 0 obj
+<< /Type /Catalog /Pages 5 0 R >>
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000079 00000 n 
+0000000154 00000 n 
+0000002415 00000 n 
+0000002551 00000 n 
+0000002608 00000 n 
+trailer
+<< /Size 7 /Root 6 0 R >>
+startxref
+2657
+%%EOF
