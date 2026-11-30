@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { SpeechLang } from './useSpeech'
 
-const FAILURE_ERRORS = new Set(['no-speech', 'network', 'audio-capture'])
+const FAILURE_ERRORS = new Set(['network', 'audio-capture'])
 
 function getRecognitionCtor():
   | (new () => SpeechRecognition)
@@ -27,19 +27,29 @@ export function useRecognition(lang: SpeechLang) {
   const [supported, setSupported] = useState(true)
   const [lastNoise, setLastNoise] = useState(false)
   const recRef = useRef<SpeechRecognition | null>(null)
+  const langRef = useRef(lang)
+  const genRef = useRef(0)
+  const keepRef = useRef(false)
+  langRef.current = lang
 
   useEffect(() => {
     setSupported(!!getRecognitionCtor())
   }, [])
 
   useEffect(() => {
-    if (recRef.current) {
-      recRef.current.lang = lang
-    }
+    if (recRef.current) recRef.current.lang = lang
   }, [lang])
 
   const stop = useCallback(() => {
-    recRef.current?.stop()
+    keepRef.current = false
+    genRef.current += 1
+    const rec = recRef.current
+    recRef.current = null
+    try {
+      rec?.abort()
+    } catch {
+      /* already ended */
+    }
     setListening(false)
   }, [])
 
@@ -49,48 +59,86 @@ export function useRecognition(lang: SpeechLang) {
       setSupported(false)
       return
     }
-    const listenLang = overrideLang ?? lang
-    recRef.current?.abort()
+    const mine = ++genRef.current
+    keepRef.current = true
+    const previous = recRef.current
+    recRef.current = null
+    try {
+      previous?.abort()
+    } catch {
+      /* already ended */
+    }
+
     const rec = new Ctor()
     rec.continuous = true
     rec.interimResults = true
-    rec.lang = listenLang
+    rec.lang = overrideLang ?? langRef.current
     rec.maxAlternatives = 1
+    let finalText = ''
 
-    rec.onstart = () => setListening(true)
-    rec.onend = () => setListening(false)
+    rec.onstart = () => {
+      if (mine !== genRef.current) return
+      setListening(true)
+    }
     rec.onresult = (event: SpeechRecognitionEvent) => {
+      if (mine !== genRef.current) return
       let text = ''
       let conf = 0
+      let isFinal = false
       for (let i = event.resultIndex; i < event.results.length; i++) {
         const result = event.results[i]!
         text += result[0]!.transcript
-        if (result.isFinal) conf = result[0]!.confidence
+        if (result.isFinal) {
+          isFinal = true
+          conf = result[0]!.confidence
+        }
       }
       setTranscript(text)
       if (conf > 0) setConfidence(conf)
+      if (isFinal && text.trim()) finalText = text.trim()
     }
     rec.onerror = (event: SpeechRecognitionErrorEvent) => {
-      const code = event.error as RecognitionFailureReason
-      if (code === 'not-allowed') {
+      if (mine !== genRef.current) return
+      if (event.error === 'aborted' || event.error === 'no-speech') return
+      if (event.error === 'not-allowed') {
+        keepRef.current = false
         setPermissionDenied(true)
         setFailureCount((c) => c + 1)
-      } else if (FAILURE_ERRORS.has(event.error)) {
-        setFailureCount((c) => c + 1)
+        setListening(false)
+        return
       }
-      if (event.error === 'audio-capture') {
-        setLastNoise(true)
+      if (event.error === 'audio-capture') setLastNoise(true)
+      if (event.error === 'network') return
+      if (FAILURE_ERRORS.has(event.error)) setFailureCount((c) => c + 1)
+    }
+    rec.onend = () => {
+      if (mine !== genRef.current) return
+      if (finalText) {
+        keepRef.current = false
+        setListening(false)
+        return
       }
-      setListening(false)
+      if (!keepRef.current) {
+        setListening(false)
+        return
+      }
+      window.setTimeout(() => {
+        if (mine !== genRef.current || !keepRef.current) return
+        try {
+          rec.start()
+        } catch {
+          /* start while already running */
+        }
+      }, 400)
     }
 
     recRef.current = rec
     try {
       rec.start()
     } catch {
-      setListening(false)
+      if (mine === genRef.current) setListening(false)
     }
-  }, [lang])
+  }, [])
 
   const toggle = useCallback(() => {
     if (listening) stop()

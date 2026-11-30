@@ -14,7 +14,7 @@
 
 | Viewport | Flow | Notes |
 |----------|------|--------|
-| 360×740 | Home → report type fallback → case → 14447 link → delete | Confirm mic denial shows the typed field after two failures |
+| 360×740 | Home → tap mic, it stays listening → report by voice → case → 14447 link → delete | Type box stays hidden unless the mic permission is blocked |
 | 1280×800 | Same plus FAQ, time receipt, print | Reference banner when API is up; phone copy when it is not |
 
 ## Cycle 3 (full-version branch, 2026-11-30)

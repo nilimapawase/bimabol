@@ -17,7 +17,7 @@ Status: **Done** | **Partial** | **Missing**
 | R11 | Operator profiles | `HomePage`, `database.ensureDemoProfiles` | Done | Manual |
 | R12 | Demo 10+10+5 parser box | `DemoPage`, `demoReportSentences.ts` | Done | Manual |
 | R13 | Voice: beep, 8s, conf 0.6/0.35, latin retry | `VoiceMic.tsx`, `useRecognition.ts` | Done | Manual |
-| R14 | Typed fallback after 2 failures / offline | `VoiceMic.tsx` | Done | e2e + manual |
+| R14 | Voice stays listening after one tap. Type box only if speech API is missing or mic permission is blocked | `VoiceMic.tsx`, `useRecognition.ts` | Done | Manual |
 | R15 | Global mic dock all screens | `Shell.tsx`, `voiceSession.tsx` | Done | e2e |
 | R16 | docker compose on port 8080, no keys | `Dockerfile`, `docker-compose.yml` | Done | CI workflow |
 | R17 | Security headers CSP | `nginx/nginx.conf`, `vercel.json` | Done | curl in CI |

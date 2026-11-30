@@ -192,8 +192,8 @@ D:\voice-kit\
 - **≥ 400 ms** → hold-to-talk; release stops.
 - `contextmenu` prevented on mic (no long-press menu).
 - Live **transcript**; **confidence** shows **`unknown`** when `0` or missing (per final build prompt).
-- Failures on **`no-speech`**, **`network`**, **`audio-capture`** increment counter; after **2**, typed field for **current step only**; counter reset on **step change**.
-- Permission denied → typed field + message; unsupported browser → typed path.
+- A tap starts listening and the session stays up. Silence and an aborted restart are not failures. The mic does not drop just because a second start replaced the first.
+- Permission denied or no speech API → one typed field. Otherwise the keyboard stays hidden.
 
 ### Privacy
 

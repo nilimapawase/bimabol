@@ -17,10 +17,16 @@ Use HTTPS (Vercel) or `localhost`. Allow microphone when prompted.
 - [ ] Ticket: speak or type 4–30 chars; character confirm; saved
 - [ ] Evidence ticks; one photo; integrity **नोंद अखंड आहे ✓**
 
+## Microphone
+
+- [ ] Tap **माइक** once. The label switches to **बंद** and stays there while you speak. It must not flip back to **माइक** on its own.
+- [ ] No **हे उत्तर टाइप करा** box on Home, Report, Demo, or About while the mic is allowed.
+- [ ] After a phrase, the next prompt is spoken and the mic listens again.
+
 ## Fallbacks
 
-- [ ] Airplane mode: offline banner; clock still runs; type the step (speech needs a network)
-- [ ] Two failed recognitions, or no microphone: a typed field appears for that step
+- [ ] Airplane mode: offline banner; clock still runs. Speech needs a network, so tap the mic again when you are back online.
+- [ ] Browser with no speech API, or microphone permission blocked: one typed field for that step.
 - [ ] Every screen shows the gold microphone dock and **14447** plus **Delete everything** (English) / **सर्व काढून टाका**
 
 ## Operator

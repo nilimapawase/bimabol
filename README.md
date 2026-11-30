@@ -4,7 +4,7 @@ Marathi voice assistant for the first hours after hail, flood, or a similar loca
 
 The farmer speaks. BimaBol turns that into a record (crop, village, loss, time), reads it back, starts a conservative clock, reads the words for helpline **14447**, saves the SMS ticket, and keeps evidence on the phone. It does not file a claim, predict a payout, or replace 14447, the Crop Insurance App, the bank, or the agriculture office.
 
-Speaking and listening complete every step. After two failed recognitions, offline use, or no mic, a typed fallback appears for that step. A gold microphone stays on every screen.
+Speaking and listening complete every step. Tap the gold microphone once. It stays on while you speak, including after you lift your finger, until a phrase is heard or you tap it again. The keyboard stays hidden. A type box appears only when this browser has no speech API or the microphone permission is blocked.
 
 ## 72-hour clock (where to see it)
 

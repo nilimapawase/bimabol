@@ -39,58 +39,36 @@ export function VoiceMic({ lang, prompt, onHeard }: Props) {
   const [waiting, setWaiting] = useState(false)
   const [pending, setPending] = useState('')
   const [typed, setTyped] = useState('')
-  const [misses, setMisses] = useState(0)
-  const [online, setOnline] = useState(() => navigator.onLine)
   const heard = useRef(onHeard)
   const prev = useRef(false)
-  const holdTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
-  const holdMode = useRef(false)
   const sttRetry = useRef<0 | 1 | 2>(0)
+  const armed = useRef(false)
   heard.current = onHeard
-
-  const clearHold = () => {
-    if (holdTimer.current) clearTimeout(holdTimer.current)
-    holdTimer.current = null
-  }
-
-  useEffect(() => {
-    const on = () => setOnline(true)
-    const off = () => setOnline(false)
-    window.addEventListener('online', on)
-    window.addEventListener('offline', off)
-    return () => {
-      window.removeEventListener('online', on)
-      window.removeEventListener('offline', off)
-    }
-  }, [])
 
   useEffect(() => {
     if (!rec.listening) {
       setWaiting(false)
       return
     }
-    const id = window.setTimeout(() => {
-      setWaiting(true)
-      speak(t(lang, 'stillListening'))
-    }, 8000)
+    const id = window.setTimeout(() => setWaiting(true), 8000)
     return () => window.clearTimeout(id)
-  }, [rec.listening, lang, speak])
+  }, [rec.listening])
 
   const startListen = useRef(rec.start)
   startListen.current = rec.start
 
   useEffect(() => {
     if (privacy) return
-    let started = false
-    const begin = () => {
-      if (started) return
-      started = true
-      beep()
-      startListen.current()
-    }
-    speak(prompt, { onend: begin })
+    let cancel = false
+    speak(prompt, {
+      onend: () => {
+        if (cancel || !armed.current) return
+        beep()
+        startListen.current()
+      },
+    })
     return () => {
-      started = true
+      cancel = true
     }
   }, [prompt, privacy, speak])
 
@@ -124,30 +102,28 @@ export function VoiceMic({ lang, prompt, onHeard }: Props) {
       if (text) {
         const cmd = voiceCommand(text)
         if (cmd === 'stop') {
+          armed.current = false
           rec.clearTranscript()
           return
         }
         if (cmd === 'slow') {
-          speak(prompt, { rate: 0.65 })
+          speak(prompt, { rate: 0.65, onend: () => startListen.current() })
           rec.clearTranscript()
           return
         }
         if (parseConfirmIntent(text) === 'repeat') {
-          speak(prompt)
+          speak(prompt, { onend: () => startListen.current() })
           rec.clearTranscript()
           return
         }
         if (pending && parseConfirmIntent(text) === 'yes') {
           heard.current(pending)
           setPending('')
-          setMisses(0)
         } else if (pending && parseConfirmIntent(text) === 'no') {
           setPending('')
-          setMisses((n) => n + 1)
-          speak(t(lang, 'lowConf'))
+          speak(t(lang, 'lowConf'), { onend: () => startListen.current() })
         } else if (conf !== null && conf > 0 && conf < 0.35) {
-          setMisses((n) => n + 1)
-          speak(t(lang, 'lowConf'))
+          speak(t(lang, 'lowConf'), { onend: () => startListen.current() })
         } else if (conf !== null && conf > 0 && conf < 0.6) {
           setPending(text)
           speak(`${t(lang, 'heard')}: ${text}. ${t(lang, 'right')}`)
@@ -172,46 +148,16 @@ export function VoiceMic({ lang, prompt, onHeard }: Props) {
         aria-label={rec.listening ? t(lang, 'micStop') : t(lang, 'micStart')}
         onClick={() => {
           if (privacy || !rec.supported) return
-          if (holdMode.current) {
-            holdMode.current = false
-            return
-          }
           if (!rec.listening) {
+            armed.current = true
             beep()
             rec.start()
-          } else rec.stop()
-        }}
-        onPointerDown={(e) => {
-          if (privacy || !rec.supported) return
-          holdMode.current = false
-          clearHold()
-          holdTimer.current = setTimeout(() => {
-            holdMode.current = true
-            if (!rec.listening) {
-              beep()
-              rec.start()
-            }
-          }, 400)
-          try {
-            e.currentTarget.setPointerCapture(e.pointerId)
-          } catch {
-            /* synthetic clicks may not capture */
+          } else {
+            armed.current = false
+            rec.stop()
           }
         }}
-        onPointerUp={(e) => {
-          clearHold()
-          if (holdMode.current) rec.stop()
-          try {
-            e.currentTarget.releasePointerCapture(e.pointerId)
-          } catch {
-            /* already released */
-          }
-        }}
-        onPointerCancel={() => {
-          clearHold()
-          if (holdMode.current) rec.stop()
-          holdMode.current = false
-        }}
+        onContextMenu={(e) => e.preventDefault()}
       >
         {rec.listening ? t(lang, 'micStop') : t(lang, 'micStart')}
       </button>
@@ -221,7 +167,7 @@ export function VoiceMic({ lang, prompt, onHeard }: Props) {
         </p>
       )}
       {waiting && <p className="text-center">{t(lang, 'stillListening')}</p>}
-      {(!online || !rec.supported || rec.permissionDenied || rec.failureCount + misses >= 2) && (
+      {(!rec.supported || rec.permissionDenied) && (
         <form
           className="flex flex-col gap-2"
           onSubmit={(e) => {
@@ -230,7 +176,6 @@ export function VoiceMic({ lang, prompt, onHeard }: Props) {
             if (!value) return
             heard.current(value)
             setTyped('')
-            setMisses(0)
           }}
         >
           <label className="text-sm" htmlFor="field-type">

@@ -17,7 +17,7 @@ BimaBol speaks with the farmer, builds a confirmed record, runs a conservative *
 | Topic | Side A | Side B | Plan assumption |
 |-------|--------|--------|-----------------|
 | Farmer data location | Older README / hackathon notes: SQLite CRUD | round1 L23, SPEC HR4: no cloud copy | **Resolved in code:** `src/db/database.ts` → `phoneStore` only; server `store: reference` |
-| Typing fallback | `docs/QA_REPORT.md` cycle 2: typing removed | SPEC L22, round1 L37–38 | **Current:** `VoiceMic.tsx` L224–248 after offline or 2 failures; README L7 agrees |
+| Typing fallback | `docs/QA_REPORT.md` cycle 2: typing removed | SPEC L22, round1 L37–38 | **Current:** voice is the path. The type box is only for a missing speech API or a blocked microphone (`VoiceMic.tsx`). A tap keeps the mic on (`useRecognition.ts`). |
 | “No backend” | `docs/DECK.md` L13 | Reference API + anchors | **DECK stale** — thin reference API is in scope |
 | Ports | `docker-compose.yml` `${BIMABOL_PORT:-8080}:8080`; CI may use 9091 | SPEC HR1 mentions 9091; QA cycle 2 “8080” | Document **8080 default host**, **8787 API**, override `BIMABOL_PORT` |
 | Demo seed | Auto-seed on first open (old) | Explicit demo control | **Done:** `phoneStore.createDemoProfile` + Home `demoCreate` (`HomePage.tsx` L125) |
@@ -49,7 +49,7 @@ Status: **Done** | **Partial** | **Missing**. Evidence uses `file:symbol` or pat
 | P-L36 | Step 10 Evidence + share/print record | Done | `CasePage.tsx`, `PrintPage.tsx`, `photo.ts` |
 | P-L38 | Safety copy on home/clock/script/log | Done | `SafetyBanner.tsx`, `copy.ts` |
 | P-L39 | Widespread / wildlife / paddy: ask 14447 | Partial | `reportParser.ts` `flagsSpecialLoss`; `i18n.ts:specialRules` |
-| P-L40 | Noise, mixed speech, offline typing, demo sentences | Partial | Parser tests 25 sentences; **typing** in `VoiceMic.tsx` L224–248; demo on `/demo` |
+| P-L40 | Noise, mixed speech, offline, demo sentences | Partial | Parser tests 25 sentences; mic stays on after a tap; type box only if speech is missing or blocked; demo on `/demo` |
 
 ### 3B. `docs/SPEC.md`
 
