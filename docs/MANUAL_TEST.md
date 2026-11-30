@@ -19,8 +19,9 @@ Use HTTPS (Vercel) or `localhost`. Allow microphone when prompted.
 
 ## Fallbacks
 
-- [ ] Airplane mode: offline banner; clock still runs; microphone is the only input
-- [ ] Every screen shows the gold microphone dock (no typing field)
+- [ ] Airplane mode: offline banner; clock still runs; type the step (speech needs a network)
+- [ ] Two failed recognitions, or no microphone: a typed field appears for that step
+- [ ] Every screen shows the gold microphone dock and **14447** plus **Delete everything** (English) / **सर्व काढून टाका**
 
 ## Operator
 
@@ -34,4 +35,4 @@ cd bimabol
 docker compose up --build
 ```
 
-Open **http://localhost:9091** — main screen, no `.env`. Do not use port 8080; that port is Oracle on this PC.
+With no `.env`, open **http://localhost:8080**. On this PC Oracle already owns `127.0.0.1:8080`, so a git-ignored `.env` with `BIMABOL_PORT=9091` is the local override. CI curls port 8080.
