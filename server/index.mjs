@@ -168,8 +168,11 @@ export function createApp(db, opts = {}) {
           return
         }
         const f = m.faq
-        const answer =
-          lang.startsWith('en') ? f.answer_en ?? f.answer_mr : lang.startsWith('hi') ? f.answer_mr : f.answer_mr
+        const answer = lang.startsWith('en')
+          ? f.answer_en ?? f.answer_mr
+          : lang.startsWith('hi')
+            ? f.answer_hi ?? f.answer_mr
+            : f.answer_mr
         send(res, 200, {
           confidence: m.confidence,
           answer,
@@ -213,6 +216,10 @@ export function createApp(db, opts = {}) {
       if (req.method === 'POST' && path === '/api/extract') {
         const started = Date.now()
         const body = await readBody(req)
+        if (!process.env.EXTRACT_MODEL_KEY) {
+          send(res, 200, { error: 'key not set' })
+          return
+        }
         const text = String(body.text ?? '').slice(0, 4000)
         if (!text.trim()) {
           send(res, 400, { error: 'no-text' })

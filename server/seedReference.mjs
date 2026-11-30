@@ -44,7 +44,7 @@ function loadJson(name) {
 
 export function seedReference(db) {
   const flag = db.prepare(`SELECT value FROM meta WHERE key = 'reference_seeded'`).get()
-  if (flag?.value === '1') return
+  if (flag?.value === '3') return
   for (const table of TABLES) {
     const rows = loadJson(table)
     const stmt = db.prepare(`INSERT OR REPLACE INTO ${table} (id, payload) VALUES (?, ?)`)
@@ -53,7 +53,7 @@ export function seedReference(db) {
       stmt.run(id, JSON.stringify(row))
     }
   }
-  db.prepare(`INSERT INTO meta (key, value) VALUES ('reference_seeded', '1')
+  db.prepare(`INSERT INTO meta (key, value) VALUES ('reference_seeded', '3')
     ON CONFLICT(key) DO UPDATE SET value = excluded.value`).run()
 }
 

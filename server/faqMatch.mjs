@@ -9,7 +9,12 @@ function normalize(text) {
 function score(query, faq) {
   const q = normalize(query)
   let best = 0
-  const phrases = [...(faq.intents_mr ?? []), ...(faq.intents_en ?? []), ...(faq.confidence_keywords ?? [])]
+  const phrases = [
+    ...(faq.intents_mr ?? []),
+    ...(faq.intents_hi ?? []),
+    ...(faq.intents_en ?? []),
+    ...(faq.confidence_keywords ?? []),
+  ]
   for (const phrase of phrases) {
     const p = normalize(phrase)
     if (!p) continue

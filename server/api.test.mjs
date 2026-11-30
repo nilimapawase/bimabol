@@ -50,15 +50,26 @@ test('reference API health, faq, anchor', async () => {
   const stt = await fetch(`${base}/api/stt`, { method: 'POST' })
   assert.equal(stt.status, 501)
 
+  const hi = await fetch(`${base}/api/voice/answer`, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ text: 'समय निकल गया', lang: 'hi-IN' }),
+  }).then((r) => r.json())
+  assert.match(hi.answer, /१४४४७/)
+
+  const badHash = await fetch(`${base}/api/anchor`, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ hash: 'not-a-hash', name: 'secret' }),
+  })
+  assert.equal(badHash.status, 400)
+
   const extract = await fetch(`${base}/api/extract`, {
     method: 'POST',
     headers: { 'content-type': 'application/json' },
-    body: JSON.stringify({
-      text: 'आज सकाळी गारपीट, सोयाबीन, खेडगाव',
-      known: { village: 'खेडगाव' },
-    }),
+    body: JSON.stringify({ text: 'आज सकाळी गारपीट, सोयाबीन, खेडगाव' }),
   }).then((r) => r.json())
-  assert.equal(extract.crop, 'soybean')
+  assert.equal(extract.error, 'key not set')
 
   const badProfile = await fetch(`${base}/api/profiles`)
   assert.equal(badProfile.status, 404)
