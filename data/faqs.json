@@ -4,16 +4,29 @@
     "intents_mr": [
       "७२ तास कधी सुरू"
     ],
+    "intents_hi": [
+      "७२ घंटे कब शुरू"
+    ],
     "intents_en": [
       "When do 72 hours start"
     ],
     "answer_mr": "स्थानिक आपत्ती घडलेल्या वेळेपासून ७२ तास.",
+    "answer_hi": "स्थानीय आपदा के समय से ७२ घंटे शुरू होते हैं.",
     "answer_en": "72 hours start from the time of the localized calamity.",
     "confidence_keywords": [
       "७२",
       "तास",
       "कधी",
-      "सुरू"
+      "सुरू",
+      "७२",
+      "घंटे",
+      "कब",
+      "शुरू",
+      "when",
+      "do",
+      "72",
+      "hours",
+      "start"
     ],
     "source_name": "PMFBY / insurer pages",
     "source_url": "https://pmfby.gov.in/krph/",
@@ -24,14 +37,24 @@
     "intents_mr": [
       "वेळ निघाली"
     ],
+    "intents_hi": [
+      "समय निकल गया"
+    ],
     "intents_en": [
       "I missed 72 hours"
     ],
     "answer_mr": "तरीही आत्ताच १४४४७ ला कळवा; उशीरा नोंदणी नाकारली जाऊ शकते.",
+    "answer_hi": "फिर भी अभी १४४४७ पर बताएं; देर से सूचना अस्वीकार हो सकती है.",
     "answer_en": "Still call 14447 now; late intimation may be rejected.",
     "confidence_keywords": [
       "वेळ",
-      "निघाली"
+      "निघाली",
+      "समय",
+      "निकल",
+      "गया",
+      "missed",
+      "72",
+      "hours"
     ],
     "source_name": "PMFBY / insurer pages",
     "source_url": "https://pmfby.gov.in/krph/",
@@ -42,16 +65,29 @@
     "intents_mr": [
       "१४४४७ ला काय सांगू"
     ],
+    "intents_hi": [
+      "१४४४७ पर क्या बोलें"
+    ],
     "intents_en": [
       "What to say on 14447"
     ],
     "answer_mr": "नाव, गाव, पीक, नुकसान, वेळ, मोबाईल, पॉलिसी क्रमांक.",
+    "answer_hi": "नाम, गाँव, फसल, नुकसान, समय, मोबाइल, पॉलिसी नंबर.",
     "answer_en": "Name, village, crop, loss, time, mobile, policy number.",
     "confidence_keywords": [
       "१४४४७",
       "ला",
       "काय",
-      "सांगू"
+      "सांगू",
+      "१४४४७",
+      "पर",
+      "क्या",
+      "बोलें",
+      "what",
+      "to",
+      "say",
+      "on",
+      "14447"
     ],
     "source_name": "PMFBY / insurer pages",
     "source_url": "https://pmfby.gov.in/krph/",
@@ -62,15 +98,25 @@
     "intents_mr": [
       "SMS तिकीट नाही"
     ],
+    "intents_hi": [
+      "एसएमएस टिकट नहीं"
+    ],
     "intents_en": [
       "No SMS ticket"
     ],
     "answer_mr": "कॉल पुन्हा करा; तिकीट क्रमांक विचारा.",
-    "answer_en": "Call again and ask for ticket reference.",
+    "answer_hi": "दोबारा कॉल करें और टिकट नंबर पूछें.",
+    "answer_en": "Call again and ask for the ticket number.",
     "confidence_keywords": [
-      "sms",
+      "SMS",
       "तिकीट",
-      "नाही"
+      "नाही",
+      "एसएमएस",
+      "टिकट",
+      "नहीं",
+      "no",
+      "sms",
+      "ticket"
     ],
     "source_name": "PMFBY / insurer pages",
     "source_url": "https://pmfby.gov.in/krph/",
@@ -81,15 +127,26 @@
     "intents_mr": [
       "सर्व्हेक्षक कधी येईल"
     ],
+    "intents_hi": [
+      "सर्वेक्षक कब आएगा"
+    ],
     "intents_en": [
       "When will surveyor come"
     ],
     "answer_mr": "तिकीट घेतल्यापासून ४८ तासांत नेमणी अपेक्षित.",
-    "answer_en": "Surveyor appointment expected within 48h of intimation.",
+    "answer_hi": "टिकट के बाद ४८ घंटे में सर्वेक्षक की नियुक्ति अपेक्षित है.",
+    "answer_en": "Surveyor appointment is expected within 48 hours of intimation.",
     "confidence_keywords": [
       "सर्व्हेक्षक",
       "कधी",
-      "येईल"
+      "येईल",
+      "सर्वेक्षक",
+      "कब",
+      "आएगा",
+      "when",
+      "will",
+      "surveyor",
+      "come"
     ],
     "source_name": "PMFBY / insurer pages",
     "source_url": "https://pmfby.gov.in/krph/",
@@ -100,15 +157,26 @@
     "intents_mr": [
       "सर्व्हेक्षक आला नाही"
     ],
+    "intents_hi": [
+      "सर्वेक्षक नहीं आया"
+    ],
     "intents_en": [
       "Surveyor did not come"
     ],
     "answer_mr": "१४४४७ वर तिकीट क्रमांक सांगून पुन्हा कळवा.",
-    "answer_en": "Call 14447 again quoting ticket number.",
+    "answer_hi": "१४४४७ पर टिकट नंबर बताकर फिर सूचना दें.",
+    "answer_en": "Call 14447 again and quote the ticket number.",
     "confidence_keywords": [
       "सर्व्हेक्षक",
       "आला",
-      "नाही"
+      "नाही",
+      "सर्वेक्षक",
+      "नहीं",
+      "आया",
+      "surveyor",
+      "did",
+      "not",
+      "come"
     ],
     "source_name": "PMFBY / insurer pages",
     "source_url": "https://pmfby.gov.in/krph/",
@@ -119,14 +187,22 @@
     "intents_mr": [
       "लाईन व्यस्त"
     ],
+    "intents_hi": [
+      "लाइन व्यस्त"
+    ],
     "intents_en": [
       "Line busy"
     ],
-    "answer_mr": "थोड्या वेळाने पुन्हा डायल करा; बँक/कृषी कार्यालयातही लिहून द्या.",
-    "answer_en": "Retry; also inform bank or agriculture office in writing.",
+    "answer_mr": "थोड्या वेळाने पुन्हा डायल करा; बँक किंवा कृषी कार्यालयात लिहून द्या.",
+    "answer_hi": "थोड़ी देर बाद फिर डायल करें; बैंक या कृषि कार्यालय में लिखकर दें.",
+    "answer_en": "Retry later; also inform the bank or agriculture office in writing.",
     "confidence_keywords": [
       "लाईन",
-      "व्यस्त"
+      "व्यस्त",
+      "लाइन",
+      "व्यस्त",
+      "line",
+      "busy"
     ],
     "source_name": "PMFBY / insurer pages",
     "source_url": "https://pmfby.gov.in/krph/",
@@ -137,15 +213,27 @@
     "intents_mr": [
       "कोण कळवू शकतो"
     ],
+    "intents_hi": [
+      "कौन सूचना दे सकता है"
+    ],
     "intents_en": [
       "Who can report"
     ],
-    "answer_mr": "शेतकरी, कुटुंबीय, ऑपरेटर — अधिकृत प्रक्रिया अथवा १४४४७.",
-    "answer_en": "Farmer, family, operator — official channels or 14447.",
+    "answer_mr": "शेतकरी, कुटुंबीय किंवा ऑपरेटर — अधिकृत मार्ग किंवा १४४४७.",
+    "answer_hi": "किसान, परिवार या ऑपरेटर — आधिकारिक रास्ता या १४४४७.",
+    "answer_en": "Farmer, family, or operator — official channels or 14447.",
     "confidence_keywords": [
       "कोण",
       "कळवू",
-      "शकतो"
+      "शकतो",
+      "कौन",
+      "सूचना",
+      "दे",
+      "सकता",
+      "है",
+      "who",
+      "can",
+      "report"
     ],
     "source_name": "PMFBY / insurer pages",
     "source_url": "https://pmfby.gov.in/krph/",
@@ -156,14 +244,23 @@
     "intents_mr": [
       "कोणते नुकसान"
     ],
+    "intents_hi": [
+      "कौन सा नुकसान"
+    ],
     "intents_en": [
       "Which perils"
     ],
-    "answer_mr": "गारपीट, भूस्खलन, पूर, ढगफुटी, वीज प्रज्वलन (स्थानिक).",
-    "answer_en": "Hail, landslide, inundation, cloud burst, lightning fire (localized).",
+    "answer_mr": "गारपीट, भूस्खलन, पूर, ढगफुटी, विजेमुळे आग (स्थानिक).",
+    "answer_hi": "ओलावृष्टि, भूस्खलन, जलभराव, बादल फटना, बिजली से आग (स्थानीय).",
+    "answer_en": "Hail, landslide, inundation, cloudburst, and lightning fire on isolated farms.",
     "confidence_keywords": [
       "कोणते",
-      "नुकसान"
+      "नुकसान",
+      "कौन",
+      "सा",
+      "नुकसान",
+      "which",
+      "perils"
     ],
     "source_name": "PMFBY / insurer pages",
     "source_url": "https://pmfby.gov.in/krph/",
@@ -174,14 +271,25 @@
     "intents_mr": [
       "फोटो कसे"
     ],
+    "intents_hi": [
+      "फोटो कैसे लें"
+    ],
     "intents_en": [
       "How to take photos"
     ],
-    "answer_mr": "दिनांक दिसेल अशा फोटो; अधिकृत अॅपला जिओटॅग लागू शकतो.",
-    "answer_en": "Dated photos; official app may need geotag.",
+    "answer_mr": "दिनांक दिसेल असे फोटो ठेवा. अधिकृत अॅपला जिओटॅग लागू शकतो.",
+    "answer_hi": "तारीख दिखे ऐसे फोटो रखें. आधिकारिक ऐप जियोटैग माँग सकता है.",
+    "answer_en": "Keep dated photos. The official app may ask for a geotagged photo.",
     "confidence_keywords": [
       "फोटो",
-      "कसे"
+      "कसे",
+      "फोटो",
+      "कैसे",
+      "लें",
+      "how",
+      "to",
+      "take",
+      "photos"
     ],
     "source_name": "PMFBY / insurer pages",
     "source_url": "https://pmfby.gov.in/krph/",
@@ -192,14 +300,24 @@
     "intents_mr": [
       "पीक कापले"
     ],
+    "intents_hi": [
+      "फसल कट गई"
+    ],
     "intents_en": [
       "Crop already harvested"
     ],
     "answer_mr": "तरीही १४४४७ ला विचारा; नियम पिकानुसार बदलतात.",
+    "answer_hi": "फिर भी १४४४७ से पूछें; नियम फसल के अनुसार बदलते हैं.",
     "answer_en": "Still ask 14447; rules vary by crop.",
     "confidence_keywords": [
       "पीक",
-      "कापले"
+      "कापले",
+      "फसल",
+      "कट",
+      "गई",
+      "crop",
+      "already",
+      "harvested"
     ],
     "source_name": "PMFBY / insurer pages",
     "source_url": "https://pmfby.gov.in/krph/",
@@ -210,14 +328,22 @@
     "intents_mr": [
       "इंटरनेट नाही"
     ],
+    "intents_hi": [
+      "इंटरनेट नहीं"
+    ],
     "intents_en": [
       "No internet"
     ],
     "answer_mr": "टाइप करून नोंद ठेवा; घड्याळ चालू आहे.",
-    "answer_en": "Type to keep record; clock still runs.",
+    "answer_hi": "टाइप करके रिकॉर्ड रखें; घड़ी चलती रहती है.",
+    "answer_en": "Type the record; the clock still runs.",
     "confidence_keywords": [
       "इंटरनेट",
-      "नाही"
+      "नाही",
+      "इंटरनेट",
+      "नहीं",
+      "no",
+      "internet"
     ],
     "source_name": "PMFBY / insurer pages",
     "source_url": "https://pmfby.gov.in/krph/",
@@ -228,14 +354,22 @@
     "intents_mr": [
       "कायदेशीर पुरावा"
     ],
+    "intents_hi": [
+      "कानूनी सबूत"
+    ],
     "intents_en": [
       "Legal proof"
     ],
-    "answer_mr": "ही अॅप नोंद कायदेशीर पुरावा नाही; १४४४७ हा अधिकृत मार्ग.",
-    "answer_en": "App log is not legal proof; 14447 is official.",
+    "answer_mr": "ही अॅप नोंद कायदेशीर पुरावा नाही. १४४४७ हा अधिकृत मार्ग आहे.",
+    "answer_hi": "यह ऐप रिकॉर्ड कानूनी सबूत नहीं है. १४४४७ आधिकारिक रास्ता है.",
+    "answer_en": "This app record is not legal proof. 14447 is the official route.",
     "confidence_keywords": [
       "कायदेशीर",
-      "पुरावा"
+      "पुरावा",
+      "कानूनी",
+      "सबूत",
+      "legal",
+      "proof"
     ],
     "source_name": "PMFBY / insurer pages",
     "source_url": "https://pmfby.gov.in/krph/",
@@ -246,13 +380,20 @@
     "intents_mr": [
       "WhatsApp"
     ],
+    "intents_hi": [
+      "व्हाट्सऐप"
+    ],
     "intents_en": [
       "WhatsApp bot"
     ],
-    "answer_mr": "७०६५५१४४४७ — माहिती; तिकीट नाही मिळाला तर १४४४७.",
-    "answer_en": "7065514447 for info; if no ticket use 14447.",
+    "answer_mr": "७०६५५१४४४७ माहितीसाठी. तिकीट नसेल तर १४४४७.",
+    "answer_hi": "७०६५५१४४४७ जानकारी के लिए. टिकट न मिले तो १४४४७.",
+    "answer_en": "7065514447 is for information. If there is no ticket, use 14447.",
     "confidence_keywords": [
-      "whatsapp"
+      "WhatsApp",
+      "व्हाट्सऐप",
+      "whatsapp",
+      "bot"
     ],
     "source_name": "PMFBY / insurer pages",
     "source_url": "https://pmfby.gov.in/krph/",
@@ -263,14 +404,22 @@
     "intents_mr": [
       "जंगली प्राणी"
     ],
+    "intents_hi": [
+      "जंगली जानवर"
+    ],
     "intents_en": [
       "Wild animals"
     ],
-    "answer_mr": "सामान्य PMFBY मध्ये नाही; राज्य ऐच्छिक जोड शकते.",
-    "answer_en": "Not default PMFBY; state add-on possible.",
+    "answer_mr": "सामान्य PMFBY मध्ये नाही. राज्य ऐच्छिक जोड शकते.",
+    "answer_hi": "सामान्य पीएमएफबीवाई में नहीं. राज्य वैकल्पिक जोड़ सकता है.",
+    "answer_en": "Not default PMFBY cover. A state may add it as an option.",
     "confidence_keywords": [
       "जंगली",
-      "प्राणी"
+      "प्राणी",
+      "जंगली",
+      "जानवर",
+      "wild",
+      "animals"
     ],
     "source_name": "PMFBY / insurer pages",
     "source_url": "https://pmfby.gov.in/krph/",
@@ -281,14 +430,23 @@
     "intents_mr": [
       "भात पाण्यात"
     ],
+    "intents_hi": [
+      "धान पानी में"
+    ],
     "intents_en": [
       "Paddy inundation"
     ],
-    "answer_mr": "नियम वेगळे असू शकतात; १४४४७ विचारा.",
-    "answer_en": "Rules may differ; ask 14447.",
+    "answer_mr": "नियम वेगळे असू शकतात. १४४४७ ला विचारा.",
+    "answer_hi": "नियम अलग हो सकते हैं. १४४४७ से पूछें.",
+    "answer_en": "Rules may differ. Ask 14447.",
     "confidence_keywords": [
       "भात",
-      "पाण्यात"
+      "पाण्यात",
+      "धान",
+      "पानी",
+      "में",
+      "paddy",
+      "inundation"
     ],
     "source_name": "PMFBY / insurer pages",
     "source_url": "https://pmfby.gov.in/krph/",
@@ -299,13 +457,21 @@
     "intents_mr": [
       "नकार"
     ],
+    "intents_hi": [
+      "दावा अस्वीकार"
+    ],
     "intents_en": [
       "Claim rejected"
     ],
-    "answer_mr": "DGRC/KRPH द्वारे आक्षेप नोंदवा.",
-    "answer_en": "Objection via DGRC/KRPH.",
+    "answer_mr": "आक्षेप DGRC किंवा KRPH मार्गे नोंदवा.",
+    "answer_hi": "आपत्ति डीजीआरसी या केआरपीएच के जरिए दर्ज करें.",
+    "answer_en": "Raise an objection through DGRC or KRPH.",
     "confidence_keywords": [
-      "नकार"
+      "नकार",
+      "दावा",
+      "अस्वीकार",
+      "claim",
+      "rejected"
     ],
     "source_name": "PMFBY / insurer pages",
     "source_url": "https://pmfby.gov.in/krph/",
@@ -316,13 +482,21 @@
     "intents_mr": [
       "ऑपरेटर"
     ],
+    "intents_hi": [
+      "ऑपरेटर मोड"
+    ],
     "intents_en": [
       "Operator mode"
     ],
-    "answer_mr": "दुसऱ्या शेतकऱ्याचे नाव नोंदवा; डेटा या फोनवरच.",
-    "answer_en": "Store other farmer name; data stays on phone.",
+    "answer_mr": "दुसऱ्या शेतकऱ्याचे नाव नोंदवा. डेटा या फोनवरच राहतो.",
+    "answer_hi": "दूसरे किसान का नाम लिखें. डेटा इसी फ़ोन पर रहता है.",
+    "answer_en": "Record the other farmer’s name. Data stays on this phone.",
     "confidence_keywords": [
-      "ऑपरेटर"
+      "ऑपरेटर",
+      "ऑपरेटर",
+      "मोड",
+      "operator",
+      "mode"
     ],
     "source_name": "PMFBY / insurer pages",
     "source_url": "https://pmfby.gov.in/krph/",
@@ -333,14 +507,22 @@
     "intents_mr": [
       "सर्व पुसा"
     ],
+    "intents_hi": [
+      "सब मिटाएँ"
+    ],
     "intents_en": [
       "Delete all"
     ],
     "answer_mr": "सर्व नोंदी या फोनवरून पुसल्या जातात.",
-    "answer_en": "Wipes records on this phone only.",
+    "answer_hi": "सारी नोंद इसी फ़ोन से मिटती है.",
+    "answer_en": "Delete everything wipes records on this phone only.",
     "confidence_keywords": [
       "सर्व",
-      "पुसा"
+      "पुसा",
+      "सब",
+      "मिटाएँ",
+      "delete",
+      "all"
     ],
     "source_name": "PMFBY / insurer pages",
     "source_url": "https://pmfby.gov.in/krph/",
@@ -351,14 +533,23 @@
     "intents_mr": [
       "वेळ पावती"
     ],
+    "intents_hi": [
+      "समय की रसीद"
+    ],
     "intents_en": [
       "Time receipt"
     ],
-    "answer_mr": "ऐच्छिक सर्व्हर-स्वाक्षरी; कायदेशीर नाही.",
-    "answer_en": "Optional server signature; not legal proof.",
+    "answer_mr": "ऐच्छिक स्वाक्षरी फक्त हॅशवर. कायदेशीर पुरावा नाही.",
+    "answer_hi": "वैकल्पिक हस्ताक्षर सिर्फ़ हैश पर. कानूनी सबूत नहीं.",
+    "answer_en": "Optional signature is only on a hash. It is not legal proof.",
     "confidence_keywords": [
       "वेळ",
-      "पावती"
+      "पावती",
+      "समय",
+      "की",
+      "रसीद",
+      "time",
+      "receipt"
     ],
     "source_name": "PMFBY / insurer pages",
     "source_url": "https://pmfby.gov.in/krph/",
@@ -369,14 +560,24 @@
     "intents_mr": [
       "पॉलिसी कुठे"
     ],
+    "intents_hi": [
+      "पॉलिसी कहाँ है"
+    ],
     "intents_en": [
       "Where is policy"
     ],
-    "answer_mr": "पासबुक, बँक किंवा नोंदणी SMS.",
-    "answer_en": "पासबुक, बँक किंवा नोंदणी SMS.",
+    "answer_mr": "पासबुक, बँक किंवा नोंदणी एसएमएस पहा.",
+    "answer_hi": "पासबुक, बैंक या नामांकन एसएमएस देखें.",
+    "answer_en": "Check the passbook, the bank, or the enrolment SMS.",
     "confidence_keywords": [
-      "पॉलिसी कुठे",
-      "where is policy"
+      "पॉलिसी",
+      "कुठे",
+      "पॉलिसी",
+      "कहाँ",
+      "है",
+      "where",
+      "is",
+      "policy"
     ],
     "source_name": "PMFBY / insurer pages",
     "source_url": "https://pmfby.gov.in/krph/",
@@ -387,14 +588,22 @@
     "intents_mr": [
       "बँक शाखा"
     ],
+    "intents_hi": [
+      "बैंक शाखा"
+    ],
     "intents_en": [
       "Bank branch"
     ],
-    "answer_mr": "नाव सांगा; खाते क्रमांक अॅपमध्ये संग्रहित करू नका.",
-    "answer_en": "नाव सांगा; खाते क्रमांक अॅपमध्ये संग्रहित करू नका.",
+    "answer_mr": "शाखेचे नाव सांगा. खाते क्रमांक या अॅपमध्ये ठेवू नका.",
+    "answer_hi": "शाखा का नाम बताएं. खाता नंबर इस ऐप में न रखें.",
+    "answer_en": "Say the branch name. Do not store an account number in this app.",
     "confidence_keywords": [
-      "बँक शाखा",
-      "bank branch"
+      "बँक",
+      "शाखा",
+      "बैंक",
+      "शाखा",
+      "bank",
+      "branch"
     ],
     "source_name": "PMFBY / insurer pages",
     "source_url": "https://pmfby.gov.in/krph/",
@@ -405,14 +614,23 @@
     "intents_mr": [
       "किती एकर"
     ],
+    "intents_hi": [
+      "कितने एकड़"
+    ],
     "intents_en": [
       "How many acres"
     ],
-    "answer_mr": "जास्त शक्य तेवढे अचूक क्षेत्र सांगा.",
-    "answer_en": "जास्त शक्य तेवढे अचूक क्षेत्र सांगा.",
+    "answer_mr": "प्रभावित क्षेत्र शक्य तितके अचूक सांगा.",
+    "answer_hi": "प्रभावित क्षेत्र जितना हो सके उतना सही बताएं.",
+    "answer_en": "State the affected area as accurately as you can.",
     "confidence_keywords": [
-      "किती एकर",
-      "how many acres"
+      "किती",
+      "एकर",
+      "कितने",
+      "एकड़",
+      "how",
+      "many",
+      "acres"
     ],
     "source_name": "PMFBY / insurer pages",
     "source_url": "https://pmfby.gov.in/krph/",
@@ -423,13 +641,18 @@
     "intents_mr": [
       "तालुका"
     ],
+    "intents_hi": [
+      "तहसील"
+    ],
     "intents_en": [
       "Taluka"
     ],
     "answer_mr": "गावासोबत तालुका सांगा.",
-    "answer_en": "गावासोबत तालुका सांगा.",
+    "answer_hi": "गाँव के साथ तहसील बताएं.",
+    "answer_en": "Say the taluka along with the village.",
     "confidence_keywords": [
       "तालुका",
+      "तहसील",
       "taluka"
     ],
     "source_name": "PMFBY / insurer pages",
@@ -441,13 +664,18 @@
     "intents_mr": [
       "जिल्हा"
     ],
+    "intents_hi": [
+      "जिला"
+    ],
     "intents_en": [
       "District"
     ],
-    "answer_mr": "महाराष्ट्रातील ३६ जिल्ह्यांपैकी नाव.",
-    "answer_en": "महाराष्ट्रातील ३६ जिल्ह्यांपैकी नाव.",
+    "answer_mr": "महाराष्ट्रातील जिल्ह्याचे नाव सांगा.",
+    "answer_hi": "महाराष्ट्र के जिले का नाम बताएं.",
+    "answer_en": "Say the Maharashtra district name.",
     "confidence_keywords": [
       "जिल्हा",
+      "जिला",
       "district"
     ],
     "source_name": "PMFBY / insurer pages",
@@ -459,14 +687,21 @@
     "intents_mr": [
       "लॉगिन"
     ],
+    "intents_hi": [
+      "लॉगिन चाहिए"
+    ],
     "intents_en": [
       "Login needed"
     ],
-    "answer_mr": "नाही; बिमाबोल लॉगिन नाही.",
-    "answer_en": "नाही; बिमाबोल लॉगिन नाही.",
+    "answer_mr": "नाही. बिमाबोलला लॉगिन नाही.",
+    "answer_hi": "नहीं. बिमाबोल में लॉगिन नहीं है.",
+    "answer_en": "No. BimaBol has no login.",
     "confidence_keywords": [
       "लॉगिन",
-      "login needed"
+      "लॉगिन",
+      "चाहिए",
+      "login",
+      "needed"
     ],
     "source_name": "PMFBY / insurer pages",
     "source_url": "https://pmfby.gov.in/krph/",
@@ -477,14 +712,21 @@
     "intents_mr": [
       "क्लाउड"
     ],
+    "intents_hi": [
+      "क्लाउड कॉपी"
+    ],
     "intents_en": [
       "Cloud copy"
     ],
-    "answer_mr": "शेतकरी नोंद क्लाउडवर नाही.",
-    "answer_en": "शेतकरी नोंद क्लाउडवर नाही.",
+    "answer_mr": "शेतकऱ्याची नोंद सर्व्हरवर जात नाही.",
+    "answer_hi": "किसान की नोंद सर्वर पर नहीं जाती.",
+    "answer_en": "The farmer record is not sent to the server.",
     "confidence_keywords": [
       "क्लाउड",
-      "cloud copy"
+      "क्लाउड",
+      "कॉपी",
+      "cloud",
+      "copy"
     ],
     "source_name": "PMFBY / insurer pages",
     "source_url": "https://pmfby.gov.in/krph/",
@@ -495,13 +737,19 @@
     "intents_mr": [
       "आधार"
     ],
+    "intents_hi": [
+      "आधार कार्ड"
+    ],
     "intents_en": [
       "Aadhaar"
     ],
-    "answer_mr": "आधार गरज नाही.",
-    "answer_en": "आधार गरज नाही.",
+    "answer_mr": "आधार क्रमांक मागत नाही आणि साठवत नाही.",
+    "answer_hi": "आधार नंबर नहीं माँगते और सहेजते नहीं.",
+    "answer_en": "This app does not ask for or store an Aadhaar number.",
     "confidence_keywords": [
       "आधार",
+      "आधार",
+      "कार्ड",
       "aadhaar"
     ],
     "source_name": "PMFBY / insurer pages",
@@ -513,13 +761,18 @@
     "intents_mr": [
       "GPS"
     ],
+    "intents_hi": [
+      "जीपीएस"
+    ],
     "intents_en": [
       "GPS"
     ],
-    "answer_mr": "GPS संग्रहित नाही.",
-    "answer_en": "GPS संग्रहित नाही.",
+    "answer_mr": "जीपीएस स्थान साठवत नाही.",
+    "answer_hi": "जीपीएस जगह सहेजते नहीं.",
+    "answer_en": "This app does not store a GPS location.",
     "confidence_keywords": [
       "GPS",
+      "जीपीएस",
       "gps"
     ],
     "source_name": "PMFBY / insurer pages",
@@ -531,14 +784,21 @@
     "intents_mr": [
       "ध्वनी"
     ],
+    "intents_hi": [
+      "आवाज़ सहेजना"
+    ],
     "intents_en": [
       "Stored audio"
     ],
-    "answer_mr": "ध्वनी संग्रहित नाही.",
-    "answer_en": "ध्वनी संग्रहित नाही.",
+    "answer_mr": "बोललेला आवाज साठवत नाही.",
+    "answer_hi": "बोली हुई आवाज़ सहेजते नहीं.",
+    "answer_en": "Spoken audio is not stored.",
     "confidence_keywords": [
       "ध्वनी",
-      "stored audio"
+      "आवाज़",
+      "सहेजना",
+      "stored",
+      "audio"
     ],
     "source_name": "PMFBY / insurer pages",
     "source_url": "https://pmfby.gov.in/krph/",
@@ -549,14 +809,23 @@
     "intents_mr": [
       "मराठी आवाज"
     ],
+    "intents_hi": [
+      "मराठी आवाज़ नहीं"
+    ],
     "intents_en": [
       "Marathi TTS"
     ],
-    "answer_mr": "नसेल तर मजकूर स्क्रीनवर.",
-    "answer_en": "नसेल तर मजकूर स्क्रीनवर.",
+    "answer_mr": "आवाज नसेल तर मजकूर स्क्रीनवर दिसतो.",
+    "answer_hi": "आवाज़ न हो तो लिखावट स्क्रीन पर दिखती है.",
+    "answer_en": "If there is no voice, the words stay on screen.",
     "confidence_keywords": [
-      "मराठी आवाज",
-      "marathi tts"
+      "मराठी",
+      "आवाज",
+      "मराठी",
+      "आवाज़",
+      "नहीं",
+      "marathi",
+      "tts"
     ],
     "source_name": "PMFBY / insurer pages",
     "source_url": "https://pmfby.gov.in/krph/",
@@ -567,14 +836,21 @@
     "intents_mr": [
       "कुटुंब"
     ],
+    "intents_hi": [
+      "परिवार सदस्य"
+    ],
     "intents_en": [
       "Family member"
     ],
-    "answer_mr": "कुटुंबीय बोलू शकतात.",
-    "answer_en": "कुटुंबीय बोलू शकतात.",
+    "answer_mr": "कुटुंबीय शेतकऱ्यासाठी बोलू शकतात.",
+    "answer_hi": "परिवार किसान के लिए बोल सकता है.",
+    "answer_en": "A family member can speak for the farmer.",
     "confidence_keywords": [
       "कुटुंब",
-      "family member"
+      "परिवार",
+      "सदस्य",
+      "family",
+      "member"
     ],
     "source_name": "PMFBY / insurer pages",
     "source_url": "https://pmfby.gov.in/krph/",
@@ -585,14 +861,21 @@
     "intents_mr": [
       "CSC"
     ],
+    "intents_hi": [
+      "सीएससी ऑपरेटर"
+    ],
     "intents_en": [
       "CSC operator"
     ],
-    "answer_mr": "ऑपरेटर नाव नोंदवू शकतो.",
-    "answer_en": "ऑपरेटर नाव नोंदवू शकतो.",
+    "answer_mr": "ऑपरेटर दुसऱ्या शेतकऱ्याचे नाव नोंदवू शकतो.",
+    "answer_hi": "ऑपरेटर दूसरे किसान का नाम लिख सकता है.",
+    "answer_en": "An operator can record another farmer’s name.",
     "confidence_keywords": [
       "CSC",
-      "csc operator"
+      "सीएससी",
+      "ऑपरेटर",
+      "csc",
+      "operator"
     ],
     "source_name": "PMFBY / insurer pages",
     "source_url": "https://pmfby.gov.in/krph/",
@@ -603,14 +886,23 @@
     "intents_mr": [
       "तिकीट स्वरूप"
     ],
+    "intents_hi": [
+      "टिकट का रूप"
+    ],
     "intents_en": [
       "Ticket format"
     ],
-    "answer_mr": "४ ते ३० अक्षरे/अंक.",
-    "answer_en": "४ ते ३० अक्षरे/अंक.",
+    "answer_mr": "तिकीट ४ ते ३० अक्षरे किंवा अंक.",
+    "answer_hi": "टिकट ४ से ३० अक्षर या अंक.",
+    "answer_en": "A ticket is 4 to 30 letters or digits.",
     "confidence_keywords": [
-      "तिकीट स्वरूप",
-      "ticket format"
+      "तिकीट",
+      "स्वरूप",
+      "टिकट",
+      "का",
+      "रूप",
+      "ticket",
+      "format"
     ],
     "source_name": "PMFBY / insurer pages",
     "source_url": "https://pmfby.gov.in/krph/",
@@ -621,14 +913,23 @@
     "intents_mr": [
       "हो नाही"
     ],
+    "intents_hi": [
+      "हाँ नहीं"
+    ],
     "intents_en": [
       "Yes no voice"
     ],
-    "answer_mr": "हो / नाही ने पुष्टी.",
-    "answer_en": "हो / नाही ने पुष्टी.",
+    "answer_mr": "हो किंवा नाही म्हणून पुष्टी करा.",
+    "answer_hi": "हाँ या नहीं बोलकर पुष्टि करें.",
+    "answer_en": "Confirm by saying yes or no.",
     "confidence_keywords": [
-      "हो नाही",
-      "yes no voice"
+      "हो",
+      "नाही",
+      "हाँ",
+      "नहीं",
+      "yes",
+      "no",
+      "voice"
     ],
     "source_name": "PMFBY / insurer pages",
     "source_url": "https://pmfby.gov.in/krph/",
@@ -639,14 +940,21 @@
     "intents_mr": [
       "हळू"
     ],
+    "intents_hi": [
+      "धीरे बोलो"
+    ],
     "intents_en": [
       "Speak slow"
     ],
-    "answer_mr": "हळू म्हणा.",
-    "answer_en": "हळू म्हणा.",
+    "answer_mr": "हळू बोला. अॅप पुन्हा ऐकेल.",
+    "answer_hi": "धीरे बोलें. ऐप फिर सुनेगा.",
+    "answer_en": "Speak slowly. The app will listen again.",
     "confidence_keywords": [
       "हळू",
-      "speak slow"
+      "धीरे",
+      "बोलो",
+      "speak",
+      "slow"
     ],
     "source_name": "PMFBY / insurer pages",
     "source_url": "https://pmfby.gov.in/krph/",
@@ -657,13 +965,18 @@
     "intents_mr": [
       "पुन्हा"
     ],
+    "intents_hi": [
+      "दोहराएँ"
+    ],
     "intents_en": [
       "Repeat"
     ],
-    "answer_mr": "पुन्हा सांगा.",
-    "answer_en": "पुन्हा सांगा.",
+    "answer_mr": "पुन्हा सांगा. तीच ओळ वाचली जाईल.",
+    "answer_hi": "फिर से कहें. वही पंक्ति पढ़ी जाएगी.",
+    "answer_en": "Say it again. The same line is read.",
     "confidence_keywords": [
       "पुन्हा",
+      "दोहराएँ",
       "repeat"
     ],
     "source_name": "PMFBY / insurer pages",
@@ -675,14 +988,21 @@
     "intents_mr": [
       "फोन"
     ],
+    "intents_hi": [
+      "अभी फ़ोन"
+    ],
     "intents_en": [
       "Call now"
     ],
-    "answer_mr": "फोन करा — १४४४७.",
-    "answer_en": "फोन करा — १४४४७.",
+    "answer_mr": "आत्ता १४४४७ वर कळवा.",
+    "answer_hi": "अभी १४४४७ पर बताएं.",
+    "answer_en": "Call 14447 now.",
     "confidence_keywords": [
       "फोन",
-      "call now"
+      "अभी",
+      "फ़ोन",
+      "call",
+      "now"
     ],
     "source_name": "PMFBY / insurer pages",
     "source_url": "https://pmfby.gov.in/krph/",
@@ -693,14 +1013,22 @@
     "intents_mr": [
       "रंग"
     ],
+    "intents_hi": [
+      "घड़ी का रंग"
+    ],
     "intents_en": [
       "Clock colors"
     ],
-    "answer_mr": "हिरवा/पिवळा/लाल — वेळ शिल्लक.",
-    "answer_en": "हिरवा/पिवळा/लाल — वेळ शिल्लक.",
+    "answer_mr": "हिरवा, पिवळा, लाल — उरलेला वेळ. रंगासोबत चिन्ह आहे.",
+    "answer_hi": "हरा, पीला, लाल — बचा समय. रंग के साथ निशान है.",
+    "answer_en": "Green, amber, and red show time left, with an icon as well as colour.",
     "confidence_keywords": [
       "रंग",
-      "clock colors"
+      "घड़ी",
+      "का",
+      "रंग",
+      "clock",
+      "colors"
     ],
     "source_name": "PMFBY / insurer pages",
     "source_url": "https://pmfby.gov.in/krph/",
@@ -711,14 +1039,23 @@
     "intents_mr": [
       "उशीरा कळवा"
     ],
+    "intents_hi": [
+      "देर से बताएं"
+    ],
     "intents_en": [
       "Report late"
     ],
-    "answer_mr": "उशीरा तरी १४४४७.",
-    "answer_en": "उशीरा तरी १४४४७.",
+    "answer_mr": "उशीर वाटत असला तरी आत्ता १४४४७ ला कळवा.",
+    "answer_hi": "देर लगे तब भी अभी १४४४७ पर बताएं.",
+    "answer_en": "Even if it may be late, call 14447 now and keep the record.",
     "confidence_keywords": [
-      "उशीरा कळवा",
-      "report late"
+      "उशीरा",
+      "कळवा",
+      "देर",
+      "से",
+      "बताएं",
+      "report",
+      "late"
     ],
     "source_name": "PMFBY / insurer pages",
     "source_url": "https://pmfby.gov.in/krph/",
@@ -729,14 +1066,50 @@
     "intents_mr": [
       "१० दिवस"
     ],
+    "intents_hi": [
+      "१० दिन आकलन"
+    ],
     "intents_en": [
       "10 day assessment"
     ],
-    "answer_mr": "सर्व्हेक्षकानेमणीनंतर १० दिवस (मार्गदर्शक).",
-    "answer_en": "सर्व्हेक्षकानेमणीनंतर १० दिवस (मार्गदर्शक).",
+    "answer_mr": "सर्व्हेक्षक नेमणीनंतर १० दिवस हा मार्गदर्शक कालावधी आहे. काही कंपन्या वेगळे शब्द वापरतात.",
+    "answer_hi": "सर्वेक्षक नियुक्ति के बाद १० दिन एक मार्गदर्शक अवधि है. कुछ कंपनियाँ अलग शब्द लिखती हैं.",
+    "answer_en": "Ten days after surveyor appointment is a published guide. Some insurers word the deadline differently.",
     "confidence_keywords": [
-      "१० दिवस",
-      "10 day assessment"
+      "१०",
+      "दिवस",
+      "१०",
+      "दिन",
+      "आकलन",
+      "10",
+      "day",
+      "assessment"
+    ],
+    "source_name": "PMFBY / insurer pages",
+    "source_url": "https://pmfby.gov.in/krph/",
+    "verified_on": "2026-11-30"
+  },
+  {
+    "id": "passbook-photo",
+    "intents_mr": [
+      "पासबुक फोटो"
+    ],
+    "intents_hi": [
+      "पासबुक फोटो"
+    ],
+    "intents_en": [
+      "Passbook photo"
+    ],
+    "answer_mr": "पासबुकचा फोटो पुरावा असू शकतो. खाते क्रमांक साठवू नका.",
+    "answer_hi": "पासबुक की फोटो सबूत हो सकती है. खाता नंबर न सहेजें.",
+    "answer_en": "A passbook photo can be evidence. Do not store the account number.",
+    "confidence_keywords": [
+      "पासबुक",
+      "फोटो",
+      "पासबुक",
+      "फोटो",
+      "passbook",
+      "photo"
     ],
     "source_name": "PMFBY / insurer pages",
     "source_url": "https://pmfby.gov.in/krph/",

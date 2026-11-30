@@ -35,5 +35,27 @@ if (faqRows.length < 40) {
   console.error('faqs < 40')
   failed = true
 }
+for (const row of faqRows) {
+  for (const key of ['answer_mr', 'answer_hi', 'answer_en', 'intents_mr', 'intents_hi', 'intents_en']) {
+    const value = row[key]
+    const empty = value == null || (Array.isArray(value) ? value.length === 0 : String(value).trim() === '')
+    if (empty) {
+      console.error('faqs', row.id, 'missing', key)
+      failed = true
+    }
+  }
+  if (row.answer_mr && !/[\u0900-\u097F]/.test(row.answer_mr)) {
+    console.error('faqs', row.id, 'answer_mr not Devanagari')
+    failed = true
+  }
+  if (row.answer_hi && !/[\u0900-\u097F]/.test(row.answer_hi)) {
+    console.error('faqs', row.id, 'answer_hi not Devanagari')
+    failed = true
+  }
+  if (row.answer_en && !/[A-Za-z]{3,}/.test(row.answer_en)) {
+    console.error('faqs', row.id, 'answer_en not English')
+    failed = true
+  }
+}
 
 process.exit(failed ? 1 : 0)
