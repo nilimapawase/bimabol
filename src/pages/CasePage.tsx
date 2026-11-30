@@ -11,7 +11,7 @@ import { verifyChain } from '../domain/hashChain'
 import { db, getActiveProfileId } from '../db/database'
 import { saveTicket, validateTicket } from '../db/caseService'
 import type { CaseRecord } from '../db/types'
-import { formatIst } from '../domain/eventTime'
+import { formatIst, istStamp } from '../domain/eventTime'
 import { cropLabel, lossLabel } from '../parse/reportParser'
 import { appendEvent } from '../domain/hashChain'
 import { processPhotoFile } from '../utils/photo'
@@ -114,7 +114,7 @@ export function CasePage({ lang }: { lang: SpeechLang }) {
   }
 
   const logCallTap = async () => {
-    const ev = await appendEvent(c.events, 'call_tapped', {}, new Date().toISOString())
+    const ev = await appendEvent(c.events, 'call_tapped', {}, istStamp())
     const next = { ...c, events: [...c.events, ev] }
     await db.cases.put(next)
     setC(next)
@@ -125,7 +125,7 @@ export function CasePage({ lang }: { lang: SpeechLang }) {
       c.events,
       'whatsapp_opened',
       {},
-      new Date().toISOString(),
+      istStamp(),
     )
     const next = { ...c, events: [...c.events, ev] }
     await db.cases.put(next)
@@ -141,7 +141,7 @@ export function CasePage({ lang }: { lang: SpeechLang }) {
     const kind = evidenceFromSpeech(text)
     if (kind === 'photos') {
       void (async () => {
-        const ev = await appendEvent(c.events, 'evidence_added', { kind: 'photo' }, new Date().toISOString())
+        const ev = await appendEvent(c.events, 'evidence_added', { kind: 'photo' }, istStamp())
         const next = { ...c, evidence: { ...c.evidence, photos: true }, events: [...c.events, ev] }
         await db.cases.put(next)
         setC(next)
@@ -151,7 +151,7 @@ export function CasePage({ lang }: { lang: SpeechLang }) {
     }
     if (kind) {
       void (async () => {
-        const ev = await appendEvent(c.events, 'evidence_added', { kind }, new Date().toISOString())
+        const ev = await appendEvent(c.events, 'evidence_added', { kind }, istStamp())
         const next = { ...c, evidence: { ...c.evidence, [kind]: true }, events: [...c.events, ev] }
         await db.cases.put(next)
         setC(next)
@@ -184,7 +184,7 @@ export function CasePage({ lang }: { lang: SpeechLang }) {
       id: crypto.randomUUID(),
       caseId: id,
       sha256,
-      capturedAt: new Date().toISOString(),
+      capturedAt: istStamp(),
       mime: 'image/jpeg',
       blob,
     })
@@ -192,7 +192,7 @@ export function CasePage({ lang }: { lang: SpeechLang }) {
       c.events,
       'evidence_added',
       { kind: 'photo' },
-      new Date().toISOString(),
+      istStamp(),
     )
     const next = {
       ...c,
@@ -310,7 +310,7 @@ export function CasePage({ lang }: { lang: SpeechLang }) {
                     c.events,
                     'evidence_added',
                     { kind: k },
-                    new Date().toISOString(),
+                    istStamp(),
                   )
                   const next = {
                     ...c,

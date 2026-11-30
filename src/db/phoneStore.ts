@@ -1,4 +1,6 @@
 import Dexie, { type Table } from 'dexie'
+import { istStamp } from '../domain/eventTime'
+import { appendEvent } from '../domain/hashChain'
 import type { CaseRecord, PhotoBlob, Profile } from './types'
 
 const ACTIVE_KEY = 'bimabol-active-profile'
@@ -41,8 +43,52 @@ export const phoneStore = {
   },
   async createDemoProfile(): Promise<void> {
     const existing = await phone.profiles.get(DEMO_PROFILE.id)
-    if (existing) return
-    await phone.profiles.put(DEMO_PROFILE)
+    if (!existing) await phone.profiles.put(DEMO_PROFILE)
+    const already = await phone.cases.where('profileId').equals(DEMO_PROFILE.id).count()
+    if (already === 0) {
+      const now = istStamp()
+      const day = now.slice(0, 10)
+      const eventTimeIso = `${day}T06:00:00+05:30`
+      const rec: CaseRecord = {
+        id: 'demo-case',
+        profileId: DEMO_PROFILE.id,
+        createdAt: now,
+        forOtherFarmer: false,
+        mobile: DEMO_PROFILE.mobile,
+        policyNumber: DEMO_PROFILE.policyNumber,
+        bankBranch: DEMO_PROFILE.bankBranch,
+        crop: 'soybean',
+        village: 'खेडगाव',
+        district: 'वर्धा',
+        loss: 'hail',
+        eventTimeIso,
+        discoveryTimeIso: eventTimeIso,
+        evidence: {
+          photos: false,
+          policy: false,
+          passbook: false,
+          witness: false,
+          survey: false,
+        },
+        events: [],
+      }
+      rec.events = [
+        await appendEvent(
+          [],
+          'report_confirmed',
+          {
+            crop: rec.crop,
+            village: rec.village,
+            loss: rec.loss,
+            eventTimeIso,
+            farmer: DEMO_PROFILE.name,
+            demo: true,
+          },
+          now,
+        ),
+      ]
+      await phone.cases.put(rec)
+    }
     localStorage.setItem(ACTIVE_KEY, DEMO_PROFILE.id)
   },
   async deleteDemoProfile(): Promise<void> {

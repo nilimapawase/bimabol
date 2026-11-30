@@ -221,7 +221,7 @@ export function VoiceMic({ lang, prompt, onHeard }: Props) {
         </p>
       )}
       {waiting && <p className="text-center">{t(lang, 'stillListening')}</p>}
-      {(!online || rec.failureCount + misses >= 2) && (
+      {(!online || !rec.supported || rec.permissionDenied || rec.failureCount + misses >= 2) && (
         <form
           className="flex flex-col gap-2"
           onSubmit={(e) => {

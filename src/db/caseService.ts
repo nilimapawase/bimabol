@@ -1,3 +1,4 @@
+import { istStamp } from '../domain/eventTime'
 import { appendEvent } from '../domain/hashChain'
 import { parseFreeReport } from '../parse/reportParser'
 import type { CropId, LossId } from '../parse/vocab'
@@ -23,7 +24,7 @@ export type ReportDraft = {
 }
 
 function istNow(): string {
-  return new Date().toISOString().replace('Z', '+05:30').slice(0, 25) // approximate; tests inject
+  return istStamp()
 }
 
 export async function createCaseFromDraft(

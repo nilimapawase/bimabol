@@ -9,7 +9,6 @@ import { classifyWho, tenDigitMobile, voiceCommand } from '../flow/reportVoice'
 import { formatIst } from '../domain/eventTime'
 import { groupMobile } from '../parse/digits'
 import { parseFreeReport, cropLabel, lossLabel } from '../parse/reportParser'
-import type { CropId } from '../parse/vocab'
 import { t } from '../i18n'
 import type { SpeechLang } from '../speech/useSpeech'
 import { useVoiceSession } from '../speech/voiceSession'
@@ -231,9 +230,15 @@ export function ReportPage({
     if (step === 'gaps' && gapField) {
       const parsed = parseFreeReport(text)
       const next: ReportDraft = { ...draft }
-      if (gapField === 'crop') next.crop = parsed.crop ?? (text as CropId)
-      if (gapField === 'village') next.village = parsed.village ?? text
-      if (gapField === 'time') next.eventTimeIso = parsed.eventTimeIso ?? text
+      if (gapField === 'crop') {
+        if (!parsed.crop) return
+        next.crop = parsed.crop
+      }
+      if (gapField === 'village') next.village = parsed.village ?? text.trim()
+      if (gapField === 'time') {
+        if (!parsed.eventTimeIso) return
+        next.eventTimeIso = parsed.eventTimeIso
+      }
       setDraft(next)
       const asked = gapsAsked + 1
       setGapsAsked(asked)

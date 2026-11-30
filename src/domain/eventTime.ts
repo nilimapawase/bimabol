@@ -20,6 +20,24 @@ function toIso(y: number, m: number, day: number, hour: number, min = 0): string
   return `${y}-${p(m)}-${p(day)}T${p(hour)}:${p(min)}:00+05:30`
 }
 
+/** Wall clock in Asia/Kolkata, with an explicit +05:30 offset. */
+export function istStamp(date = new Date()): string {
+  const fmt = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Asia/Kolkata',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+    hourCycle: 'h23',
+  })
+  const parts = fmt.formatToParts(date)
+  const g = (t: string) => parts.find((p) => p.type === t)?.value ?? '00'
+  const hour = g('hour') === '24' ? '00' : g('hour')
+  return `${g('year')}-${g('month')}-${g('day')}T${hour}:${g('minute')}:${g('second')}+05:30`
+}
+
 function shiftDay(
   base: Date,
   delta: number,
@@ -41,11 +59,6 @@ function hasToken(raw: string, words: string[]): boolean {
     const fw = foldDevanagari(w)
     return tokens.some((t) => t === fw || t.startsWith(fw))
   })
-}
-
-export function istStamp(now: Date = new Date()): string {
-  const p = kolkataParts(now)
-  return toIso(p.y, p.m, p.d, p.h, p.min)
 }
 
 export function formatIst(iso: string): string {
