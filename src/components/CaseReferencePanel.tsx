@@ -5,16 +5,14 @@ import { assessmentDueMs, formatCountdown, surveyorDueMs } from '../domain/follo
 import { t } from '../i18n'
 import type { SpeechLang } from '../speech/useSpeech'
 import { useSpeech } from '../speech/useSpeech'
-import { useServerStore } from '../storageMode'
 import { saveCase } from '../db/database'
-import { sha256Hex } from '../domain/hashChain'
+import { isAnchorSalt, randomAnchorSalt, saltedHeadHash } from '../domain/anchor'
 
 type ScriptRow = { id: string; order: number; line_mr: string; if_ask_mr?: string }
 type ReadyRow = { id: string; label_mr: string }
 type TimelineRow = { id: string; rule_mr: string; source_url: string }
 
 export function CaseReferencePanel({ c, lang, onCase }: { c: CaseRecord; lang: SpeechLang; onCase: (n: CaseRecord) => void }) {
-  const server = useServerStore()
   const { speak } = useSpeech(lang)
   const [ready, setReady] = useState<string[]>([])
   const [step, setStep] = useState(0)
@@ -34,6 +32,20 @@ export function CaseReferencePanel({ c, lang, onCase }: { c: CaseRecord; lang: S
   }, [])
 
   const script = scripts[step]
+
+  useEffect(() => {
+    const onScript = (event: Event) => {
+      const detail = (event as CustomEvent<string>).detail
+      if (detail === 'back') setStep((s) => Math.max(0, s - 1))
+      if (detail === 'next') setStep((s) => Math.min(Math.max(scripts.length - 1, 0), s + 1))
+      if (detail === 'repeat') {
+        const line = scripts[step]?.line_mr
+        if (line) speak(line)
+      }
+    }
+    window.addEventListener('bimabol-script', onScript)
+    return () => window.removeEventListener('bimabol-script', onScript)
+  }, [scripts, step, speak])
 
   const surveyorDue = useMemo(() => (c.ticketSavedAt ? surveyorDueMs(c.ticketSavedAt) : null), [c.ticketSavedAt])
   const assessmentDue = useMemo(
@@ -59,26 +71,48 @@ export function CaseReferencePanel({ c, lang, onCase }: { c: CaseRecord; lang: S
 
   const anchor = async () => {
     const head = c.events.length ? c.events[c.events.length - 1]!.hash : '0'.repeat(64)
-    const salt = crypto.randomUUID()
-    const hash = await sha256Hex(head + salt)
-    if (!server) {
-      setAnchorMsg(t(lang, 'serverOff'))
-      return
-    }
-    const res = await fetch('/api/anchor', {
+    const salt = isAnchorSalt(c.anchorSalt) ? c.anchorSalt : randomAnchorSalt()
+    const hash = await saltedHeadHash(head, salt)
+    let res: Response
+    try {
+      res = await fetch('/api/anchor', {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
       body: JSON.stringify({ hash }),
     })
+    } catch {
+      const next = { ...c, anchorSalt: salt }
+      await saveCase(next)
+      onCase(next)
+      setAnchorMsg(t(lang, 'serverOff'))
+      return
+    }
     if (!res.ok) {
+      const next = { ...c, anchorSalt: salt }
+      await saveCase(next)
+      onCase(next)
       setAnchorMsg(t(lang, 'serverOff'))
       return
     }
     const body = (await res.json()) as { hash: string; signature: string; signedAt: string }
-    const next = { ...c, anchorReceipt: body }
+    const next = { ...c, anchorSalt: salt, anchorReceipt: body }
     await saveCase(next)
     onCase(next)
     setAnchorMsg(t(lang, 'anchorOk'))
+  }
+
+  const verifyAnchor = async () => {
+    const receipt = c.anchorReceipt
+    if (!receipt) return
+    const res = await fetch(
+      `/api/anchor/verify?hash=${encodeURIComponent(receipt.hash)}&sig=${encodeURIComponent(receipt.signature)}`,
+    )
+    if (!res.ok) {
+      setAnchorMsg(t(lang, 'anchorBad'))
+      return
+    }
+    const body = (await res.json()) as { valid?: boolean }
+    setAnchorMsg(body.valid ? t(lang, 'anchorValid') : t(lang, 'anchorBad'))
   }
 
   return (
@@ -105,7 +139,7 @@ export function CaseReferencePanel({ c, lang, onCase }: { c: CaseRecord; lang: S
           <button type="button" className="btn" disabled={step === 0} onClick={() => setStep((s) => Math.max(0, s - 1))}>
             {t(lang, 'back')}
           </button>
-          <button type="button" className="btn" disabled={step >= scripts.length - 1} onClick={() => setStep((s) => Math.min(scripts.length - 1, s + 1))}>
+          <button type="button" className="btn" disabled={!scripts.length || step >= scripts.length - 1} onClick={() => setStep((s) => Math.min(scripts.length - 1, s + 1))}>
             {t(lang, 'next')}
           </button>
           <button type="button" className="btn" onClick={() => script && speak(script.line_mr)}>
@@ -173,9 +207,14 @@ export function CaseReferencePanel({ c, lang, onCase }: { c: CaseRecord; lang: S
         </button>
         <p className="text-sm text-[var(--muted)]">{t(lang, 'anchorNote')}</p>
         {c.anchorReceipt && (
-          <p className="text-xs break-all">
-            {c.anchorReceipt.signedAt} — {c.anchorReceipt.signature.slice(0, 16)}…
-          </p>
+          <>
+            <p className="text-xs break-all">
+              {c.anchorReceipt.signedAt} — {c.anchorReceipt.signature.slice(0, 16)}…
+            </p>
+            <button type="button" className="btn" onClick={() => void verifyAnchor()}>
+              {t(lang, 'anchorVerify')}
+            </button>
+          </>
         )}
         {anchorMsg && <p>{anchorMsg}</p>}
       </section>

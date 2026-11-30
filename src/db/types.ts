@@ -30,6 +30,8 @@ export type CaseRecord = {
   ticket?: string
   ticketSavedAt?: string
   surveyorVisitAt?: string
+  /** 128-bit hex salt. Phone only. Never posted. */
+  anchorSalt?: string
   anchorReceipt?: { hash: string; signature: string; signedAt: string }
   evidence: {
     photos: boolean

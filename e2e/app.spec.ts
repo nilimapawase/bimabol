@@ -95,6 +95,11 @@ test('routes, voice report, case actions', async ({ page }) => {
 
   await page.getByRole('link', { name: 'नुकसान', exact: true }).click()
   await say(page, 'माझे')
+  await expect(page.getByRole('main').getByText(/मोबाईल, विमा क्रमांक/)).toBeVisible()
+  await say(page, '9820012345')
+  await say(page, 'MH-WARDHA-1001')
+  await say(page, 'हो')
+  await expect(page.getByRole('main').getByText(/माइकद्वारे सांगा/)).toBeVisible()
   await say(
     page,
     'आज सकाळी गारपीट झाली, माझ्या सोयाबीनचे नुकसान झाले, गाव खेडगाव.',
@@ -106,9 +111,31 @@ test('routes, voice report, case actions', async ({ page }) => {
 
   await say(page, 'ZX9812')
   await page.getByRole('button', { name: /जतन/ }).click()
-  await expect(page.getByText('ZX9812')).toBeVisible()
+  await expect(page.getByText('जतन: ZX9812')).toBeVisible()
 
   await page.getByRole('button', { name: /विमा प्रत/ }).click()
+  await expect(page.getByText('४८ तास')).toBeVisible()
+  await page.getByRole('button', { name: 'पुढे' }).click()
+  await page.getByPlaceholder('उदा. ७२ तास कधी सुरू?').fill('१४४४७ ला काय सांगू')
+  await page.getByRole('button', { name: 'उत्तर शोधा' }).click()
+  await expect(page.getByText(/नाव, गाव/)).toBeVisible()
+  await page.getByRole('button', { name: 'वेळेची पावती घ्या' }).click()
+  await expect(page.getByText(/पावती जतन/)).toBeVisible()
+  await page.getByRole('button', { name: 'पावती तपासा' }).click()
+  await expect(page.getByText('पावती जुळली. हे कायदेशीर पुरावा नाही.')).toBeVisible()
   await page.getByRole('link', { name: /छाप/ }).click()
   await expect(page.getByText('Self-maintained farmer record')).toBeVisible()
+  await page.goto('/')
+  await page.getByRole('button', { name: 'सर्व काढून टाका' }).click()
+  await page.getByRole('button', { name: 'हो, पुसा' }).click()
+  await expect(page.getByRole('main').getByText('अद्याप प्रकरण नाही.').first()).toBeVisible()
+})
+
+test('home still opens when the reference API is stopped', async ({ page }) => {
+  await page.route('**/api/**', (route) => route.abort())
+  await page.goto('/')
+  await acceptPrivacy(page)
+  await expect(page.getByRole('heading', { name: 'BimaBol' })).toBeVisible()
+  await expect(page.getByRole('link', { name: /14447|कळवा/ })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'सर्व काढून टाका' })).toBeVisible()
 })

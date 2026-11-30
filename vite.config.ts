@@ -58,9 +58,10 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,ico,png,svg,woff2,webmanifest}'],
+        globPatterns: ['**/*.{js,css,html,ico,png,svg,woff2,webmanifest,json}'],
         skipWaiting: true,
         clientsClaim: true,
+        cacheId: `bimabol-${buildId}`,
       },
     }),
   ],

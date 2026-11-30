@@ -90,12 +90,19 @@ export async function askVoice(text: string, lang: string): Promise<{
   for (const faq of snap.faqs) {
     const intents = [
       ...((faq as { intents_mr?: string[] }).intents_mr ?? []),
+      ...((faq as { intents_hi?: string[] }).intents_hi ?? []),
       ...((faq as { intents_en?: string[] }).intents_en ?? []),
     ]
     if (intents.some((i) => q.includes(String(i).toLowerCase()))) {
+      const row = faq as { answer_mr?: string; answer_hi?: string; answer_en?: string }
+      const answer = lang.startsWith('en')
+        ? row.answer_en
+        : lang.startsWith('hi')
+          ? row.answer_hi
+          : row.answer_mr
       return {
         confidence: 0.6,
-        answer: String(faq.answer_mr),
+        answer: String(answer ?? row.answer_mr ?? ''),
         sources: [{ url: String(faq.source_url), verified_on: String(faq.verified_on), name: String(faq.source_name) }],
       }
     }

@@ -14,6 +14,11 @@ export type VoiceCommand =
   | 'report'
   | 'allReports'
   | 'ask'
+  | 'example'
+  | 'ticket'
+  | 'next'
+  | 'back'
+  | 'repeat'
   | null
 
 export function voiceCommand(raw: string): VoiceCommand {
@@ -32,6 +37,11 @@ export function voiceCommand(raw: string): VoiceCommand {
   if (/किती वेळ|घड्याळ दाखव|time left|कितना समय/i.test(raw)) return 'clock'
   if (/नुकसान सांगा|नवीन नोंद|start report/i.test(raw)) return 'report'
   if (/सर्व नोंद|सारी नोंद|all reports|सब रिकॉर्ड|सभी नोंद/i.test(raw)) return 'allReports'
+  if (/^(पुढे|आगे|next)$/i.test(raw.trim())) return 'next'
+  if (/^(मागे|पीछे|back)$/i.test(raw.trim())) return 'back'
+  if (/^(पुन्हा|पुन्हा सांगा|दोहराएँ|repeat)$/i.test(raw.trim())) return 'repeat'
+  if (/उदाहरण|example sentences|डेमो वाक्य/i.test(raw)) return 'example'
+  if (/^(तिकीट|ticket)$/i.test(raw.trim())) return 'ticket'
   if (/विचारा|ask question|पृच्छा/i.test(raw)) return 'ask'
   return null
 }

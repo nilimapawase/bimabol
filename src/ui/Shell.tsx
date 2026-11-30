@@ -115,9 +115,32 @@ export function Shell({ lang, onLangChange, children, onDeleteAll }: Props) {
     }
     if (command === 'ask') {
       void (async () => {
-        const res = await askVoice(text, lang)
-        if (res.answer) speak(res.answer)
-        else speak(t(lang, 'faqNone'))
+        const q = text.replace(/विचारा|ask question|पृच्छा/gi, '').trim()
+        const res = await askVoice(q || text, lang)
+        if (res.answer) {
+          const when = res.sources?.[0]?.verified_on
+          speak(when ? `${res.answer}` : res.answer)
+        } else speak(t(lang, 'faqNone'))
+      })()
+      return
+    }
+    if (command === 'example') {
+      navigate('/demo')
+      return
+    }
+    if (command === 'next' || command === 'back' || command === 'repeat') {
+      window.dispatchEvent(new CustomEvent('bimabol-script', { detail: command }))
+      return
+    }
+    if (command === 'ticket' && !location.pathname.startsWith('/case/')) {
+      void (async () => {
+        const cases = await listAllCases()
+        const latest = cases[0]
+        if (!latest) {
+          speak(t(lang, 'noCases'))
+          return
+        }
+        navigate(`/case/${latest.id}`)
       })()
       return
     }

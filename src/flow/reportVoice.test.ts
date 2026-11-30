@@ -28,6 +28,9 @@ describe('report voice', () => {
     expect(voiceCommand('मदत')).toBe('help')
     expect(voiceCommand('किती वेळ')).toBe('clock')
     expect(voiceCommand('नुकसान सांगा')).toBe('report')
+    expect(voiceCommand('विचारा')).toBe('ask')
+    expect(voiceCommand('पुढे')).toBe('next')
+    expect(voiceCommand('उदाहरण')).toBe('example')
   })
 
   it('reads a spoken ticket and evidence', () => {
