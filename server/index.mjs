@@ -184,8 +184,9 @@ export function createApp(db, opts = {}) {
 
       if (req.method === 'POST' && path === '/api/anchor') {
         const body = await readBody(req)
-        const hash = String(body.hash ?? '').toLowerCase()
-        if (!/^[a-f0-9]{64}$/.test(hash)) {
+        const keys = body && typeof body === 'object' ? Object.keys(body) : []
+        const hash = String(body?.hash ?? '').toLowerCase()
+        if (keys.length !== 1 || keys[0] !== 'hash' || !/^[a-f0-9]{64}$/.test(hash)) {
           send(res, 400, { error: 'invalid-hash' })
           return
         }

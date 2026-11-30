@@ -54,14 +54,19 @@ const copy = {
     about1: 'BimaBol हे सरकारी किंवा विमा कंपनीचे ॲप नाही. डेटा फक्त या फोनवर राहतो.',
     about1Server:
       'BimaBol हे सरकारी किंवा विमा कंपनीचे ॲप नाही. सर्व्हरवर शेतकरी डेटा नाही; फक्त स्रोतबद्ध संदर्भ आणि वेळ पावती.',
-    about2: 'नोंद तपासणी कायदेशीर पुरावा नाही. फोनचे घड्याळ वापरले जाते.',
+    about2:
+      'नोंद तपासणी फोनवरील नोंदीतील फेरफार पकडते. फोनचे घड्याळ वापरले जाते. हा कायदेशीर पुरावा नाही.',
     about3: 'भाषा बदलल्याने बटणे आणि ओळख बदलते. बोलायचे असल्यास तीच भाषा वापरली जाते.',
+    aboutSpeech:
+      'वेब स्पीचला नेटवर्क लागतो. आवाज ब्राउझरच्या कंपनीकडे जाऊ शकतो. तो येथे साठवला जात नाही.',
     clockTitle: '७२ तासांचे घड्याळ',
     hours: 'तास',
     mins: 'मि',
     timeLeft: 'उरलेला वेळ',
     timeOver: 'उरलेला वेळ संपला',
     clockNote: 'अधिकृत सुरुवात वादग्रस्त असू शकते',
+    windowTension:
+      'आत्ताच कळवा. नियम पीक व आपत्तीनुसार बदलू शकतात. मार्गदर्शक ४८ तास आणि लोकसभा उत्तर ७२ तास सांगते.',
     clockGreen: 'पुरेसा वेळ',
     clockAmber: 'लवकर कळवा',
     clockRed: 'आत्ताच कळवा',
@@ -116,6 +121,8 @@ const copy = {
     lblTime: 'वेळ',
     lblTicket: 'तिकीट',
     holdMic: 'एकदा दाबा. ऐकत राहील. पुन्हा दाबा थांबवण्यासाठी.',
+    holdTalk: 'आवाज जास्त आहे. बटण दाबून धरा आणि बोला.',
+    readAloud: 'वाचा',
     micStart: 'माइक',
     micStop: 'बंद',
     heard: 'ऐकले',
@@ -215,14 +222,19 @@ const copy = {
     about1: 'BimaBol सरकारी या बीमा कंपनी का ऐप नहीं है. डेटा इसी फ़ोन पर रहता है.',
     about1Server:
       'BimaBol सरकारी या बीमा कंपनी का ऐप नहीं है. सर्वर पर किसान डेटा नहीं; सिर्फ़ संदर्भ और समय की रसीद.',
-    about2: 'रिकॉर्ड जाँच कानूनी सबूत नहीं है. फ़ोन की घड़ी इस्तेमाल होती है.',
+    about2:
+      'जाँच रिकॉर्ड में बदलाव पकड़ती है. फ़ोन की घड़ी इस्तेमाल होती है. यह कानूनी सबूत नहीं है.',
     about3: 'भाषा बदलने से बटन और लिखत बदलती है. बोलने पर वही भाषा चुनी जाती है.',
+    aboutSpeech:
+      'वेब स्पीच को नेटवर्क चाहिए. आवाज़ ब्राउज़र कंपनी को जा सकती है. यहाँ ऑडियो नहीं रखा जाता.',
     clockTitle: '७२ घंटे की घड़ी',
     hours: 'घंटे',
     mins: 'मि',
     timeLeft: 'बचा समय',
     timeOver: 'समय खत्म',
     clockNote: 'आधिकारिक शुरुआत विवादित हो सकती है',
+    windowTension:
+      'तुरंत बताएं. नियम फसल और आपदा के अनुसार बदल सकते हैं. दिशानिर्देश 48 घंटे और लोकसभा 72 घंटे कहती है.',
     clockGreen: 'काफी समय',
     clockAmber: 'जल्दी बताएँ',
     clockRed: 'अभी बताएँ',
@@ -277,6 +289,8 @@ const copy = {
     lblTime: 'समय',
     lblTicket: 'टिकट',
     holdMic: 'एक बार दबाएँ. सुनता रहेगा. रोकने के लिए फिर दबाएँ.',
+    holdTalk: 'शोर ज़्यादा है. बटन दबाकर बोलें.',
+    readAloud: 'पढ़ें',
     micStart: 'माइक',
     micStop: 'बंद',
     heard: 'सुना',
@@ -376,14 +390,19 @@ const copy = {
     about1: 'BimaBol is not a government or insurer app. Data stays on this phone.',
     about1Server:
       'BimaBol is not a government or insurer app. The server stores no farmer data, only sourced reference rows and time receipts.',
-    about2: 'The integrity check is not legal proof. It uses the phone clock.',
+    about2:
+      'The check detects edits to the record. It uses the phone clock. It is not legal proof.',
     about3: 'Changing language changes buttons and text. Speech uses that language too.',
+    aboutSpeech:
+      'Web Speech needs a network and may send audio to the browser vendor. This app does not store audio.',
     clockTitle: '72-hour clock',
     hours: 'h',
     mins: 'm',
     timeLeft: 'Time left',
     timeOver: 'Time is up',
     clockNote: 'The official start can be disputed',
+    windowTension:
+      'Report immediately. Rules can vary by crop and calamity. The guidelines say 48 hours and a Lok Sabha answer says 72 hours.',
     clockGreen: 'Enough time',
     clockAmber: 'Tell them soon',
     clockRed: 'Tell them now',
@@ -438,6 +457,8 @@ const copy = {
     lblTime: 'Time',
     lblTicket: 'Ticket',
     holdMic: 'Tap once. It keeps listening. Tap again to stop.',
+    holdTalk: 'Too much noise. Hold the button and speak.',
+    readAloud: 'Read aloud',
     micStart: 'Mic',
     micStop: 'Stop',
     heard: 'Heard',

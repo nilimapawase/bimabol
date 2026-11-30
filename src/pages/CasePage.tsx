@@ -232,6 +232,9 @@ export function CasePage({ lang }: { lang: SpeechLang }) {
       <section className="card tilt">
         <h2 className="text-xl font-bold">{t(lang, 'scriptTitle')}</h2>
         <p className="mt-2 whitespace-pre-wrap text-lg">{scriptLines.join('\n')}</p>
+        <button type="button" className="btn mt-3" onClick={() => speak(summary)}>
+          {t(lang, 'readAloud')}
+        </button>
         <div className="mt-4 flex flex-wrap gap-3">
           <a
             href={helplineHref()}
@@ -255,6 +258,33 @@ export function CasePage({ lang }: { lang: SpeechLang }) {
       </section>
       <section className="rounded-xl border border-slate-700 p-4">
         <h2 className="text-lg font-bold">{t(lang, 'ticketTitle')}</h2>
+        <form
+          className="mt-2 flex flex-col gap-2"
+          onSubmit={(e) => {
+            e.preventDefault()
+            const value = ticketInput.trim()
+            if (!validateTicket(value)) return
+            setTicketRepeat(value.split(''))
+          }}
+        >
+          <label className="text-sm" htmlFor="ticket-type">
+            {t(lang, 'ticketPh')}
+          </label>
+          <input
+            id="ticket-type"
+            className="min-h-12 rounded-xl border border-slate-500 bg-slate-900 px-3 text-lg"
+            value={ticketInput}
+            maxLength={30}
+            autoComplete="off"
+            onChange={(e) => setTicketInput(e.target.value)}
+          />
+          {!validateTicket(ticketInput) && ticketInput.trim().length > 0 && (
+            <p className="text-sm text-[var(--gold)]">{t(lang, 'ticketBad')}</p>
+          )}
+          <button type="submit" className="btn min-h-12">
+            {t(lang, 'ticketConfirm')}
+          </button>
+        </form>
         {!ticketRepeat ? (
           ticketInput ? (
             <p className="text-[var(--gold)]">

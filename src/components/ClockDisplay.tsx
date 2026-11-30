@@ -107,6 +107,7 @@ export function ClockDisplay({
         <p className="text-sm text-[var(--muted)]">
           {state.late ? t(lang, 'timeOver') : t(lang, 'timeLeft')} · {t(lang, 'clockNote')}
         </p>
+        <p className="text-sm">{t(lang, 'windowTension')}</p>
         <span className={`pill ${state.band}`}>{t(lang, WORD[state.band])}</span>
       </div>
     </div>

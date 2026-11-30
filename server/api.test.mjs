@@ -64,6 +64,21 @@ test('reference API health, faq, anchor', async () => {
   })
   assert.equal(badHash.status, 400)
 
+  const farmerPayload = await fetch(`${base}/api/anchor`, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({
+      hash,
+      name: 'राम',
+      mobile: '9820012345',
+      policy: 'MH-1',
+      crop: 'soybean',
+      village: 'खेडगाव',
+      photo: 'abc',
+    }),
+  })
+  assert.equal(farmerPayload.status, 400)
+
   const extract = await fetch(`${base}/api/extract`, {
     method: 'POST',
     headers: { 'content-type': 'application/json' },

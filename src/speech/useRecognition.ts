@@ -108,7 +108,10 @@ export function useRecognition(lang: SpeechLang) {
         return
       }
       if (event.error === 'audio-capture') setLastNoise(true)
-      if (event.error === 'network') return
+      if (event.error === 'network') {
+        setFailureCount((c) => c + 1)
+        return
+      }
       if (FAILURE_ERRORS.has(event.error)) setFailureCount((c) => c + 1)
     }
     rec.onend = () => {

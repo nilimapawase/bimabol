@@ -21,6 +21,7 @@ export function SafetyBanner({
     <aside className="card tilt">
       <p className="kicker">{t(lang, 'limit')}</p>
       <p>{t(lang, 'safety')}</p>
+      <p className="mt-2">{t(lang, 'windowTension')}</p>
       <p className="mt-2 text-[var(--gold)]">{t(lang, 'notGov')}</p>
     </aside>
   )

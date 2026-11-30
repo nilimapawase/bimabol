@@ -72,13 +72,16 @@ async function acceptPrivacy(page: import('@playwright/test').Page) {
 }
 
 async function say(page: import('@playwright/test').Page, text: string) {
+  const mic = page.getByRole('button', { name: /माइक|बंद/ })
+  if ((await mic.getAttribute('aria-pressed')) === 'true') {
+    await mic.click()
+    await expect(mic).toHaveAttribute('aria-pressed', 'false')
+  }
   await page.evaluate((line) => {
     ;(window as unknown as { __say: (text: string) => void }).__say(line)
   }, text)
-  const mic = page.getByRole('button', { name: 'माइक' })
-  if ((await mic.getAttribute('aria-pressed')) === 'true') await mic.click()
   await mic.click()
-  await page.waitForTimeout(200)
+  await page.waitForTimeout(300)
 }
 
 test('routes, voice report, case actions', async ({ page }) => {
@@ -114,7 +117,7 @@ test('routes, voice report, case actions', async ({ page }) => {
   await expect(page.getByText('जतन: ZX9812')).toBeVisible()
 
   await page.getByRole('button', { name: /विमा प्रत/ }).click()
-  await expect(page.getByText('४८ तास')).toBeVisible()
+  await expect(page.getByText('४८ तास / १० दिवस')).toBeVisible()
   await page.getByRole('button', { name: 'पुढे' }).click()
   await page.getByPlaceholder('उदा. ७२ तास कधी सुरू?').fill('१४४४७ ला काय सांगू')
   await page.getByRole('button', { name: 'उत्तर शोधा' }).click()
