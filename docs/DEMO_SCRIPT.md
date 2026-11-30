@@ -8,6 +8,5 @@
 | 1:10–1:35 | Case: script, Call 14447, WhatsApp | Exact helpline words. |
 | 1:35–1:55 | Ticket AB12CD char repeat | Saves ticket with time. |
 | 1:55–2:15 | Photo evidence tick | On-device, SHA-256, no GPS. |
-| 2:15–2:35 | Integrity ✓ then tamper demo | Not legal proof. |
-| 2:35–2:50 | Offline type + printable record | Clock keeps running. |
-| 2:50–3:00 | Limits | Not a claim filer. No pilot users yet. |
+| 2:15–2:30 | Integrity ✓ and time receipt | Hash only. Not legal proof. |
+| 2:30–2:45 | FAQ with source date, then delete | No answer means ask 14447. |

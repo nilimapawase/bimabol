@@ -135,7 +135,9 @@ npm run e2e
 
 ## Privacy
 
-With `docker compose`, cases are rows in SQLite on your machine. On the public HTTPS site, the same screens store the case in the phone's own database. No login, no Aadhaar, no GPS, no bank account number, no stored audio. See [SECURITY.md](SECURITY.md).
+Farmer names, mobiles, policy numbers, crops, villages, and photos stay in IndexedDB on the phone. Docker SQLite holds sourced reference rows and anchor hashes only. No login, no Aadhaar number, no GPS, no bank account number, no stored audio, no analytics. See [SECURITY.md](SECURITY.md).
+
+On this PC, if port 8080 is already in use, create a git-ignored `.env` with `BIMABOL_PORT=9091`. CI leaves the variable unset and curls `http://localhost:8080`.
 
 ## License
 

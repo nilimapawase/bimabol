@@ -39,6 +39,8 @@ docs/archive/
 evidence/photos
 data/*.sqlite
 data/e2e.sqlite
+data/anchor.key
+data/*.key
 test-results/
 playwright-report/
 blob-report/
