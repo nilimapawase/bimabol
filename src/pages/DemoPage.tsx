@@ -1,17 +1,10 @@
 import { useState } from 'react'
 import type { ParseKind } from '../config/steps'
-import { DEMO_HI_REPORTS, DEMO_MR_REPORTS } from '../config/demoReportSentences'
+import { DEMO_HI_REPORTS, DEMO_MIXED_REPORTS, DEMO_MR_REPORTS } from '../config/demoReportSentences'
 import { parseAnswer } from '../parse/index'
 import { parseFreeReport } from '../parse/reportParser'
 import { t } from '../i18n'
 import type { SpeechLang } from '../speech/useSpeech'
-
-const DEMO_KINDS: { value: ParseKind; label: string }[] = [
-  { value: 'text', label: 'text' },
-  { value: 'digits', label: 'digits' },
-  { value: 'time', label: 'time' },
-  { value: 'keyword', label: 'keyword' },
-]
 
 type Example = {
   label: string
@@ -67,11 +60,10 @@ export function DemoPage({ lang }: { lang: SpeechLang }) {
   const [keywords, setKeywords] = useState('शाळा')
   const [result, setResult] = useState<unknown>(null)
 
-  const runParse = () => {
+  const runParse = (text = input, nextKind = kind, nextKeywords = keywords) => {
     const kws =
-      kind === 'keyword' ? keywords.split(/[\s,]+/).filter(Boolean) : undefined
-    const parsed = parseAnswer(input, kind, kws)
-    setResult(parsed)
+      nextKind === 'keyword' ? nextKeywords.split(/[\s,]+/).filter(Boolean) : undefined
+    setResult(parseAnswer(text, nextKind, kws))
   }
 
   const pickReport = (text: string) => {
@@ -91,6 +83,7 @@ export function DemoPage({ lang }: { lang: SpeechLang }) {
         <div className="mt-4 grid gap-6 sm:grid-cols-2">
           <SentenceList title="मराठी (10)" items={DEMO_MR_REPORTS} onPick={pickReport} />
           <SentenceList title="हिंदी (10)" items={DEMO_HI_REPORTS} onPick={pickReport} />
+          <SentenceList title="मिश्र (5)" items={DEMO_MIXED_REPORTS} onPick={pickReport} />
         </div>
       </section>
 
@@ -98,47 +91,18 @@ export function DemoPage({ lang }: { lang: SpeechLang }) {
         <MicroDemo title="मराठी micro (5)" items={MR_EXAMPLES} onPick={(ex) => {
           setInput(ex.text)
           setKind(ex.kind)
+          const nextKeywords = ex.keywords ?? keywords
           if (ex.keywords) setKeywords(ex.keywords)
-          setResult(null)
+          runParse(ex.text, ex.kind, nextKeywords)
         }} />
         <MicroDemo title="हिंदी micro (5)" items={HI_EXAMPLES} onPick={(ex) => {
           setInput(ex.text)
           setKind(ex.kind)
+          const nextKeywords = ex.keywords ?? keywords
           if (ex.keywords) setKeywords(ex.keywords)
-          setResult(null)
+          runParse(ex.text, ex.kind, nextKeywords)
         }} />
       </section>
-
-      <label className="flex flex-col gap-2">
-        <span>{t(lang, 'parseMode')}</span>
-        <select
-          value={kind}
-          onChange={(e) => setKind(e.target.value as ParseKind)}
-          className="input"
-        >
-          {DEMO_KINDS.map((k) => (
-            <option key={k.value} value={k.value}>
-              {k.label}
-            </option>
-          ))}
-        </select>
-      </label>
-
-      {kind === 'keyword' && (
-        <label className="flex flex-col gap-2">
-          <span>{t(lang, 'keywords')}</span>
-          <input type="text" value={keywords} onChange={(e) => setKeywords(e.target.value)} className="input" />
-        </label>
-      )}
-
-      <label className="flex flex-col gap-2">
-        <span>{t(lang, 'input')}</span>
-        <textarea value={input} onChange={(e) => setInput(e.target.value)} rows={4} className="input" />
-      </label>
-
-      <button type="button" onClick={runParse} className="btn primary">
-        {t(lang, 'parseBtn')}
-      </button>
 
       <pre className="overflow-x-auto rounded-xl border border-slate-700 bg-slate-950 p-4 text-base">
         {JSON.stringify(result, null, 2)}

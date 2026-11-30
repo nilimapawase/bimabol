@@ -1,0 +1,28 @@
+# SPEC traceability (strict read of repo — 2026-11-30)
+
+Status: **Done** | **Partial** | **Missing**
+
+| ID | Requirement | Implementation | Status | Test |
+|----|-------------|----------------|--------|------|
+| R1 | Routes /, /report, /case/:id, /demo, /about | `src/App.tsx` | Done | Manual / build |
+| R2 | Dexie storage; privacy flag localStorage | `src/db/database.ts`, `storage/store.ts` | Done | `caseService.test.ts` |
+| R3 | Report flow steps 1–6 | `src/pages/ReportPage.tsx` | Done | Manual / parser tests |
+| R4 | 36 districts, crops, loss, time parser | `src/parse/vocab.ts`, `reportParser.ts` | Done | `reportParser.test.ts` (25) |
+| R5 | 72h clock colour + icon + reload | `src/domain/clock.ts`, `ClockDisplay.tsx` | Done | `clock.test.ts` |
+| R6 | Reminders 24/12/6/1h | `clockReminders.ts`, `ClockDisplay` | Done | `clockReminders.test.ts` |
+| R7 | Case script, 14447, WhatsApp, ticket | `CasePage.tsx` | Done | Manual |
+| R8 | Evidence + photo SHA-256 IndexedDB | `utils/photo.ts`, `CasePage` | Done | Manual |
+| R9 | Hash-chained event log + verify UI | `domain/hashChain.ts` | Done | `hashChain.test.ts` |
+| R10 | Export print / share / JSON | `PrintPage.tsx`, `CasePage` | Done | Manual |
+| R11 | Operator profiles | `HomePage`, `database.ensureDemoProfiles` | Done | Manual |
+| R12 | Demo 10+10+5 parser box | `DemoPage`, `demoReportSentences.ts` | Done | Manual |
+| R13 | Voice: beep, 8s, conf 0.6/0.35, latin retry | `VoiceMic.tsx`, `useRecognition.ts` | Done | Manual |
+| R14 | Voice only (no typing fallback) | `VoiceMic.tsx`, pages | Done | e2e + manual |
+| R15 | Global mic dock all screens | `Shell.tsx`, `voiceSession.tsx` | Done | e2e |
+| R16 | docker compose on port 8080, no keys | `Dockerfile`, `docker-compose.yml` | Done | CI workflow |
+| R17 | Security headers CSP | `nginx/nginx.conf`, `vercel.json` | Done | curl in CI |
+| R18 | Delete all wipes IDB + caches | `wipeAllData` | Done | Manual |
+| R19 | Vitest parser/clock/hash/intents | `*.test.ts` | Done | `npm test` |
+| R20 | Playwright e2e | `e2e/app.spec.ts` | Done | `npm run e2e` |
+| R21 | docs/round1.txt | `docs/round1.txt` | Done | read |
+| R22 | PWA BimaBol name, lang mr | `vite.config.ts`, `index.html` | Done | Manual |

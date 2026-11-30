@@ -123,6 +123,5 @@ export function useRecognition(lang: SpeechLang) {
     clearTranscript,
     lastNoise,
     clearNoise,
-    showTypedFallback: failureCount >= 2 || permissionDenied || !supported,
   }
 }

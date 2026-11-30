@@ -25,6 +25,9 @@ describe('report voice', () => {
     expect(voiceCommand('फोन करा')).toBe('call')
     expect(voiceCommand('14447 वर कळवा')).toBe('call')
     expect(voiceCommand('गाव बदला')).toBe('changeVillage')
+    expect(voiceCommand('मदत')).toBe('help')
+    expect(voiceCommand('किती वेळ')).toBe('clock')
+    expect(voiceCommand('नुकसान सांगा')).toBe('report')
   })
 
   it('reads a spoken ticket and evidence', () => {

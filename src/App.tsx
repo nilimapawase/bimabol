@@ -4,6 +4,8 @@ import { DemoPage } from './pages/DemoPage'
 import { Shell } from './ui/Shell'
 import type { SpeechLang } from './speech/useSpeech'
 import { wipeAllData } from './db/database'
+import { t } from './i18n'
+import { VoiceProvider } from './speech/voiceSession'
 import { HomePage } from './pages/HomePage'
 import { ReportPage } from './pages/ReportPage'
 import { CasePage } from './pages/CasePage'
@@ -23,6 +25,7 @@ function App() {
   }
 
   return (
+    <VoiceProvider idlePrompt={t(lang, 'helpLine')}>
     <Shell
       lang={lang}
       onLangChange={(next) => {
@@ -54,6 +57,7 @@ function App() {
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </Shell>
+    </VoiceProvider>
   )
 }
 

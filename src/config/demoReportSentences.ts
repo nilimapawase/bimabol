@@ -24,3 +24,11 @@ export const DEMO_HI_REPORTS: readonly string[] = [
   'ज्वारी पूर कल शाम',
   'बाजरी गारपीट आज',
 ]
+
+export const DEMO_MIXED_REPORTS: readonly string[] = [
+  'आज morning मध्ये hailstorm आला, my soyabean damage झाले.',
+  'Hail on cotton in Wardha yesterday night',
+  'flood in tur field today दुपारी',
+  'sugarcane cloudburst काल',
+  'onion damage hail आज सकाळी',
+]

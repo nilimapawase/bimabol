@@ -9,6 +9,9 @@ export type VoiceCommand =
   | 'changeVillage'
   | 'slow'
   | 'stop'
+  | 'help'
+  | 'clock'
+  | 'report'
   | null
 
 export function voiceCommand(raw: string): VoiceCommand {
@@ -23,6 +26,9 @@ export function voiceCommand(raw: string): VoiceCommand {
     return 'call'
   if (/हळू|धीरे|slow/i.test(raw)) return 'slow'
   if (/थांबा|थांब|stop|ruk/i.test(raw)) return 'stop'
+  if (/मदत|help|आज्ञा/i.test(raw)) return 'help'
+  if (/किती वेळ|घड्याळ दाखव|time left|कितना समय/i.test(raw)) return 'clock'
+  if (/नुकसान सांगा|नवीन नोंद|start report/i.test(raw)) return 'report'
   return null
 }
 

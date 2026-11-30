@@ -1,7 +1,6 @@
 import { useMemo, useState, type Dispatch, type SetStateAction } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { SafetyBanner } from '../components/SafetyBanner'
-import { dialHelpline } from '../constants/helpline'
 import { createCaseFromDraft, type ReportDraft } from '../db/caseService'
 import { getActiveProfileId, db } from '../db/database'
 import { parseConfirmIntent } from '../flow/intents'
@@ -10,7 +9,7 @@ import { parseFreeReport, cropLabel, lossLabel } from '../parse/reportParser'
 import type { CropId } from '../parse/vocab'
 import { t } from '../i18n'
 import type { SpeechLang } from '../speech/useSpeech'
-import { VoiceMic } from '../ui/VoiceMic'
+import { useVoiceSession } from '../speech/voiceSession'
 
 type Step = 'who' | 'otherName' | 'setup' | 'report' | 'gaps' | 'confirm'
 
@@ -110,10 +109,7 @@ export function ReportPage({
     if (command === 'hindi') onLang('hi-IN')
     if (command === 'english') onLang('en-IN')
     if (command === 'marathi') onLang('mr-IN')
-    if (command === 'call') {
-      dialHelpline()
-      return
-    }
+    if (command === 'call') return
     if (command === 'changeVillage') {
       setGapField('village')
       setStep('gaps')
@@ -187,10 +183,12 @@ export function ReportPage({
     }
   }
 
+  useVoiceSession(prompt, onHeard)
+
   return (
     <div className="card rise flex flex-col gap-4">
       <SafetyBanner lang={lang} speakOnMount />
-      <VoiceMic lang={lang} prompt={prompt} onHeard={onHeard} />
+      <p className="text-lg">{prompt}</p>
       {step === 'who' && (
         <div className="flex flex-wrap gap-3">
           <button

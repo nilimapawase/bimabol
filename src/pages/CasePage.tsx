@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { SafetyBanner } from '../components/SafetyBanner'
 import { ClockDisplay } from '../components/ClockDisplay'
-import { HELPLINE_TEL, dialHelpline } from '../constants/helpline'
+import { HELPLINE_TEL } from '../constants/helpline'
 import { evidenceFromSpeech, spokenTicket, voiceCommand } from '../flow/reportVoice'
 import { parseConfirmIntent } from '../flow/intents'
 import { t } from '../i18n'
@@ -14,8 +14,8 @@ import type { CaseRecord } from '../db/types'
 import { cropLabel, lossLabel } from '../parse/reportParser'
 import { appendEvent } from '../domain/hashChain'
 import { processPhotoFile } from '../utils/photo'
-import { VoiceMic } from '../ui/VoiceMic'
 import { useSpeech } from '../speech/useSpeech'
+import { useVoiceSession } from '../speech/voiceSession'
 
 export function CasePage({ lang }: { lang: SpeechLang }) {
   const { speak } = useSpeech(lang)
@@ -88,6 +88,11 @@ export function CasePage({ lang }: { lang: SpeechLang }) {
     setTicketPrompt(t(lang, 'ticketConfirmVoice'))
   }, [ticketRepeat, lang, speak])
 
+  const heardRef = useRef<(text: string) => void>(() => {})
+  useVoiceSession(c ? ticketPrompt || t(lang, 'ticketAsk') : t(lang, 'helpLine'), (text) => {
+    heardRef.current(text)
+  })
+
   if (!c) {
     return (
       <p>
@@ -127,7 +132,6 @@ export function CasePage({ lang }: { lang: SpeechLang }) {
 
   const onHeard = (text: string) => {
     if (voiceCommand(text) === 'call') {
-      dialHelpline()
       void logCallTap()
       return
     }
@@ -160,6 +164,7 @@ export function CasePage({ lang }: { lang: SpeechLang }) {
     setTicketInput(ticket)
     if (validateTicket(ticket)) setTicketRepeat(ticket.split(''))
   }
+  heardRef.current = onHeard
 
   const confirmTicket = async () => {
     if (!id) return
@@ -221,11 +226,6 @@ export function CasePage({ lang }: { lang: SpeechLang }) {
       <p className={ok ? 'text-emerald-400' : 'text-amber-400'}>
         {ok ? t(lang, 'integrityOk') : t(lang, 'integrityBad')}
       </p>
-      <VoiceMic
-        lang={lang}
-        prompt={ticketPrompt || t(lang, 'ticketAsk')}
-        onHeard={onHeard}
-      />
       <section className="card tilt">
         <h2 className="text-xl font-bold">{t(lang, 'scriptTitle')}</h2>
         <p className="mt-2 whitespace-pre-wrap text-lg">{scriptLines.join('\n')}</p>

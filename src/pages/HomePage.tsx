@@ -14,11 +14,10 @@ import type { CaseRecord, Profile } from '../db/types'
 import { cropLabel, lossLabel } from '../parse/reportParser'
 import { t } from '../i18n'
 import { parseDigits } from '../parse/digits'
-import { useSpeech, type SpeechLang } from '../speech/useSpeech'
-import { VoiceMic } from '../ui/VoiceMic'
+import type { SpeechLang } from '../speech/useSpeech'
+import { useVoiceSession } from '../speech/voiceSession'
 
 export function HomePage({ lang }: { lang: SpeechLang }) {
-  const { speak } = useSpeech(lang)
   const [cases, setCases] = useState<CaseRecord[]>([])
   const [profiles, setProfiles] = useState<Profile[]>([])
   const [activeId, setActiveId] = useState('')
@@ -34,10 +33,6 @@ export function HomePage({ lang }: { lang: SpeechLang }) {
   useEffect(() => {
     void reload()
   }, [])
-
-  useEffect(() => {
-    speak(t(lang, 'openLine'))
-  }, [lang, speak])
 
   const board = useMemo(() => {
     const withTicket = cases.filter((c) => c.ticket).length
@@ -81,8 +76,9 @@ export function HomePage({ lang }: { lang: SpeechLang }) {
       return
     }
     setDraftProfile((d) => (d ? `${d} ${maybeName}` : maybeName))
-    speak(t(lang, 'setupSay'))
   }
+
+  useVoiceSession(t(lang, 'openLine'), onProfileVoice)
 
   return (
     <div className="flex flex-col gap-4">
@@ -135,11 +131,7 @@ export function HomePage({ lang }: { lang: SpeechLang }) {
             </button>
           ))}
         </div>
-        <VoiceMic
-          lang={lang}
-          prompt={t(lang, 'profileVoiceSay')}
-          onHeard={onProfileVoice}
-        />
+        <p className="mt-3 text-sm text-[var(--muted)]">{t(lang, 'profileVoiceSay')}</p>
       </section>
 
       <Link to="/report" className="hero-cta">

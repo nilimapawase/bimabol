@@ -10,7 +10,7 @@ Insured smallholders in Maharashtra, family members, and service-centre operator
 
 ## Depends on / what if costly or stops
 
-No backend, no paid API, no login. Hosting cost stays small. Web Speech needs a network because the browser vendor recognises speech. If the microphone fails, the same steps can be typed. 14447, the Crop Insurance App, the bank, and the agriculture office remain the official route. A paid speech API is not part of this build.
+No backend, no paid API, no login. Hosting cost stays small. Web Speech needs a network because the browser vendor recognises speech. 14447, the Crop Insurance App, the bank, and the agriculture office remain the official route. A paid speech API is not part of this build.
 
 ## Launch plan
 

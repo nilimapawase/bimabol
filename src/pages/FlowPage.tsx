@@ -23,7 +23,6 @@ export function FlowPage({ lang }: Props) {
   })
 
   const [privacyOpen, setPrivacyOpen] = useState(shouldBlockMic())
-  const [typed, setTyped] = useState('')
   const [answers, setAnswers] = useState<SavedAnswer[]>(() => loadAnswers())
   const prevListening = useRef(false)
 
@@ -72,20 +71,9 @@ export function FlowPage({ lang }: Props) {
     recognition,
   ])
 
-  const submitTyped = () => {
-    const text = typed.trim()
-    if (!text) return
-    if (flow.phase === 'confirm') flow.submitConfirm(text)
-    else flow.submitAnswer(text)
-    setTyped('')
-    recognition.clearTranscript()
-  }
-
   useEffect(() => {
     setAnswers(loadAnswers())
   }, [flow.saved])
-
-  const showField = recognition.showTypedFallback
 
   return (
     <div className="flex flex-col gap-6">
@@ -145,27 +133,6 @@ export function FlowPage({ lang }: Props) {
           </p>
         )}
       </div>
-
-      {showField && flow.phase !== 'done' && (
-        <div className="flex flex-col gap-2">
-          <label className="text-lg">
-            टाइप करा / Type answer
-            <input
-              type="text"
-              value={typed}
-              onChange={(e) => setTyped(e.target.value)}
-              className="mt-2 w-full rounded-xl border border-slate-600 bg-slate-900 px-4 py-3 text-xl"
-            />
-          </label>
-          <button
-            type="button"
-            onClick={submitTyped}
-            className="rounded-xl bg-sky-700 py-3 font-semibold"
-          >
-            पाठवा / Submit
-          </button>
-        </div>
-      )}
 
       {flow.rawAnswer && (
         <p className="text-slate-300">Read-back: {flow.readBackText}</p>

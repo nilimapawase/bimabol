@@ -4,7 +4,7 @@ Marathi voice assistant for the first hours after hail, flood, or a similar loca
 
 The farmer speaks. BimaBol turns that into a record (crop, village, loss, time), reads it back, starts a conservative clock, reads the words for helpline **14447**, saves the SMS ticket, and keeps evidence on the phone. It does not file a claim, predict a payout, or replace 14447, the Crop Insurance App, the bank, or the agriculture office.
 
-Speaking and listening complete every step — there is **no typing fallback** in the report or case flows (use Chrome with the microphone). Large tap buttons (who, confirm) assist family members; evidence can still be ticked by tap or voice.
+Speaking and listening complete every step. There is no typing fallback. A gold microphone stays on every screen. Large tap buttons (who, confirm, evidence) sit beside the voice path.
 
 ## 72-hour clock (where to see it)
 
@@ -42,7 +42,7 @@ Open that link on Android Chrome, allow the microphone, and add to Home screen.
 docker compose up --build
 ```
 
-Open **http://localhost:9191** on the host. Inside the container nginx still listens on port 8080; **9191** is used on the host so it does not clash with other software on port 8080 or 9080. No `.env` is required.
+Open **http://localhost:8080**. No `.env` is required.
 
 After you change code: run `docker compose up --build` again to refresh the container image.
 
@@ -60,7 +60,7 @@ After you change code: run `docker compose up --build` again to refresh the cont
 ## Voice flow (matches the product spec)
 
 1. **नुकसान सांगा** — spoken opening line on Home.
-2. Who: for you or for another farmer (say it; no typing unless the mic fails).
+2. Who: for you or for another farmer (say it, or tap **माझे** / **दुसऱ्याचे**).
 3. Mobile, policy, branch — by voice, then **हो**.
 4. Free report sentence; gaps at most three times.
 5. Read-back; **हो** saves, **गाव बदला** fixes village, **हिंदी** / **English** / **फोन करा**.
@@ -71,7 +71,11 @@ After you change code: run `docker compose up --build` again to refresh the cont
 
 ## Demo data
 
-Profile **डेमो डेटा — राजू पाटील** (9876543210). On **`/demo`**, tap **10 Marathi + 10 Hindi** report sentences (`src/config/demoReportSentences.ts`) to inject parser output without a mic. Parser regression tests use the same sentences in `src/parse/reportParser.test.ts`.
+Profile **डेमो डेटा — राजू पाटील** (9876543210). On **`/demo`**, tap **10 Marathi, 10 Hindi, and 5 mixed** sentences (`src/config/demoReportSentences.ts`) to inject parser output. Parser tests use the same sentences in `src/parse/reportParser.test.ts`.
+
+```bash
+npm run e2e
+```
 
 ### End-to-end voice checklist (manual, HTTPS)
 
@@ -79,7 +83,7 @@ Profile **डेमो डेटा — राजू पाटील** (98765432
 2. Case: hear clock + 14447 script; **Call 14447**; say ticket → character repeat → **हो**.
 3. Evidence: say **फोटो काढले** or tap checklist; **Share** / **Print** (Self-maintained farmer record).
 4. Reload: clock and record persist; reminders fire once per threshold on the case screen.
-5. Offline banner: type fallback only; clock still runs.
+5. Offline banner: the clock still runs. Speech needs a network; use the microphone again when you are back online.
 
 **Marathi (10):**
 

@@ -14,18 +14,22 @@ type Props = {
 }
 
 function beep() {
-  const Ctx = window.AudioContext
-  if (!Ctx) return
-  const ctx = new Ctx()
-  const osc = ctx.createOscillator()
-  const gain = ctx.createGain()
-  osc.frequency.value = 880
-  gain.gain.value = 0.04
-  osc.connect(gain)
-  gain.connect(ctx.destination)
-  osc.start()
-  osc.stop(ctx.currentTime + 0.08)
-  osc.onended = () => void ctx.close()
+  try {
+    const Ctx = window.AudioContext
+    if (!Ctx) return
+    const ctx = new Ctx()
+    const osc = ctx.createOscillator()
+    const gain = ctx.createGain()
+    osc.frequency.value = 880
+    gain.gain.value = 0.04
+    osc.connect(gain)
+    gain.connect(ctx.destination)
+    osc.start()
+    osc.stop(ctx.currentTime + 0.08)
+    osc.onended = () => void ctx.close()
+  } catch {
+    /* beep is optional */
+  }
 }
 
 export function VoiceMic({ lang, prompt, onHeard }: Props) {
@@ -129,9 +133,19 @@ export function VoiceMic({ lang, prompt, onHeard }: Props) {
         disabled={privacy || !rec.supported}
         aria-pressed={rec.listening}
         aria-label={rec.listening ? t(lang, 'micStop') : t(lang, 'micStart')}
+        onClick={() => {
+          if (privacy || !rec.supported) return
+          if (holdMode.current) {
+            holdMode.current = false
+            return
+          }
+          if (!rec.listening) {
+            beep()
+            rec.start()
+          } else rec.stop()
+        }}
         onPointerDown={(e) => {
           if (privacy || !rec.supported) return
-          e.preventDefault()
           holdMode.current = false
           clearHold()
           holdTimer.current = setTimeout(() => {
@@ -141,17 +155,20 @@ export function VoiceMic({ lang, prompt, onHeard }: Props) {
               rec.start()
             }
           }, 400)
-          e.currentTarget.setPointerCapture(e.pointerId)
+          try {
+            e.currentTarget.setPointerCapture(e.pointerId)
+          } catch {
+            /* synthetic clicks may not capture */
+          }
         }}
         onPointerUp={(e) => {
           clearHold()
           if (holdMode.current) rec.stop()
-          else if (!rec.listening) {
-            beep()
-            rec.start()
-          } else rec.stop()
-          holdMode.current = false
-          e.currentTarget.releasePointerCapture(e.pointerId)
+          try {
+            e.currentTarget.releasePointerCapture(e.pointerId)
+          } catch {
+            /* already released */
+          }
         }}
         onPointerCancel={() => {
           clearHold()

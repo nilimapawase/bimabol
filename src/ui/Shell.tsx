@@ -1,8 +1,14 @@
 import { useEffect, useState, type ReactNode } from 'react'
-import { Link, useLocation } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import type { SpeechLang } from '../speech/useSpeech'
-import { HELPLINE_TEL } from '../constants/helpline'
+import { useSpeech } from '../speech/useSpeech'
+import { HELPLINE_TEL, dialHelpline } from '../constants/helpline'
 import { t } from '../i18n'
+import { voiceCommand } from '../flow/reportVoice'
+import { VoiceMic } from './VoiceMic'
+import { useVoiceDock } from '../speech/voiceSession'
+import { clockState } from '../domain/clock'
+import { getActiveProfileId, getCase, listCases } from '../db/database'
 
 type Props = {
   lang: SpeechLang
@@ -13,6 +19,9 @@ type Props = {
 }
 
 export function Shell({ lang, onLangChange, children, onDeleteAll }: Props) {
+  const dock = useVoiceDock()
+  const { speak } = useSpeech(lang)
+  const navigate = useNavigate()
   const [online, setOnline] = useState(
     typeof navigator !== 'undefined' ? navigator.onLine : true,
   )
@@ -38,6 +47,60 @@ export function Shell({ lang, onLangChange, children, onDeleteAll }: Props) {
 
   const active = (to: string) =>
     location.pathname === to || (to !== '/' && location.pathname.startsWith(to))
+
+  const speakClock = async () => {
+    const caseMatch = location.pathname.match(/^\/case\/([^/]+)/)
+    let eventIso: string | undefined
+    if (caseMatch) {
+      eventIso = (await getCase(caseMatch[1]!))?.eventTimeIso
+    }
+    if (!eventIso) {
+      const pid = await getActiveProfileId()
+      const cases = await listCases(pid)
+      eventIso = cases[0]?.eventTimeIso
+    }
+    if (!eventIso) {
+      speak(t(lang, 'noCases'))
+      return
+    }
+    const state = clockState(Date.parse(eventIso))
+    if (state.late) speak(t(lang, 'clockLateMsg'))
+    else speak(`${state.hours} ${t(lang, 'hours')} ${state.minutes} ${t(lang, 'mins')}`)
+  }
+
+  const onDockHeard = (text: string) => {
+    const command = voiceCommand(text)
+    if (command === 'call') {
+      dialHelpline()
+      dock.dispatch(text)
+      return
+    }
+    if (command === 'hindi') {
+      onLangChange('hi-IN')
+      return
+    }
+    if (command === 'english') {
+      onLangChange('en-IN')
+      return
+    }
+    if (command === 'marathi') {
+      onLangChange('mr-IN')
+      return
+    }
+    if (command === 'help') {
+      speak(t(lang, 'helpLine'))
+      return
+    }
+    if (command === 'clock') {
+      void speakClock()
+      return
+    }
+    if (command === 'report' && location.pathname !== '/report') {
+      navigate('/report')
+      return
+    }
+    dock.dispatch(text)
+  }
 
   return (
     <div className="app-shell">
@@ -77,6 +140,7 @@ export function Shell({ lang, onLangChange, children, onDeleteAll }: Props) {
         </nav>
       </header>
       <main className="stage flex flex-1 flex-col gap-4">{children}</main>
+      <VoiceMic lang={lang} prompt={dock.prompt} onHeard={onDockHeard} />
       <div className="dock">
         {confirmDelete ? (
           <>
