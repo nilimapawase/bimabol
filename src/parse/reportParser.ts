@@ -48,14 +48,85 @@ function norm(s: string): string {
   return foldDevanagari(foldLatin(s)).toLowerCase()
 }
 
+/** Keep ु/ो so पाणी and मोबाईल are not पुणे or मुंबई. */
+function districtFold(input: string): string {
+  return input
+    .normalize('NFC')
+    .replace(/[\u093E\u093F\u0940\u0902\u0903\u0901\u093C\u094D]/g, '')
+    .replace(/ू/g, 'ु')
+    .replace(/[शषणळ]/g, (ch) => ({ श: 'स', ष: 'स', ण: 'न', ळ: 'ल' })[ch] ?? ch)
+    .toLowerCase()
+}
+
+function matchDistrict(raw: string): string | undefined {
+  const tokens = raw
+    .split(/[\s,.:;!?।]+/)
+    .filter(Boolean)
+    .map(districtFold)
+  for (const d of DISTRICTS) {
+    for (const name of d.names) {
+      const folded = districtFold(name)
+      if (folded.length < 2) continue
+      if (tokens.some((token) => token === folded)) return d.id
+    }
+  }
+  return fuzzyDistrict(raw)
+}
+
+function stripMatra(input: string): string {
+  return input
+    .normalize('NFC')
+    .replace(/[\u093A\u093E-\u094C\u0951-\u0954\u093B\u093C\u0902\u0903\u0901]/g, '')
+    .toLowerCase()
+}
+
+function stripHalant(input: string): string {
+  return input.replace(/\u094D/g, '')
+}
+
+function mapSimilar(input: string): string {
+  return input.replace(/[शषणळ]/g, (ch) =>
+    ({ श: 'स', ष: 'स', ण: 'न', ळ: 'ल' })[ch] ?? ch,
+  )
+}
+
+/** Inflection only: ला, चे/च्या, वर. Not the व left by पूर्वी. */
+function isInflection(rest: string): boolean {
+  return /^(ल|च|यच|वर|त|न|कड|मध|स|य)$/.test(rest)
+}
+
+function aliasHit(text: string, alias: string): boolean {
+  if (alias.includes(' ')) return norm(text).includes(norm(alias))
+  const aliasStrip = stripMatra(alias)
+  const aliasLoose = mapSimilar(stripHalant(aliasStrip))
+  const tokens = text.split(/[\s,.:;!?।]+/).filter(Boolean)
+  for (const token of tokens) {
+    const tokenStrip = stripMatra(token)
+    if (tokenStrip === aliasStrip) return true
+    const tokenLoose = mapSimilar(stripHalant(tokenStrip))
+    if (
+      aliasLoose.length >= 3 &&
+      tokenLoose === aliasLoose &&
+      aliasStrip.includes('\u094D') === tokenStrip.includes('\u094D')
+    ) {
+      return true
+    }
+    if (aliasLoose.length >= 2 && tokenLoose.startsWith(aliasLoose)) {
+      const rest = tokenLoose.slice(aliasLoose.length)
+      if (isInflection(rest)) return true
+    }
+  }
+  if (/^[a-z0-9 -]+$/i.test(alias) && norm(text).includes(norm(alias))) return true
+  return false
+}
+
 function matchAlias<T extends string>(
   text: string,
   table: Record<T, string[]>,
 ): T | undefined {
-  const n = norm(text)
   for (const [id, aliases] of Object.entries(table) as [T, string[]][]) {
-    for (const a of aliases) {
-      if (n.includes(norm(a))) return id
+    for (const alias of aliases) {
+      if (aliasHit(text, alias)) return id
     }
   }
   return undefined
@@ -75,15 +146,7 @@ export function parseFreeReport(
   out.crop = matchAlias(raw, CROP_ALIASES)
   out.loss = matchAlias(raw, LOSS_ALIASES)
 
-  for (const d of DISTRICTS) {
-    for (const name of d.names) {
-      if (norm(raw).includes(norm(name))) {
-        out.district = d.id
-        break
-      }
-    }
-  }
-  if (!out.district) out.district = fuzzyDistrict(raw)
+  out.district = matchDistrict(raw)
 
   const taluka = raw.match(/तालुक[ा्या]\s+([^\s,।.]+)/) ?? raw.match(/taluka\s+([A-Za-z]+)/i)
   if (taluka?.[1]) out.taluka = taluka[1].trim()

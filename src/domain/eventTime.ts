@@ -1,4 +1,4 @@
-import { foldDevanagari, foldLatin } from '../parse/fold'
+import { foldDevanagari } from '../parse/fold'
 
 function kolkataParts(d: Date): { y: number; m: number; d: number; h: number; min: number } {
   const fmt = new Intl.DateTimeFormat('en-CA', {
@@ -74,26 +74,66 @@ export function formatIst(iso: string): string {
   }).format(d)
 }
 
+function withAsciiDigits(raw: string): string {
+  return raw.replace(/[०-९]/g, (ch) => String(ch.charCodeAt(0) - 0x0966))
+}
+
+const HOUR_WORDS: [string, number][] = [
+  ['दहा', 10],
+  ['दस', 10],
+  ['नऊ', 9],
+  ['नौ', 9],
+  ['आठ', 8],
+  ['सात', 7],
+  ['सहा', 6],
+  ['छह', 6],
+  ['पाच', 5],
+  ['पाँच', 5],
+  ['पांच', 5],
+  ['चार', 4],
+  ['तीन', 3],
+  ['दोन', 2],
+  ['दो', 2],
+  ['एक', 1],
+]
+
+/** "N तासांपूर्वी" / "N घंटे पहले" on the original text, before matras are folded away. */
+function hoursAgoIso(raw: string, now: Date): string | null {
+  const text = withAsciiDigits(raw)
+  const digit =
+    text.match(/(\d+)\s*तास(?:ां|ा)?पूर्वी/) ??
+    text.match(/(\d+)\s*hours?\s*ago/i) ??
+    text.match(/(\d+)\s*घंट(?:े|ा|ों)?\s*पहले/)
+  let h = digit ? Number(digit[1]) : NaN
+  if (!Number.isFinite(h)) {
+    for (const [word, n] of HOUR_WORDS) {
+      const re = new RegExp(
+        `${word}\\s*(?:तास(?:ां|ा)?पूर्वी|घंट(?:े|ा|ों)?\\s*पहले)`,
+      )
+      if (re.test(text)) {
+        h = n
+        break
+      }
+    }
+  }
+  if (!Number.isFinite(h) || h <= 0 || h > 240) return null
+  const p = kolkataParts(new Date(now.getTime() - h * 60 * 60 * 1000))
+  const hour = p.h === 24 ? 0 : p.h
+  return toIso(p.y, p.m, p.d, hour, p.min)
+}
+
 /** Earliest plausible instant in IST for spoken time phrase. */
 export function parseEventTimePhrase(
   raw: string,
   now: Date = new Date(),
 ): string | null {
-  const dev = foldDevanagari(raw)
-  const lat = foldLatin(raw).toLowerCase()
-
-  const hoursAgo = dev.match(/(\d+)\s*तासां?पूर्वी/) ?? lat.match(/(\d+)\s*hours?\s*ago/)
-  if (hoursAgo) {
-    const h = Number(hoursAgo[1])
-    const ms = now.getTime() - h * 60 * 60 * 1000
-    const p = kolkataParts(new Date(ms))
-    return toIso(p.y, p.m, p.d, p.h, p.min)
-  }
+  const ago = hoursAgoIso(raw, now)
+  if (ago) return ago
 
   let dayOffset = 0
   if (hasToken(raw, ['आज', 'today'])) dayOffset = 0
-  else if (hasToken(raw, ['काल', 'कल', 'yesterday'])) dayOffset = -1
-  else if (hasToken(raw, ['परवा', 'परसों'])) dayOffset = -2
+  else if (hasToken(raw, ['काल', 'कल', 'yesterday', 'kal'])) dayOffset = -1
+  else if (hasToken(raw, ['परवा', 'परसों', 'parva', 'parso'])) dayOffset = -2
   else return null
 
   let hour = 6

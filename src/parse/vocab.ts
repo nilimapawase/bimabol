@@ -19,17 +19,17 @@ export type CropId =
   | 'turmeric'
 
 export const CROP_ALIASES: Record<CropId, string[]> = {
-  soybean: ['soybean', 'soyabean', 'soya', 'सोयाबीन', 'सोय'],
+  soybean: ['soybean', 'soyabean', 'soyabin', 'soya', 'सोयाबीन', 'सोय'],
   cotton: ['cotton', 'kapas', 'कापूस', 'कपास'],
   tur: ['tur', 'arhar', 'तूर', 'तुर'],
   jowar: ['jowar', 'ज्वारी'],
   bajra: ['bajra', 'बाजरी'],
-  maize: ['maize', 'maka', 'मका', 'corn'],
+  maize: ['maize', 'maka', 'मका', 'मक्का', 'corn'],
   paddy: ['paddy', 'rice', 'भात', 'dhan'],
   groundnut: ['groundnut', 'peanut', 'भुईमूग', 'मूगफळी'],
   gram: ['gram', 'chickpea', 'हरभरा', 'chana'],
-  wheat: ['wheat', 'गहू', 'gehu'],
-  onion: ['onion', 'कांदा', 'pyaaz'],
+  wheat: ['wheat', 'गहू', 'गेहूं', 'गेहूँ', 'gehu'],
+  onion: ['onion', 'कांदा', 'प्याज', 'pyaaz'],
   sugarcane: ['sugarcane', 'sugar cane', 'ऊस', 'ganna'],
   banana: ['banana', 'केळी', 'kela'],
   grape: ['grape', 'grapes', 'द्राक्ष'],

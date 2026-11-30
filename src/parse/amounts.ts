@@ -33,7 +33,7 @@ export function parseAreaPhrase(raw: string): string | undefined {
     if (Number.isFinite(n)) return String(n >= 100 ? n + 50 : n + 0.5)
   }
   if (/अडीच/.test(text)) return '2.5'
-  if (/दीड|डेढ/.test(text)) return '1.5'
+  if (/दीड|डेढ|डेढ़/.test(text)) return '1.5'
   const savva = text.match(/सव्वा\s*(नऊ|आठ|सात|सहा|पाच|चार|तीन|दोन|एक|\d+)?/)
   if (savva) return String(wordOrNumber(savva[1], 1) + 0.25)
   const doubled = text.match(/(?:डबल|double)\s*(नऊ|आठ|सात|सहा|पाच|चार|तीन|दोन|एक|\d+(?:\.\d+)?)/i)

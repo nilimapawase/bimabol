@@ -13,7 +13,7 @@ describe('followUp', () => {
   })
 
   it('countdown', () => {
-    const target = Date.now() + 90 * 60 * 1000
-    expect(formatCountdown(target)).toMatch(/1h 30m/)
+    const now = 1_700_000_000_000
+    expect(formatCountdown(now + 90 * 60 * 1000, now)).toBe('1h 30m')
   })
 })
