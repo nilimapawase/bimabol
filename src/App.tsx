@@ -11,6 +11,7 @@ import { ReportPage } from './pages/ReportPage'
 import { CasePage } from './pages/CasePage'
 import { AboutPage } from './pages/AboutPage'
 import { PrintPage } from './pages/PrintPage'
+import { StorageModeProvider } from './storageMode'
 
 function App() {
   const [lang, setLang] = useState<SpeechLang>(() => {
@@ -25,6 +26,7 @@ function App() {
   }
 
   return (
+    <StorageModeProvider>
     <VoiceProvider idlePrompt={t(lang, 'helpLine')}>
     <Shell
       lang={lang}
@@ -58,6 +60,7 @@ function App() {
       </Routes>
     </Shell>
     </VoiceProvider>
+    </StorageModeProvider>
   )
 }
 

@@ -3,17 +3,21 @@ import type { SpeechLang } from './speech/useSpeech'
 const copy = {
   'mr-IN': {
     brandSub: '७२ तास · या फोनवरच नोंद',
+    brandSubServer: '७२ तास · सर्व्हर नोंद (SQLite)',
     navHome: 'मुख्य',
     navReport: 'नुकसान',
     navDemo: 'डेमो',
     navAbout: 'माहिती',
     delete: 'सर्व काढून टाका',
     deleteAsk: 'या फोनवरील सर्व नोंदी पुसायच्या?',
+    deleteAskServer: 'सर्व्हरवरील सर्व शेतकरी नोंदी पुसायच्या? (डेमो प्रोफाइल राहील)',
     deleteYes: 'हो, पुसा',
     call: '14447 वर कळवा',
     limit: 'मर्यादा',
     status: 'या फोनवरील स्थिती',
+    statusServer: 'सर्व्हर नोंद स्थिती',
     statusNote: 'हे ट्रॅकिंग नाही. आकडे फक्त या फोनवरील नोंदींमधून आहेत.',
+    statusNoteServer: 'हे ट्रॅकिंग नाही. आकडे या सर्व्हरच्या सुरक्षित डेटाबेसमधून आहेत.',
     cases: 'प्रकरणे',
     tickets: 'तिकीट जतन',
     evidence: 'पुरावे पूर्ण',
@@ -48,6 +52,8 @@ const copy = {
     right: 'बरोबर आहे का?',
     aboutTitle: 'माहिती / गोपनीयता',
     about1: 'BimaBol हे सरकारी किंवा विमा कंपनीचे ॲप नाही. डेटा फक्त या फोनवर राहतो.',
+    about1Server:
+      'BimaBol हे सरकारी किंवा विमा कंपनीचे ॲप नाही. या मशिनवरील सुरक्षित SQLite डेटाबेसमध्ये नोंद राहते.',
     about2: 'नोंद तपासणी कायदेशीर पुरावा नाही. फोनचे घड्याळ वापरले जाते.',
     about3: 'भाषा बदलल्याने बटणे आणि ओळख बदलते. बोलायचे असल्यास तीच भाषा वापरली जाते.',
     clockTitle: '७२ तासांचे घड्याळ',
@@ -134,17 +140,21 @@ const copy = {
   },
   'hi-IN': {
     brandSub: '७२ घंटे · रिकॉर्ड इसी फ़ोन पर',
+    brandSubServer: '७२ घंटे · सर्वर रिकॉर्ड (SQLite)',
     navHome: 'होम',
     navReport: 'नुकसान',
     navDemo: 'डेमो',
     navAbout: 'जानकारी',
     delete: 'सब मिटाएँ',
     deleteAsk: 'इस फ़ोन की सारी नोंद मिटाएँ?',
+    deleteAskServer: 'सर्वर की सारी किसान नोंद मिटाएँ? (डेमो प्रोफ़ाइल रहेगी)',
     deleteYes: 'हाँ, मिटाएँ',
     call: '14447 पर बताएँ',
     limit: 'सीमा',
     status: 'इस फ़ोन की स्थिति',
+    statusServer: 'सर्वर नोंद की स्थिति',
     statusNote: 'यह ट्रैकिंग नहीं है. आँकड़े सिर्फ़ इस फ़ोन की नोंदों से हैं.',
+    statusNoteServer: 'यह ट्रैकिंग नहीं है. आँकड़े इस सर्वर के सुरक्षित डेटाबेस से हैं.',
     cases: 'मामले',
     tickets: 'टिकट सहेजे',
     evidence: 'सबूत पूरे',
@@ -179,6 +189,8 @@ const copy = {
     right: 'क्या यह सही है?',
     aboutTitle: 'जानकारी / गोपनीयता',
     about1: 'BimaBol सरकारी या बीमा कंपनी का ऐप नहीं है. डेटा इसी फ़ोन पर रहता है.',
+    about1Server:
+      'BimaBol सरकारी या बीमा कंपनी का ऐप नहीं है. नोंद इस मशीन के सुरक्षित SQLite डेटाबेस में रहती है.',
     about2: 'रिकॉर्ड जाँच कानूनी सबूत नहीं है. फ़ोन की घड़ी इस्तेमाल होती है.',
     about3: 'भाषा बदलने से बटन और लिखत बदलती है. बोलने पर वही भाषा चुनी जाती है.',
     clockTitle: '७२ घंटे की घड़ी',
@@ -264,17 +276,21 @@ const copy = {
   },
   'en-IN': {
     brandSub: '72 hours · record stays on this phone',
+    brandSubServer: '72 hours · server record (SQLite)',
     navHome: 'Home',
     navReport: 'Report',
     navDemo: 'Demo',
     navAbout: 'About',
     delete: 'Delete everything',
     deleteAsk: 'Erase every record on this phone?',
+    deleteAskServer: 'Erase every farmer record on this server? (Demo profile stays)',
     deleteYes: 'Yes, erase',
     call: 'Call 14447',
     limit: 'Limits',
     status: 'Status on this phone',
+    statusServer: 'Server record status',
     statusNote: 'This is not tracking. Counts come only from records on this phone.',
+    statusNoteServer: 'This is not tracking. Counts come from this server’s secure database.',
     cases: 'Cases',
     tickets: 'Tickets saved',
     evidence: 'Evidence complete',
@@ -310,6 +326,8 @@ const copy = {
     right: 'Is that right?',
     aboutTitle: 'About / privacy',
     about1: 'BimaBol is not a government or insurer app. Data stays on this phone.',
+    about1Server:
+      'BimaBol is not a government or insurer app. Records stay in a secure SQLite database on this machine.',
     about2: 'The integrity check is not legal proof. It uses the phone clock.',
     about3: 'Changing language changes buttons and text. Speech uses that language too.',
     clockTitle: '72-hour clock',
@@ -398,5 +416,21 @@ const copy = {
 export type CopyKey = keyof (typeof copy)['mr-IN']
 
 export function t(lang: SpeechLang, key: CopyKey): string {
+  return copy[lang][key]
+}
+
+const serverAlt: Partial<Record<CopyKey, CopyKey>> = {
+  brandSub: 'brandSubServer',
+  deleteAsk: 'deleteAskServer',
+  status: 'statusServer',
+  statusNote: 'statusNoteServer',
+  about1: 'about1Server',
+}
+
+export function tMode(lang: SpeechLang, key: CopyKey, serverStore: boolean): string {
+  if (serverStore) {
+    const alt = serverAlt[key]
+    if (alt) return copy[lang][alt]
+  }
   return copy[lang][key]
 }

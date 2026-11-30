@@ -22,23 +22,14 @@ const phone = new PhoneDB()
 
 async function seed(): Promise<void> {
   if ((await phone.profiles.count()) > 0) return
-  await phone.profiles.bulkPut([
-    {
-      id: 'demo-farmer',
-      name: 'डेमो डेटा — राजू पाटील',
-      mobile: '9876543210',
-      policyNumber: 'MH-WARDHA-1001',
-      bankBranch: 'वर्धा',
-      demo: true,
-    },
-    {
-      id: 'operator-1',
-      name: 'ऑपरेटर — सीएससी',
-      mobile: '9123456780',
-      policyNumber: '',
-      bankBranch: 'वर्धा',
-    },
-  ])
+  await phone.profiles.put({
+    id: 'demo-farmer',
+    name: 'डेमो डेटा — राजू पाटील',
+    mobile: '9876543210',
+    policyNumber: 'MH-WARDHA-1001',
+    bankBranch: 'वर्धा',
+    demo: true,
+  })
   if (!localStorage.getItem(ACTIVE_KEY)) localStorage.setItem(ACTIVE_KEY, 'demo-farmer')
 }
 

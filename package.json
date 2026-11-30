@@ -6,10 +6,11 @@
   "scripts": {
     "dev": "node scripts/dev.mjs",
     "api": "node --experimental-sqlite server/index.mjs",
-    "build": "tsc -b && vite build",
+    "build:parser": "vite build --config vite.parser.config.ts",
+    "build": "npm run build:parser && tsc -b && vite build",
     "lint": "oxlint",
     "preview": "vite preview",
-    "test": "vitest run && node --experimental-sqlite --test server/api.test.mjs",
+    "test": "npm run build:parser && vitest run && node --experimental-sqlite --test server/api.test.mjs",
     "e2e": "playwright test"
   },
   "dependencies": {

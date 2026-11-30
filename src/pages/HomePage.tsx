@@ -13,12 +13,14 @@ import {
 } from '../db/database'
 import type { CaseRecord, Profile } from '../db/types'
 import { cropLabel, lossLabel } from '../parse/reportParser'
-import { t } from '../i18n'
+import { t, tMode } from '../i18n'
+import { useServerStore } from '../storageMode'
 import { parseDigits } from '../parse/digits'
 import type { SpeechLang } from '../speech/useSpeech'
 import { useVoiceSession } from '../speech/voiceSession'
 
 export function HomePage({ lang }: { lang: SpeechLang }) {
+  const serverStore = useServerStore()
   const [cases, setCases] = useState<CaseRecord[]>([])
   const [allCases, setAllCases] = useState<CaseRecord[]>([])
   const [profiles, setProfiles] = useState<Profile[]>([])
@@ -87,8 +89,8 @@ export function HomePage({ lang }: { lang: SpeechLang }) {
     <div className="flex flex-col gap-4">
       <SafetyBanner lang={lang} speakOnMount />
       <section className="card tilt rise">
-        <p className="kicker">{t(lang, 'status')}</p>
-        <p className="mb-3 text-sm text-[var(--muted)]">{t(lang, 'statusNote')}</p>
+        <p className="kicker">{tMode(lang, 'status', serverStore)}</p>
+        <p className="mb-3 text-sm text-[var(--muted)]">{tMode(lang, 'statusNote', serverStore)}</p>
         <div className="stat-grid">
           <div className="stat">
             <b>{cases.length}</b>
@@ -144,7 +146,7 @@ export function HomePage({ lang }: { lang: SpeechLang }) {
 
       <section>
         <p className="kicker">{t(lang, 'allReports')}</p>
-        <p className="mb-2 text-sm text-[var(--muted)]">{t(lang, 'statusNote')}</p>
+        <p className="mb-2 text-sm text-[var(--muted)]">{tMode(lang, 'statusNote', serverStore)}</p>
         {allCases.length === 0 ? (
           <p className="text-[var(--muted)]">{t(lang, 'noCases')}</p>
         ) : (

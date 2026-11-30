@@ -2,8 +2,22 @@ import { createServer } from 'node:http'
 import { mkdirSync } from 'node:fs'
 import { dirname } from 'node:path'
 import { DatabaseSync } from 'node:sqlite'
+import { extractNullsOnly, loadParser } from './extract.mjs'
 
 const MAX_BODY = 2_000_000
+
+export function seedDemoProfiles(db) {
+  const count = db.prepare('SELECT COUNT(*) AS n FROM profiles').get()
+  if (count.n > 0) return
+  const now = new Date().toISOString()
+  db.prepare(
+    `INSERT INTO profiles (id, name, mobile, policy_number, bank_branch, created_at)
+     VALUES (?, ?, ?, ?, ?, ?)`,
+  ).run('demo-farmer', 'डेमो डेटा — राजू पाटील', '9876543210', 'MH-WARDHA-1001', 'वर्धा', now)
+  db.prepare(
+    `INSERT INTO meta (key, value) VALUES ('active-profile', 'demo-farmer')`,
+  ).run()
+}
 
 export function openDb(file) {
   mkdirSync(dirname(file), { recursive: true })
@@ -36,19 +50,8 @@ export function openDb(file) {
       value TEXT NOT NULL
     );
   `)
-  const count = db.prepare('SELECT COUNT(*) AS n FROM profiles').get()
-  if (count.n === 0) {
-    const now = new Date().toISOString()
-    const insert = db.prepare(
-      `INSERT INTO profiles (id, name, mobile, policy_number, bank_branch, created_at)
-       VALUES (?, ?, ?, ?, ?, ?)`,
-    )
-    insert.run('demo-farmer', 'डेमो डेटा — राजू पाटील', '9876543210', 'MH-WARDHA-1001', 'वर्धा', now)
-    insert.run('operator-1', 'ऑपरेटर — सीएससी', '9123456780', '', 'वर्धा', now)
-    db.prepare(
-      `INSERT INTO meta (key, value) VALUES ('active-profile', 'demo-farmer')`,
-    ).run()
-  }
+  db.prepare(`DELETE FROM profiles WHERE id = 'operator-1'`).run()
+  seedDemoProfiles(db)
   return db
 }
 
@@ -113,6 +116,25 @@ export function createApp(db) {
         const profiles = db.prepare('SELECT COUNT(*) AS n FROM profiles').get()
         const cases = db.prepare('SELECT COUNT(*) AS n FROM cases').get()
         send(res, 200, { ok: true, store: 'sqlite', profiles: profiles.n, cases: cases.n })
+        return
+      }
+
+      if (req.method === 'POST' && path === '/api/extract') {
+        const started = Date.now()
+        const body = await readBody(req)
+        const text = String(body.text ?? '').slice(0, 4000)
+        if (!text.trim()) {
+          send(res, 400, { error: 'no-text' })
+          return
+        }
+        await loadParser()
+        const known = body.known && typeof body.known === 'object' ? body.known : {}
+        const fill = extractNullsOnly(text, known)
+        if (Date.now() - started > 4000) {
+          send(res, 504, { error: 'timeout' })
+          return
+        }
+        send(res, 200, fill)
         return
       }
 
@@ -258,6 +280,7 @@ export function createApp(db) {
 
       if (req.method === 'DELETE' && path === '/api/data') {
         db.exec('DELETE FROM photos; DELETE FROM cases; DELETE FROM profiles; DELETE FROM meta;')
+        seedDemoProfiles(db)
         send(res, 200, { ok: true })
         return
       }

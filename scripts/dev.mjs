@@ -1,4 +1,10 @@
-import { spawn } from 'node:child_process'
+import { spawn, spawnSync } from 'node:child_process'
+import { existsSync } from 'node:fs'
+
+if (!existsSync('server/gen/reportParser.js')) {
+  const built = spawnSync('npm', ['run', 'build:parser'], { stdio: 'inherit', shell: true })
+  if (built.status !== 0) process.exit(built.status ?? 1)
+}
 
 const api = spawn(process.execPath, ['--experimental-sqlite', 'server/index.mjs'], {
   stdio: 'inherit',

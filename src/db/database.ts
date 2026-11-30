@@ -4,17 +4,33 @@ import { phoneStore } from './phoneStore'
 
 let sqlite: boolean | null = null
 
-/** Docker and local dev expose /api. The public phone site keeps the record on the phone. */
-async function hasSqlite(): Promise<boolean> {
-  if (sqlite !== null) return sqlite
+function clearStoreCache() {
+  sqlite = null
+}
+
+async function probeServer(): Promise<boolean> {
   try {
-    const res = await fetch('/api/health')
+    const res = await fetch('/api/health', { cache: 'no-store' })
     const body = (await res.json()) as { store?: string }
-    sqlite = res.ok && body.store === 'sqlite'
+    return res.ok && body.store === 'sqlite'
   } catch {
-    sqlite = false
+    return false
   }
-  return sqlite
+}
+
+/** Docker, local dev, and port 9091 expose SQLite. Vercel HTTPS keeps the record on the phone. */
+async function hasSqlite(): Promise<boolean> {
+  if (sqlite === true) return true
+  if (sqlite === false) return false
+  const ok = await probeServer()
+  sqlite = ok
+  return ok
+}
+
+export async function checkServerStore(): Promise<boolean> {
+  const ok = await probeServer()
+  if (ok) sqlite = true
+  return ok
 }
 
 async function api<T>(path: string, init?: RequestInit): Promise<T> {
@@ -94,6 +110,7 @@ export const db = {
 export async function wipeAllData(): Promise<void> {
   if (await hasSqlite()) await api('/api/data', { method: 'DELETE' })
   await phoneStore.wipe()
+  clearStoreCache()
   clearPrivacyStore()
   if ('caches' in window) {
     const keys = await caches.keys()

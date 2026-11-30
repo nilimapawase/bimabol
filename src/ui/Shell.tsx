@@ -3,7 +3,8 @@ import { Link, useLocation, useNavigate } from 'react-router-dom'
 import type { SpeechLang } from '../speech/useSpeech'
 import { useSpeech } from '../speech/useSpeech'
 import { dialHelpline, helplineHref } from '../constants/helpline'
-import { t } from '../i18n'
+import { t, tMode } from '../i18n'
+import { useServerStore } from '../storageMode'
 import { voiceCommand } from '../flow/reportVoice'
 import { VoiceMic } from './VoiceMic'
 import { useVoiceDock } from '../speech/voiceSession'
@@ -19,6 +20,7 @@ type Props = {
 }
 
 export function Shell({ lang, onLangChange, children, onDeleteAll }: Props) {
+  const serverStore = useServerStore()
   const dock = useVoiceDock()
   const { speak } = useSpeech(lang)
   const navigate = useNavigate()
@@ -133,7 +135,7 @@ export function Shell({ lang, onLangChange, children, onDeleteAll }: Props) {
             <span className="brand-seal">७२</span>
             <span>
               <h1>BimaBol</h1>
-              <p>{t(lang, 'brandSub')}</p>
+              <p>{tMode(lang, 'brandSub', serverStore)}</p>
             </span>
           </Link>
           <label className="lang-row">
@@ -187,7 +189,9 @@ export function Shell({ lang, onLangChange, children, onDeleteAll }: Props) {
           </>
         )}
       </div>
-      {confirmDelete && <p className="text-center text-sm text-[var(--gold)]">{t(lang, 'deleteAsk')}</p>}
+      {confirmDelete && (
+        <p className="text-center text-sm text-[var(--gold)]">{tMode(lang, 'deleteAsk', serverStore)}</p>
+      )}
     </div>
   )
 }

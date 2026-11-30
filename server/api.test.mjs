@@ -59,6 +59,17 @@ test('sqlite stores a real profile and case', async () => {
   const list = await fetch(`${base}/api/cases?profileId=p1`).then((r) => r.json())
   assert.equal(list.length, 1)
 
+  const extract = await fetch(`${base}/api/extract`, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({
+      text: 'आज सकाळी गारपीट, सोयाबीन, खेडगाव',
+      known: { village: 'खेडगाव' },
+    }),
+  }).then((r) => r.json())
+  assert.equal(extract.village, undefined)
+  assert.equal(extract.crop, 'soybean')
+
   server.close()
   db.close()
 })

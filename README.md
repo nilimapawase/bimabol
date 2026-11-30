@@ -56,7 +56,7 @@ From the Round 1 starter: speech hooks, the step flow, and the basic parser. Wri
 docker compose up --build
 ```
 
-Open **http://localhost:9091**. Port 8080 on this PC is used by Oracle, so Docker publishes BimaBol only on 9091. No `.env` is required. The API and SQLite database start in the same compose file; nginx on 9091 proxies `/api` to that database. On a public HTTPS link with no API, the same screens store the record in the phone's own database.
+Open **http://localhost:9091**. Port 8080 on this PC is used by Oracle, so Docker publishes BimaBol only on 9091. No `.env` is required. The API and SQLite database start in the same compose file; nginx on 9091 proxies `/api` to that database. The header shows **सर्व्हर नोंद (SQLite)** when the API is connected. Only one **डेमो डेटा** profile is seeded; every real farmer profile you add by voice is stored in SQLite on this machine. On the public HTTPS Vercel link with no API, the same screens store the record in the phone's own database.
 
 **14447** is a `tel:14447` link. Android Chrome opens the dialer. A Windows PC has no dialer, so Windows asks which app should handle the call (choose Phone Link, then Always).
 

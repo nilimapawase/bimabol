@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { SafetyBanner } from '../components/SafetyBanner'
 import { createCaseFromDraft, type ReportDraft } from '../db/caseService'
 import { getActiveProfileId, db, setActiveProfileId, upsertProfile } from '../db/database'
+import { fetchExtractNulls } from '../db/extractClient'
 import { parseConfirmIntent } from '../flow/intents'
 import { classifyWho, tenDigitMobile, voiceCommand } from '../flow/reportVoice'
 import { formatIst } from '../domain/eventTime'
@@ -23,8 +24,7 @@ function readbackLine(draft: ReportDraft, lang: SpeechLang): string {
   return `${t(lang, 'readback')}: ${t(lang, 'lblCrop')} ${crop}, ${t(lang, 'lblVillage')} ${village}, ${t(lang, 'lblLoss')} ${loss}, ${t(lang, 'lblTime')} ${time}. ${t(lang, 'right')}`
 }
 
-function withParse(base: ReportDraft, text: string): ReportDraft {
-  const p = parseFreeReport(text)
+function mergeParsed(base: ReportDraft, text: string, p: ReturnType<typeof parseFreeReport>): ReportDraft {
   return {
     ...base,
     freeText: text,
@@ -38,6 +38,28 @@ function withParse(base: ReportDraft, text: string): ReportDraft {
     discoveryTimeIso: base.discoveryTimeIso ?? p.discoveryTimeIso,
     special: base.special || p.flagsSpecialLoss || false,
   }
+}
+
+function withParse(base: ReportDraft, text: string): ReportDraft {
+  return mergeParsed(base, text, parseFreeReport(text))
+}
+
+async function withParseAndExtract(base: ReportDraft, text: string): Promise<ReportDraft> {
+  const local = withParse(base, text)
+  const extra = await fetchExtractNulls(text, local)
+  if (!Object.keys(extra).length) return local
+  const merged = {
+    crop: local.crop ?? extra.crop,
+    village: local.village ?? extra.village,
+    district: local.district ?? extra.district,
+    loss: local.loss ?? extra.loss,
+    taluka: local.taluka ?? extra.taluka,
+    area: local.area ?? extra.area,
+    eventTimeIso: local.eventTimeIso ?? extra.eventTimeIso,
+    discoveryTimeIso: local.discoveryTimeIso ?? extra.discoveryTimeIso,
+    flagsSpecialLoss: extra.flagsSpecialLoss,
+  }
+  return mergeParsed(local, text, merged)
 }
 
 async function profileStepAfterMine(
@@ -200,9 +222,10 @@ export function ReportPage({
       return
     }
     if (step === 'report') {
-      const next = withParse(draft, text)
-      setDraft(next)
-      routeAfter(next, gapsAsked)
+      void withParseAndExtract(draft, text).then((next) => {
+        setDraft(next)
+        routeAfter(next, gapsAsked)
+      })
       return
     }
     if (step === 'gaps' && gapField) {
