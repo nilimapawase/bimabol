@@ -14,8 +14,8 @@ Branch `full-version`. UI pass on `vite preview` at http://127.0.0.1:4173 in Cur
 | A6 | Round 1 | Demo data only from an explicit button | `src/db/phoneStore.ts`, `src/pages/HomePage.tsx` | Empty home until **डेमो डेटा तयार करा**; delete left zero profiles | Pass |
 | A7 | Round 1 | Does not file claims | `src/components/SafetyBanner.tsx`, `src/constants/copy.ts` | Home and case showed the disclaimer | Pass |
 | A8 | Round 1 | No login, no cloud farmer data | `src/db/database.ts`, `server/index.mjs` | Header said the record stays on the phone; API test 404s `/api/profiles` | Pass |
-| B1 | Round 2 | Public repo | GitHub `nilimapawase/bimabol` | Not re-checked as a private/public flag in this session | Partial |
-| B2 | Round 2 | `docker compose up --build` with no keys, main screen on port 8080 | `docker-compose.yml`, `Dockerfile` | Docker daemon was down at the first check; clean-clone result is in the session summary | Partial |
+| B1 | Round 2 | Public repo | GitHub `nilimapawase/bimabol` | `git clone` of `https://github.com/nilimapawase/bimabol.git` succeeded with no credentials | Pass |
+| B2 | Round 2 | `docker compose up --build` with no keys, main screen on port 8080 | `docker-compose.yml`, `Dockerfile` | Clean clone of `473ccbb`, no `.env`. Host port 8080 is Oracle `TNSLSNR`, so this PC used `BIMABOL_PORT=18080`. Title `BimaBol (७२ तास)`, `GET /api/health` `{"ok":true,"store":"reference","faqs":42}`, service worker cache `bimabol-473ccbb`. Then `docker compose down` | Pass |
 | B3 | Round 2 | 300+ lines of own code | `src/`, `server/` | `src` is well above 300 lines | Pass |
 | B4 | Round 2 | Demo video ≤ 3 min | `docs/DEMO_SCRIPT.md` | Script is 3:00. No video file in the repo | Partial |
 | B5 | Round 2 | Text deck: problem, users, dependencies, launch | `docs/DECK.md` | Read against `docs/RESEARCH.md`; no new statistics | Pass |
@@ -29,7 +29,7 @@ Branch `full-version`. UI pass on `vite preview` at http://127.0.0.1:4173 in Cur
 | C7 | SPEC | Operator profiles, switch | `src/pages/HomePage.tsx` | Demo profile button appeared. A second profile was not added in the browser | Partial |
 | C8 | SPEC | 10+10+5 demo sentences | `src/pages/DemoPage.tsx` | All 25 buttons injected; outputs recorded below | Pass |
 | C9 | SPEC | Safety text on home, clock, script | `src/components/SafetyBanner.tsx` | Visible on home and case, including the 48h vs 72h line | Pass |
-| C10 | SPEC | Security headers | `nginx/nginx.conf`, `vercel.json` | Header text matches the spec. Not curled in this session | Partial |
+| C10 | SPEC | Security headers | `nginx/nginx.conf`, `vercel.json` | `curl -I http://localhost:18080/` returned CSP, `Permissions-Policy: microphone=(self), camera=(self), geolocation=(), payment=()`, `nosniff`, `no-referrer`, `X-Frame-Options: DENY` | Pass |
 | C11 | SPEC | Tests | `src/**/*.test.ts`, `server/api.test.mjs`, `e2e/app.spec.ts` | Re-run at the end of this session | Pass |
 | D1 | PLAN | Marathi voice coach plus 48h/10d follow-up | `src/domain/followUp.ts`, `src/components/CaseReferencePanel.tsx` | After the ticket, UI showed `४८ तास / १० दिवस मागोवा` and `47h 59m` | Pass |
 | D2 | PLAN | Tamper log plus optional time receipt | `src/domain/hashChain.ts`, `src/domain/anchor.ts`, `POST /api/anchor` | Tamper warning seen. Receipt button is on the case. API test accepts only a 64-hex hash | Pass |
@@ -48,7 +48,7 @@ Branch `full-version`. UI pass on `vite preview` at http://127.0.0.1:4173 in Cur
 | Case cards and clock | Pass | Card showed soybean, खेडगाव, hail, then ticket AB12CD after reload |
 | Operator add | Partial | The voice profile hint is on Home. A second profile was not created |
 | Offline banner | Pass | `इंटरनेट नाही. टाइप करा. घड्याळ चालू आहे.` |
-| Footer Build ID | Pass | `आवृत्ती: d5e783d` on Home, case, demo, and about. This matched `git rev-parse --short HEAD` before the final commits |
+| Footer Build ID | Pass | Browser preview showed `आवृत्ती: d5e783d`, which was `HEAD` before these commits. The clean-clone image stamps `bimabol-473ccbb`, matching `git rev-parse --short HEAD` |
 | /report who, setup, gaps, confirm, commands | Pass | Playwright, not a second manual click-through |
 | Typed fallback after two failures | Partial | Code in `VoiceMic.tsx` (`misses >= 2`). Not forced in the browser |
 | Typed fallback offline | Pass | `#field-type` appeared when `navigator.onLine` was false |
@@ -80,4 +80,4 @@ Crop, loss, and time matched the sentences. `परवा दुपारी …
 
 ## Counts
 
-Fail: 0. Partial rows are limits of this session (no phone mic, no camera file, Docker result recorded separately, no demo video file), not missing product behaviour except where the note says the control was only reviewed in code.
+Fail: 0. Pass: 25 matrix rows (A1–A8, B1–B3, B5–B6, C1, C3–C4, C6, C8–C11, D1–D4). Partial: 4 matrix rows (B4 no video file, C2 hold-to-talk not triggered, C5 print/share/JSON not opened, C7 no second operator). UI log: 24 Pass, 9 Partial, 0 Fail.
