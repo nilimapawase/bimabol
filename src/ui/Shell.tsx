@@ -2,7 +2,7 @@ import { useEffect, useState, type ReactNode } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import type { SpeechLang } from '../speech/useSpeech'
 import { useSpeech } from '../speech/useSpeech'
-import { HELPLINE_TEL, dialHelpline } from '../constants/helpline'
+import { dialHelpline, helplineHref } from '../constants/helpline'
 import { t } from '../i18n'
 import { voiceCommand } from '../flow/reportVoice'
 import { VoiceMic } from './VoiceMic'
@@ -163,7 +163,7 @@ export function Shell({ lang, onLangChange, children, onDeleteAll }: Props) {
             <button type="button" className="danger" onClick={() => setConfirmDelete(true)}>
               {t(lang, 'delete')}
             </button>
-            <a className="call" href={HELPLINE_TEL}>
+            <a className="call" href={helplineHref()}>
               {t(lang, 'call')}
             </a>
           </>

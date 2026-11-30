@@ -42,7 +42,9 @@ Open that link on Android Chrome, allow the microphone, and add to Home screen.
 docker compose up --build
 ```
 
-Open **http://localhost:8080**. No `.env` is required.
+Open **http://localhost:9091**. Port 8080 on this PC is used by Oracle, so Docker publishes BimaBol only on 9091. No `.env` is required. The API and SQLite database start in the same compose file; nginx on 9091 proxies `/api` to that database. On a public HTTPS link with no API, the same screens store the record in the phone's own database.
+
+**14447** is a `tel:14447` link. Android Chrome opens the dialer. A Windows PC has no dialer, so Windows asks which app should handle the call (choose Phone Link, then Always).
 
 After you change code: run `docker compose up --build` again to refresh the container image.
 

@@ -4,8 +4,16 @@ import { defineConfig } from 'vite'
 import { VitePWA } from 'vite-plugin-pwa'
 
 export default defineConfig({
-  server: { port: 5173, strictPort: true },
-  preview: { port: 5173, strictPort: false },
+  server: {
+    port: 5173,
+    strictPort: true,
+    proxy: { '/api': 'http://127.0.0.1:8787' },
+  },
+  preview: {
+    port: 5173,
+    strictPort: false,
+    proxy: { '/api': 'http://127.0.0.1:8787' },
+  },
   plugins: [
     react(),
     tailwindcss(),

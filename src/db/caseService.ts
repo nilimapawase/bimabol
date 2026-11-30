@@ -1,7 +1,7 @@
 import { appendEvent } from '../domain/hashChain'
 import { parseFreeReport } from '../parse/reportParser'
 import type { CropId, LossId } from '../parse/vocab'
-import { db, getActiveProfileId, saveCase, upsertProfile } from './database'
+import { db, getActiveProfileId, saveCase, setActiveProfileId, upsertProfile } from './database'
 import type { CaseRecord } from './types'
 
 export type ReportDraft = {
@@ -29,7 +29,18 @@ export async function createCaseFromDraft(
   draft: ReportDraft,
   nowIso = istNow(),
 ): Promise<CaseRecord> {
-  const profileId = await getActiveProfileId()
+  let profileId = await getActiveProfileId()
+  if (!profileId) {
+    profileId = crypto.randomUUID()
+    await upsertProfile({
+      id: profileId,
+      name: draft.otherName?.trim() || 'मी',
+      mobile: draft.mobile ?? '',
+      policyNumber: draft.policy,
+      bankBranch: draft.bankBranch,
+    })
+    await setActiveProfileId(profileId)
+  }
   const profile = await db.profiles.get(profileId)
   if (profile && (draft.mobile || draft.policy || draft.bankBranch)) {
     await upsertProfile({

@@ -1,4 +1,11 @@
 @import 'tailwindcss';
+@import '@fontsource/noto-sans-devanagari/400.css';
+@import '@fontsource/noto-sans-devanagari/600.css';
+@import '@fontsource/noto-sans-devanagari/700.css';
+
+@theme {
+  --font-sans: 'Noto Sans Devanagari', 'Nirmala UI', sans-serif;
+}
 
 :root {
   color-scheme: dark;
@@ -9,7 +16,7 @@
   --line: rgba(232, 196, 122, 0.28);
   --gold: #e8c47a;
   --teal: #3dbea5;
-  font-family: 'Nirmala UI', 'Noto Sans Devanagari', system-ui, sans-serif;
+  font-family: 'Noto Sans Devanagari', 'Nirmala UI', sans-serif;
   font-size: 18px;
   line-height: 1.5;
   color: var(--ink);

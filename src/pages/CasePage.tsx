@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { SafetyBanner } from '../components/SafetyBanner'
 import { ClockDisplay } from '../components/ClockDisplay'
-import { HELPLINE_TEL } from '../constants/helpline'
+import { helplineHref } from '../constants/helpline'
 import { evidenceFromSpeech, spokenTicket, voiceCommand } from '../flow/reportVoice'
 import { parseConfirmIntent } from '../flow/intents'
 import { t } from '../i18n'
@@ -231,7 +231,7 @@ export function CasePage({ lang }: { lang: SpeechLang }) {
         <p className="mt-2 whitespace-pre-wrap text-lg">{scriptLines.join('\n')}</p>
         <div className="mt-4 flex flex-wrap gap-3">
           <a
-            href={HELPLINE_TEL}
+            href={helplineHref()}
             className="btn primary no-underline text-inherit"
             onClick={() => void logCallTap()}
           >

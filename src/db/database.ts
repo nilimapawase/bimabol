@@ -1,80 +1,141 @@
-import Dexie, { type Table } from 'dexie'
 import type { CaseRecord, PhotoBlob, Profile } from './types'
-import { PRIVACY_KEY, clearAll as clearPrivacyStore } from '../storage/store'
+import { clearAll as clearPrivacyStore } from '../storage/store'
+import { phoneStore } from './phoneStore'
 
-class BimaBolDB extends Dexie {
-  profiles!: Table<Profile, string>
-  cases!: Table<CaseRecord, string>
-  photos!: Table<PhotoBlob, string>
+let sqlite: boolean | null = null
 
-  constructor() {
-    super('bimabol')
-    this.version(1).stores({
-      profiles: 'id, name',
-      cases: 'id, profileId, createdAt',
-      photos: 'id, caseId',
-    })
+/** Docker and local dev expose /api. The public phone site keeps the record on the phone. */
+async function hasSqlite(): Promise<boolean> {
+  if (sqlite !== null) return sqlite
+  try {
+    const res = await fetch('/api/health')
+    const body = (await res.json()) as { store?: string }
+    sqlite = res.ok && body.store === 'sqlite'
+  } catch {
+    sqlite = false
   }
+  return sqlite
 }
 
-export const db = new BimaBolDB()
+async function api<T>(path: string, init?: RequestInit): Promise<T> {
+  const res = await fetch(path, {
+    ...init,
+    headers: {
+      'content-type': 'application/json',
+      ...(init?.headers ?? {}),
+    },
+  })
+  if (!res.ok) {
+    const detail = await res.text()
+    throw new Error(`${res.status} ${path} ${detail}`)
+  }
+  return res.json() as Promise<T>
+}
+
+function bytesToBase64(bytes: Uint8Array): string {
+  let binary = ''
+  const size = 0x8000
+  for (let i = 0; i < bytes.length; i += size) {
+    binary += String.fromCharCode(...bytes.subarray(i, i + size))
+  }
+  return btoa(binary)
+}
+
+export const db = {
+  profiles: {
+    async get(id: string): Promise<Profile | undefined> {
+      if (!(await hasSqlite())) return phoneStore.getProfile(id)
+      const res = await fetch(`/api/profiles/${encodeURIComponent(id)}`)
+      if (res.status === 404) return undefined
+      if (!res.ok) throw new Error('profile')
+      return res.json() as Promise<Profile>
+    },
+  },
+  cases: {
+    async get(id: string): Promise<CaseRecord | undefined> {
+      if (!(await hasSqlite())) return phoneStore.getCase(id)
+      const res = await fetch(`/api/cases/${encodeURIComponent(id)}`)
+      if (res.status === 404) return undefined
+      if (!res.ok) throw new Error('case')
+      return res.json() as Promise<CaseRecord>
+    },
+    async put(rec: CaseRecord): Promise<void> {
+      if (!(await hasSqlite())) {
+        await phoneStore.putCase(rec)
+        return
+      }
+      await api(`/api/cases/${encodeURIComponent(rec.id)}`, {
+        method: 'PUT',
+        body: JSON.stringify(rec),
+      })
+    },
+  },
+  photos: {
+    async add(photo: PhotoBlob): Promise<void> {
+      if (!(await hasSqlite())) {
+        await phoneStore.addPhoto(photo)
+        return
+      }
+      const buf = photo.blob ? new Uint8Array(await photo.blob.arrayBuffer()) : new Uint8Array()
+      await api(`/api/cases/${encodeURIComponent(photo.caseId)}/photos`, {
+        method: 'POST',
+        body: JSON.stringify({
+          id: photo.id,
+          sha256: photo.sha256,
+          capturedAt: photo.capturedAt,
+          mime: photo.mime,
+          base64: bytesToBase64(buf),
+        }),
+      })
+    },
+  },
+}
 
 export async function wipeAllData(): Promise<void> {
-  await db.cases.clear()
-  await db.profiles.clear()
-  await db.photos.clear()
+  if (await hasSqlite()) await api('/api/data', { method: 'DELETE' })
+  await phoneStore.wipe()
   clearPrivacyStore()
-  localStorage.removeItem(ACTIVE_PROFILE_KEY)
   if ('caches' in window) {
     const keys = await caches.keys()
     await Promise.all(keys.map((k) => caches.delete(k)))
   }
 }
 
-const ACTIVE_PROFILE_KEY = 'bimabol-active-profile'
-
-export async function ensureDemoProfiles(): Promise<void> {
-  const demo: Profile = {
-    id: 'demo-farmer',
-    name: 'डेमो डेटा — राजू पाटील',
-    mobile: '9876543210',
-    policyNumber: 'DEMO-0001',
-    bankBranch: 'डेमो शाखा',
-    demo: true,
-  }
-  const op: Profile = {
-    id: 'operator-1',
-    name: 'ऑपरेटर — सीएससी',
-    mobile: '9123456780',
-    policyNumber: '',
-    bankBranch: '',
-  }
-  await db.profiles.bulkPut([demo, op])
-}
-
 export async function getActiveProfileId(): Promise<string> {
-  await ensureDemoProfiles()
-  const existing = localStorage.getItem(ACTIVE_PROFILE_KEY)
-  if (existing) return existing
-  localStorage.setItem(ACTIVE_PROFILE_KEY, 'demo-farmer')
-  return 'demo-farmer'
+  if (!(await hasSqlite())) return phoneStore.activeId()
+  const active = await api<{ id: string }>('/api/active-profile')
+  if (active.id) return active.id
+  const list = await listProfiles()
+  if (!list[0]) return ''
+  await setActiveProfileId(list[0].id)
+  return list[0].id
 }
 
-export function setActiveProfileId(id: string): void {
-  localStorage.setItem(ACTIVE_PROFILE_KEY, id)
+export async function setActiveProfileId(id: string): Promise<void> {
+  if (!(await hasSqlite())) {
+    await phoneStore.setActive(id)
+    return
+  }
+  await api('/api/active-profile', { method: 'PUT', body: JSON.stringify({ id }) })
 }
 
 export async function listProfiles(): Promise<Profile[]> {
-  await ensureDemoProfiles()
-  return db.profiles.toArray()
+  if (!(await hasSqlite())) return phoneStore.listProfiles()
+  return api<Profile[]>('/api/profiles')
 }
 
 export async function upsertProfile(profile: Profile): Promise<void> {
-  await db.profiles.put(profile)
+  if (!(await hasSqlite())) {
+    await phoneStore.upsertProfile(profile)
+    return
+  }
+  await api('/api/profiles', { method: 'PUT', body: JSON.stringify(profile) })
 }
 
 export async function listCases(profileId: string): Promise<CaseRecord[]> {
-  return db.cases.where('profileId').equals(profileId).toArray()
+  if (!profileId) return []
+  if (!(await hasSqlite())) return phoneStore.listCases(profileId)
+  return api<CaseRecord[]>(`/api/cases?profileId=${encodeURIComponent(profileId)}`)
 }
 
 export async function getCase(id: string): Promise<CaseRecord | undefined> {
@@ -84,5 +145,3 @@ export async function getCase(id: string): Promise<CaseRecord | undefined> {
 export async function saveCase(rec: CaseRecord): Promise<void> {
   await db.cases.put(rec)
 }
-
-export { PRIVACY_KEY }

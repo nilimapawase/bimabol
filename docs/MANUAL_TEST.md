@@ -34,4 +34,4 @@ cd bimabol
 docker compose up --build
 ```
 
-Open **http://localhost:8080** — main screen, no `.env`.
+Open **http://localhost:9091** — main screen, no `.env`. Do not use port 8080; that port is Oracle on this PC.
