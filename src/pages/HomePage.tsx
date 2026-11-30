@@ -5,6 +5,7 @@ import { ClockDisplay } from '../components/ClockDisplay'
 import { clockState } from '../domain/clock'
 import {
   getActiveProfileId,
+  listAllCases,
   listCases,
   listProfiles,
   setActiveProfileId,
@@ -19,6 +20,7 @@ import { useVoiceSession } from '../speech/voiceSession'
 
 export function HomePage({ lang }: { lang: SpeechLang }) {
   const [cases, setCases] = useState<CaseRecord[]>([])
+  const [allCases, setAllCases] = useState<CaseRecord[]>([])
   const [profiles, setProfiles] = useState<Profile[]>([])
   const [activeId, setActiveId] = useState('')
   const [draftProfile, setDraftProfile] = useState('')
@@ -28,6 +30,7 @@ export function HomePage({ lang }: { lang: SpeechLang }) {
     setActiveId(pid)
     setProfiles(await listProfiles())
     setCases(await listCases(pid))
+    setAllCases(await listAllCases())
   }
 
   useEffect(() => {
@@ -134,9 +137,36 @@ export function HomePage({ lang }: { lang: SpeechLang }) {
         <p className="mt-3 text-sm text-[var(--muted)]">{t(lang, 'profileVoiceSay')}</p>
       </section>
 
+      <p className="text-lg">{t(lang, 'openLine')}</p>
       <Link to="/report" className="hero-cta">
         {t(lang, 'tellLoss')}
       </Link>
+
+      <section>
+        <p className="kicker">{t(lang, 'allReports')}</p>
+        <p className="mb-2 text-sm text-[var(--muted)]">{t(lang, 'statusNote')}</p>
+        {allCases.length === 0 ? (
+          <p className="text-[var(--muted)]">{t(lang, 'noCases')}</p>
+        ) : (
+          <ul className="flex flex-col gap-3">
+            {allCases.map((c) => {
+              const who = profiles.find((p) => p.id === c.profileId)
+              return (
+                <li key={c.id}>
+                  <Link to={`/case/${c.id}`} className="card block no-underline text-inherit">
+                    <p className="text-lg font-semibold">{who?.name ?? c.otherFarmerName ?? t(lang, 'whoFor')}</p>
+                    <p className="text-sm text-[var(--muted)]">
+                      {c.crop ? cropLabel(c.crop) : t(lang, 'noCrop')} · {c.village ?? t(lang, 'noVillage')} ·{' '}
+                      {c.loss ? lossLabel(c.loss) : t(lang, 'noLoss')}
+                      {c.ticket ? ` · ${c.ticket}` : ''}
+                    </p>
+                  </Link>
+                </li>
+              )
+            })}
+          </ul>
+        )}
+      </section>
 
       <section>
         <p className="kicker">{t(lang, 'cases')}</p>

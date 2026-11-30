@@ -15,9 +15,13 @@ test.beforeEach(async ({ page }) => {
       onresult: ((event: unknown) => void) | null = null
       onerror: (() => void) | null = null
       start() {
-        const text = queue.shift() ?? 'माझे'
+        const text = queue.shift() ?? ''
         this.onstart?.()
         window.setTimeout(() => {
+          if (!text) {
+            this.onend?.()
+            return
+          }
           this.onresult?.({
             resultIndex: 0,
             results: [
@@ -71,8 +75,10 @@ async function say(page: import('@playwright/test').Page, text: string) {
   await page.evaluate((line) => {
     ;(window as unknown as { __say: (text: string) => void }).__say(line)
   }, text)
-  await page.getByRole('button', { name: 'माइक' }).click()
-  await page.waitForTimeout(150)
+  const mic = page.getByRole('button', { name: 'माइक' })
+  if ((await mic.getAttribute('aria-pressed')) === 'true') await mic.click()
+  await mic.click()
+  await page.waitForTimeout(200)
 }
 
 test('routes, voice report, case actions', async ({ page }) => {

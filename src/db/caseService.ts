@@ -18,6 +18,7 @@ export type ReportDraft = {
   loss?: LossId
   area?: string
   eventTimeIso?: string
+  discoveryTimeIso?: string
   special?: boolean
 }
 
@@ -30,7 +31,17 @@ export async function createCaseFromDraft(
   nowIso = istNow(),
 ): Promise<CaseRecord> {
   let profileId = await getActiveProfileId()
-  if (!profileId) {
+  if (draft.forOther) {
+    profileId = crypto.randomUUID()
+    await upsertProfile({
+      id: profileId,
+      name: draft.otherName?.trim() || 'दुसरा शेतकरी',
+      mobile: draft.mobile ?? '',
+      policyNumber: draft.policy,
+      bankBranch: draft.bankBranch,
+    })
+    await setActiveProfileId(profileId)
+  } else if (!profileId) {
     profileId = crypto.randomUUID()
     await upsertProfile({
       id: profileId,
@@ -42,7 +53,7 @@ export async function createCaseFromDraft(
     await setActiveProfileId(profileId)
   }
   const profile = await db.profiles.get(profileId)
-  if (profile && (draft.mobile || draft.policy || draft.bankBranch)) {
+  if (!draft.forOther && profile && (draft.mobile || draft.policy || draft.bankBranch)) {
     await upsertProfile({
       ...profile,
       mobile: draft.mobile ?? profile.mobile,
@@ -65,12 +76,12 @@ export async function createCaseFromDraft(
     bankBranch: draft.bankBranch ?? profile?.bankBranch,
     crop: draft.crop ?? parsed.crop,
     village: draft.village ?? parsed.village,
-    taluka: draft.taluka,
+    taluka: draft.taluka ?? parsed.taluka,
     district: draft.district ?? parsed.district,
     loss: draft.loss ?? parsed.loss,
     area: draft.area ?? parsed.area,
     eventTimeIso,
-    discoveryTimeIso: nowIso,
+    discoveryTimeIso: draft.discoveryTimeIso ?? parsed.discoveryTimeIso ?? nowIso,
     evidence: {
       photos: false,
       policy: false,

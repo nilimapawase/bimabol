@@ -186,9 +186,11 @@ export function createApp(db) {
 
       if (req.method === 'GET' && path === '/api/cases') {
         const profileId = url.searchParams.get('profileId') ?? ''
-        const rows = db
-          .prepare('SELECT payload FROM cases WHERE profile_id = ? ORDER BY created_at DESC')
-          .all(profileId)
+        const rows = profileId
+          ? db
+              .prepare('SELECT payload FROM cases WHERE profile_id = ? ORDER BY created_at DESC')
+              .all(profileId)
+          : db.prepare('SELECT payload FROM cases ORDER BY created_at DESC').all()
         send(res, 200, rows.map((row) => JSON.parse(row.payload)))
         return
       }

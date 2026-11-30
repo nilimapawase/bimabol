@@ -11,6 +11,7 @@ import { verifyChain } from '../domain/hashChain'
 import { db, getActiveProfileId } from '../db/database'
 import { saveTicket, validateTicket } from '../db/caseService'
 import type { CaseRecord } from '../db/types'
+import { formatIst } from '../domain/eventTime'
 import { cropLabel, lossLabel } from '../parse/reportParser'
 import { appendEvent } from '../domain/hashChain'
 import { processPhotoFile } from '../utils/photo'
@@ -54,10 +55,11 @@ export function CasePage({ lang }: { lang: SpeechLang }) {
     return [
       profileName && `नमस्कार. माझे नाव ${profileName}.`,
       c.village && `मी ${c.village} गावचा शेतकरी आहे.`,
+      c.taluka && `तालुका ${c.taluka}.`,
       c.district && `जिल्हा ${c.district}.`,
       c.crop && `माझ्या ${cropLabel(c.crop)} पिकाचे`,
       c.loss && `${lossLabel(c.loss)} मुळे नुकसान झाले.`,
-      c.eventTimeIso && `घटना ${c.eventTimeIso} ला झाली.`,
+      c.eventTimeIso && `घटना ${formatIst(c.eventTimeIso)} ला झाली.`,
       c.policyNumber && `पीक विमा क्रमांक ${c.policyNumber}.`,
       c.mobile && `मोबाईल ${c.mobile}.`,
       'कृपया तिकीट क्रमांक द्या.',

@@ -38,6 +38,9 @@ export function VoiceMic({ lang, prompt, onHeard }: Props) {
   const [privacy, setPrivacy] = useState(shouldBlockMic)
   const [waiting, setWaiting] = useState(false)
   const [pending, setPending] = useState('')
+  const [typed, setTyped] = useState('')
+  const [misses, setMisses] = useState(0)
+  const [online, setOnline] = useState(() => navigator.onLine)
   const heard = useRef(onHeard)
   const prev = useRef(false)
   const holdTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
@@ -51,16 +54,44 @@ export function VoiceMic({ lang, prompt, onHeard }: Props) {
   }
 
   useEffect(() => {
+    const on = () => setOnline(true)
+    const off = () => setOnline(false)
+    window.addEventListener('online', on)
+    window.addEventListener('offline', off)
+    return () => {
+      window.removeEventListener('online', on)
+      window.removeEventListener('offline', off)
+    }
+  }, [])
+
+  useEffect(() => {
     if (!rec.listening) {
       setWaiting(false)
       return
     }
-    const id = window.setTimeout(() => setWaiting(true), 8000)
+    const id = window.setTimeout(() => {
+      setWaiting(true)
+      speak(t(lang, 'stillListening'))
+    }, 8000)
     return () => window.clearTimeout(id)
-  }, [rec.listening])
+  }, [rec.listening, lang, speak])
+
+  const startListen = useRef(rec.start)
+  startListen.current = rec.start
 
   useEffect(() => {
-    if (!privacy) speak(prompt)
+    if (privacy) return
+    let started = false
+    const begin = () => {
+      if (started) return
+      started = true
+      beep()
+      startListen.current()
+    }
+    speak(prompt, { onend: begin })
+    return () => {
+      started = true
+    }
   }, [prompt, privacy, speak])
 
   useEffect(() => {
@@ -109,11 +140,17 @@ export function VoiceMic({ lang, prompt, onHeard }: Props) {
         if (pending && parseConfirmIntent(text) === 'yes') {
           heard.current(pending)
           setPending('')
+          setMisses(0)
+        } else if (pending && parseConfirmIntent(text) === 'no') {
+          setPending('')
+          setMisses((n) => n + 1)
+          speak(t(lang, 'lowConf'))
         } else if (conf !== null && conf > 0 && conf < 0.35) {
+          setMisses((n) => n + 1)
           speak(t(lang, 'lowConf'))
         } else if (conf !== null && conf > 0 && conf < 0.6) {
           setPending(text)
-          speak(`${t(lang, 'heard')}: ${text}`)
+          speak(`${t(lang, 'heard')}: ${text}. ${t(lang, 'right')}`)
         } else {
           heard.current(text)
         }
@@ -184,6 +221,32 @@ export function VoiceMic({ lang, prompt, onHeard }: Props) {
         </p>
       )}
       {waiting && <p className="text-center">{t(lang, 'stillListening')}</p>}
+      {(!online || rec.failureCount + misses >= 2) && (
+        <form
+          className="flex flex-col gap-2"
+          onSubmit={(e) => {
+            e.preventDefault()
+            const value = typed.trim()
+            if (!value) return
+            heard.current(value)
+            setTyped('')
+            setMisses(0)
+          }}
+        >
+          <label className="text-sm" htmlFor="field-type">
+            {t(lang, 'typeThis')}
+          </label>
+          <input
+            id="field-type"
+            className="min-h-12 rounded-xl border border-slate-500 bg-slate-900 px-3 text-lg"
+            value={typed}
+            onChange={(e) => setTyped(e.target.value)}
+          />
+          <button type="submit" className="btn min-h-12">
+            {t(lang, 'typeSend')}
+          </button>
+        </form>
+      )}
       {visibleOnly && <p className="text-center text-sm text-[var(--muted)]">{t(lang, 'noVoice')}</p>}
       {!rec.supported && (
         <p className="text-center text-sm text-[var(--muted)]">{t(lang, 'micRequired')}</p>

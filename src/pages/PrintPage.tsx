@@ -24,9 +24,11 @@ export function PrintPage({ lang }: { lang: SpeechLang }) {
   return (
     <article className="bg-white p-8 text-black print:p-4">
       <h1 className="text-2xl font-bold">Self-maintained farmer record</h1>
-      <p className="mt-4 text-sm">{t(lang, 'notGov')}</p>
+      <p className="mt-4 text-sm">{t(lang, 'safety')}</p>
+      <p className="mt-2 text-sm">{t(lang, 'notGov')}</p>
       <ul className="mt-4 list-disc pl-6">
         {c.village && <li>{t(lang, 'lblVillage')}: {c.village}</li>}
+        {c.taluka && <li>{c.taluka}</li>}
         {c.district && <li>{c.district}</li>}
         {c.crop && <li>{t(lang, 'lblCrop')}: {cropLabel(c.crop)}</li>}
         {c.loss && <li>{t(lang, 'lblLoss')}: {lossLabel(c.loss)}</li>}

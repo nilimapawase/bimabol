@@ -132,6 +132,11 @@ export async function upsertProfile(profile: Profile): Promise<void> {
   await api('/api/profiles', { method: 'PUT', body: JSON.stringify(profile) })
 }
 
+export async function listAllCases(): Promise<CaseRecord[]> {
+  if (!(await hasSqlite())) return phoneStore.listAllCases()
+  return api<CaseRecord[]>('/api/cases')
+}
+
 export async function listCases(profileId: string): Promise<CaseRecord[]> {
   if (!profileId) return []
   if (!(await hasSqlite())) return phoneStore.listCases(profileId)

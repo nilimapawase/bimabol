@@ -43,6 +43,24 @@ function hasToken(raw: string, words: string[]): boolean {
   })
 }
 
+export function istStamp(now: Date = new Date()): string {
+  const p = kolkataParts(now)
+  return toIso(p.y, p.m, p.d, p.h, p.min)
+}
+
+export function formatIst(iso: string): string {
+  const d = new Date(iso)
+  if (Number.isNaN(d.getTime())) return iso
+  return new Intl.DateTimeFormat('en-IN', {
+    timeZone: 'Asia/Kolkata',
+    day: 'numeric',
+    month: 'short',
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: false,
+  }).format(d)
+}
+
 /** Earliest plausible instant in IST for spoken time phrase. */
 export function parseEventTimePhrase(
   raw: string,

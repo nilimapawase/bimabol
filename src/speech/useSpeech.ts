@@ -32,12 +32,13 @@ export function useSpeech(lang: SpeechLang) {
   }, [lang])
 
   const speak = useCallback(
-    (text: string, opts?: { rate?: number }) => {
+    (text: string, opts?: { rate?: number; onend?: () => void }) => {
       setLastText(text)
       speechSynthesis.cancel()
       const voice = findVoice(lang)
       if (!voice) {
         setVisibleOnly(true)
+        opts?.onend?.()
         return
       }
       setVisibleOnly(false)
@@ -45,6 +46,7 @@ export function useSpeech(lang: SpeechLang) {
       u.lang = lang
       u.rate = opts?.rate ?? 0.9
       u.voice = voice
+      u.onend = () => opts?.onend?.()
       utterRef.current = u
       speechSynthesis.speak(u)
     },

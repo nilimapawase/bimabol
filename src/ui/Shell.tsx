@@ -8,7 +8,7 @@ import { voiceCommand } from '../flow/reportVoice'
 import { VoiceMic } from './VoiceMic'
 import { useVoiceDock } from '../speech/voiceSession'
 import { clockState } from '../domain/clock'
-import { getActiveProfileId, getCase, listCases } from '../db/database'
+import { getActiveProfileId, getCase, listAllCases, listCases, listProfiles } from '../db/database'
 
 type Props = {
   lang: SpeechLang
@@ -97,6 +97,24 @@ export function Shell({ lang, onLangChange, children, onDeleteAll }: Props) {
     }
     if (command === 'report' && location.pathname !== '/report') {
       navigate('/report')
+      return
+    }
+    if (command === 'allReports') {
+      void (async () => {
+        const [cases, profiles] = await Promise.all([listAllCases(), listProfiles()])
+        if (!cases.length) {
+          speak(t(lang, 'noCases'))
+          return
+        }
+        const line = cases
+          .slice(0, 5)
+          .map((c) => {
+            const name = profiles.find((p) => p.id === c.profileId)?.name ?? ''
+            return [name, c.village, c.crop].filter(Boolean).join(' ')
+          })
+          .join('. ')
+        speak(line)
+      })()
       return
     }
     dock.dispatch(text)

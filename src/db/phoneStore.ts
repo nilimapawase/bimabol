@@ -62,6 +62,11 @@ export const phoneStore = {
   async setActive(id: string): Promise<void> {
     localStorage.setItem(ACTIVE_KEY, id)
   },
+  async listAllCases(): Promise<CaseRecord[]> {
+    await seed()
+    const rows = await phone.cases.toArray()
+    return rows.sort((a, b) => b.createdAt.localeCompare(a.createdAt))
+  },
   async listCases(profileId: string): Promise<CaseRecord[]> {
     await seed()
     const rows = await phone.cases.where('profileId').equals(profileId).toArray()

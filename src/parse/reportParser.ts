@@ -1,7 +1,8 @@
 import { foldDevanagari, foldLatin } from './fold'
 import { parseDigits } from './digits'
+import { parseAreaPhrase } from './amounts'
 import { CROP_ALIASES, DISTRICTS, LOSS_ALIASES, type CropId, type LossId } from './vocab'
-import { parseEventTimePhrase } from '../domain/eventTime'
+import { istStamp, parseEventTimePhrase } from '../domain/eventTime'
 
 export type ParsedReport = {
   crop?: CropId
@@ -11,7 +12,36 @@ export type ParsedReport = {
   loss?: LossId
   area?: string
   eventTimeIso?: string
+  discoveryTimeIso?: string
   flagsSpecialLoss?: boolean
+}
+
+function editDistance(a: string, b: string): number {
+  const dp = Array.from({ length: a.length + 1 }, (_, i) => [i])
+  for (let j = 1; j <= b.length; j++) dp[0]![j] = j
+  for (let i = 1; i <= a.length; i++) {
+    for (let j = 1; j <= b.length; j++) {
+      const cost = a[i - 1] === b[j - 1] ? 0 : 1
+      dp[i]![j] = Math.min(dp[i - 1]![j]! + 1, dp[i]![j - 1]! + 1, dp[i - 1]![j - 1]! + cost)
+    }
+  }
+  return dp[a.length]![b.length]!
+}
+
+function fuzzyDistrict(raw: string): string | undefined {
+  const tokens = norm(raw).split(/[^\p{L}\p{N}]+/u).filter((t) => t.length >= 5)
+  let best: { id: string; dist: number } | undefined
+  for (const token of tokens) {
+    for (const d of DISTRICTS) {
+      for (const name of d.names) {
+        const folded = norm(name)
+        if (folded.length < 5) continue
+        const dist = editDistance(token, folded)
+        if (dist <= 1 && (!best || dist < best.dist)) best = { id: d.id, dist }
+      }
+    }
+  }
+  return best?.id
 }
 
 function norm(s: string): string {
@@ -53,6 +83,10 @@ export function parseFreeReport(
       }
     }
   }
+  if (!out.district) out.district = fuzzyDistrict(raw)
+
+  const taluka = raw.match(/तालुक[ा्या]\s+([^\s,।.]+)/) ?? raw.match(/taluka\s+([A-Za-z]+)/i)
+  if (taluka?.[1]) out.taluka = taluka[1].trim()
 
   for (const re of VILLAGE_PATTERNS) {
     const m = raw.match(re)
@@ -66,11 +100,14 @@ export function parseFreeReport(
   const pin = raw.match(/पिंपळगाव|Pimpalgaon/i)
   if (pin) out.village = 'पिंपळगाव'
 
-  const areaMixed = raw.match(/अडीच|डेढ|दीड|2\.5|साडे/i)
-  if (areaMixed) out.area = areaMixed[0]
+  const area = parseAreaPhrase(raw)
+  if (area) out.area = area
 
   const eventIso = parseEventTimePhrase(raw, now)
   if (eventIso) out.eventTimeIso = eventIso
+  if (/पाहिले|पाहिला|कळले|लक्षात|noticed|discovered/i.test(raw)) {
+    out.discoveryTimeIso = istStamp(now)
+  }
 
   const digits = parseDigits(raw)
   if (typeof digits === 'number' && digits > 0 && digits < 1000) {

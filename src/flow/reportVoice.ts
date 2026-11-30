@@ -12,6 +12,7 @@ export type VoiceCommand =
   | 'help'
   | 'clock'
   | 'report'
+  | 'allReports'
   | null
 
 export function voiceCommand(raw: string): VoiceCommand {
@@ -29,6 +30,7 @@ export function voiceCommand(raw: string): VoiceCommand {
   if (/मदत|help|आज्ञा/i.test(raw)) return 'help'
   if (/किती वेळ|घड्याळ दाखव|time left|कितना समय/i.test(raw)) return 'clock'
   if (/नुकसान सांगा|नवीन नोंद|start report/i.test(raw)) return 'report'
+  if (/सर्व नोंद|सारी नोंद|all reports|सब रिकॉर्ड|सभी नोंद/i.test(raw)) return 'allReports'
   return null
 }
 

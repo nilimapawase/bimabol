@@ -70,6 +70,25 @@ function assertParsed(
   }
 }
 
+describe('spoken amounts, taluka, discovery', () => {
+  it('reads दीड, सव्वा, अडीच, साडेतीनशे and double', () => {
+    expect(parseFreeReport('दीड एकर कांदा', NOW).area).toBe('1.5')
+    expect(parseFreeReport('सव्वा एकर सोयाबीन', NOW).area).toBe('1.25')
+    expect(parseFreeReport('अडीच एकर तूर', NOW).area).toBe('2.5')
+    expect(parseFreeReport('साडेतीनशे रोपे', NOW).area).toBe('350')
+    expect(parseFreeReport('double 4 acre cotton', NOW).area).toBe('8')
+  })
+  it('keeps taluka and the moment the loss was seen', () => {
+    const p = parseFreeReport('तालुका आर्वी, गाव खेडगाव, आत्ता पाहिले', NOW)
+    expect(p.taluka).toBe('आर्वी')
+    expect(p.village).toBe('खेडगाव')
+    expect(p.discoveryTimeIso).toBe('2026-11-20T10:00:00+05:30')
+  })
+  it('fuzzy-matches a district one letter off', () => {
+    expect(parseFreeReport('hail in Warda today morning', NOW).district).toBe('Wardha')
+  })
+})
+
 describe('reportParser 25 sentences', () => {
   it('10 Marathi', () => {
     MR.forEach((s) => assertParsed(s.text, s))

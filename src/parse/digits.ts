@@ -178,3 +178,10 @@ export function parseDigits(raw: string): string | number {
 
   return raw
 }
+
+/** Speak a 10-digit mobile as two groups, not one long number. */
+export function groupMobile(digits: string): string {
+  const d = digits.replace(/\D/g, '')
+  if (d.length !== 10) return d
+  return `${d.slice(0, 5)} ${d.slice(5)}`
+}

@@ -71,7 +71,13 @@ After you change code: run `docker compose up --build` again to refresh the cont
 | iOS Safari | Unreliable | Limited |
 | Firefox | Not supported | Varies |
 
-**Gold microphone:** hold to speak, or tap once. The app beeps, then listens. Before the first use, a privacy note says speech may go to the browser's speech service.
+**Gold microphone:** the app speaks the next line, beeps, then listens. A farmer who cannot read does not have to read the screen: say the answer in Marathi, Hindi, or English. Hold the button or tap once if the mic is quiet. Before the first use, a privacy note says speech may go to the browser's speech service.
+
+## Where a spoken report is stored
+
+Nothing is copied to a cloud account. On this PC, Docker and `npm run dev` save the farmer, the spoken facts, the 14447 script, the ticket, and the evidence ticks in SQLite (`data/bimabol.sqlite`, API `GET /api/cases`). On the public HTTPS site there is no database server, so the same record stays in the phone browser (IndexedDB `bimabol-phone`).
+
+Open **मुख्य**. **सर्व शेतकऱ्यांच्या नोंदी** lists every farmer saved on this phone. Say **सर्व नोंदी** and the app reads the latest ones aloud. Open a row to hear the 14447 script again.
 
 ## Voice flow (matches the product spec)
 
