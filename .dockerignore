@@ -1,6 +1,5 @@
 node_modules
 dist
-.git
 .env*
 .cursor
 docs/archive
