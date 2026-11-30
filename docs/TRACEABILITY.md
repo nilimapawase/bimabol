@@ -34,7 +34,7 @@ Status: **Done** | **Partial** | **Missing**
 | R28 | Build ID + SW refresh | `buildMeta.ts`, `Shell.tsx` | Done | build |
 | R29 | Demo via button only | `HomePage`, `phoneStore` | Done | manual |
 | R30 | 128-bit per-case anchor salt, phone only | `src/domain/anchor.ts`, `CaseReferencePanel` | Done | `anchor.test.ts` |
-| R31 | 40+ FAQs in Marathi, Hindi, and English | `data/faqs.json`, `scripts/data-check.mjs` | Done | `npm run data:check` |
+| R31 | 42 FAQs in Marathi, Hindi, and English | `data/faqs.json`, `scripts/data-check.mjs` | Done | `npm run data:check` |
 | R32 | Extract optional; missing model key | `server/index.mjs`, `extractClient.ts` | Done | `api.test.mjs` |
 | R33 | CI on `full-version`; compose default port 8080 | `.github/workflows/ci.yml` | Done | workflow |
 | R34 | No farmer payload to the server | `database.ts`, `extractClient.ts` | Done | api 404 on `/api/profiles` |

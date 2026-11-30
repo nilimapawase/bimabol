@@ -73,7 +73,7 @@ Status: **Done** | **Partial** | **Missing**. Evidence uses `file:symbol` or pat
 | SAFETY TEXT | Done | `SafetyBanner.tsx` |
 | SECURITY headers | Done | `nginx/nginx.conf`, `vercel.json` |
 | TESTS | Done | `npm test`, `e2e/app.spec.ts` |
-| DOCS README, DECK, DEMO_SCRIPT | Partial | DECK still says “no backend” |
+| DOCS README, DECK, DEMO_SCRIPT | Done | README, DECK, DEMO_SCRIPT; 42 FAQs |
 | NOT IN SCOPE | Done | No claim filing in code |
 
 ### 3C. Round 2 hackathon rules
