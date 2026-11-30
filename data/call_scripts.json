@@ -1,0 +1,38 @@
+[
+  {
+    "id": "open",
+    "order": 1,
+    "line_mr": "नमस्कार. मी [नाव] बोलतो/बोलते.",
+    "if_ask_mr": "नाव विचारल्यास पूर्ण नाव सांगा.",
+    "source_name": "PMFBY / insurer pages",
+    "source_url": "https://pmfby.gov.in/krph/",
+    "verified_on": "2026-11-30"
+  },
+  {
+    "id": "loss",
+    "order": 2,
+    "line_mr": "गाव [गाव], जिल्हा [जिल्हा]. [पीक] वरील [नुकसान] झाले.",
+    "if_ask_mr": "पीक व नुकसान पुन्हा सांगा.",
+    "source_name": "PMFBY / insurer pages",
+    "source_url": "https://pmfby.gov.in/krph/",
+    "verified_on": "2026-11-30"
+  },
+  {
+    "id": "time",
+    "order": 3,
+    "line_mr": "घटना [वेळ] ला झाली.",
+    "if_ask_mr": "वेळ अचूक सांगा; शक्य असल्यास सकाळ/संध्याकाळ.",
+    "source_name": "PMFBY / insurer pages",
+    "source_url": "https://pmfby.gov.in/krph/",
+    "verified_on": "2026-11-30"
+  },
+  {
+    "id": "ticket",
+    "order": 4,
+    "line_mr": "कृपया तिकीट क्रमांक द्या.",
+    "if_ask_mr": "SMS तिकीट मिळेपर्यंत वाट पहा; नंतर क्रमांक लिहा.",
+    "source_name": "PMFBY / insurer pages",
+    "source_url": "https://pmfby.gov.in/krph/",
+    "verified_on": "2026-11-30"
+  }
+]

@@ -20,46 +20,48 @@ class PhoneDB extends Dexie {
 
 const phone = new PhoneDB()
 
-async function seed(): Promise<void> {
-  if ((await phone.profiles.count()) > 0) return
-  await phone.profiles.put({
-    id: 'demo-farmer',
-    name: 'डेमो डेटा — राजू पाटील',
-    mobile: '9876543210',
-    policyNumber: 'MH-WARDHA-1001',
-    bankBranch: 'वर्धा',
-    demo: true,
-  })
-  if (!localStorage.getItem(ACTIVE_KEY)) localStorage.setItem(ACTIVE_KEY, 'demo-farmer')
+export const DEMO_PROFILE: Profile = {
+  id: 'demo-farmer',
+  name: 'डेमो डेटा — राजू पाटील',
+  mobile: '9876543210',
+  policyNumber: 'MH-WARDHA-1001',
+  bankBranch: 'वर्धा',
+  demo: true,
 }
 
 export const phoneStore = {
   async getProfile(id: string): Promise<Profile | undefined> {
-    await seed()
     return phone.profiles.get(id)
   },
   async listProfiles(): Promise<Profile[]> {
-    await seed()
     return phone.profiles.toArray()
   },
   async upsertProfile(profile: Profile): Promise<void> {
-    await seed()
     await phone.profiles.put(profile)
   },
+  async createDemoProfile(): Promise<void> {
+    const existing = await phone.profiles.get(DEMO_PROFILE.id)
+    if (existing) return
+    await phone.profiles.put(DEMO_PROFILE)
+    localStorage.setItem(ACTIVE_KEY, DEMO_PROFILE.id)
+  },
+  async deleteDemoProfile(): Promise<void> {
+    await phone.cases.where('profileId').equals(DEMO_PROFILE.id).delete()
+    await phone.profiles.delete(DEMO_PROFILE.id)
+    if (localStorage.getItem(ACTIVE_KEY) === DEMO_PROFILE.id) localStorage.removeItem(ACTIVE_KEY)
+  },
   async activeId(): Promise<string> {
-    await seed()
-    return localStorage.getItem(ACTIVE_KEY) ?? 'demo-farmer'
+    return localStorage.getItem(ACTIVE_KEY) ?? ''
   },
   async setActive(id: string): Promise<void> {
-    localStorage.setItem(ACTIVE_KEY, id)
+    if (id) localStorage.setItem(ACTIVE_KEY, id)
+    else localStorage.removeItem(ACTIVE_KEY)
   },
   async listAllCases(): Promise<CaseRecord[]> {
-    await seed()
     const rows = await phone.cases.toArray()
     return rows.sort((a, b) => b.createdAt.localeCompare(a.createdAt))
   },
   async listCases(profileId: string): Promise<CaseRecord[]> {
-    await seed()
     const rows = await phone.cases.where('profileId').equals(profileId).toArray()
     return rows.sort((a, b) => b.createdAt.localeCompare(a.createdAt))
   },
@@ -77,6 +79,5 @@ export const phoneStore = {
     await phone.profiles.clear()
     await phone.photos.clear()
     localStorage.removeItem(ACTIVE_KEY)
-    await seed()
   },
 }

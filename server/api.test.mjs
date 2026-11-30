@@ -10,54 +10,45 @@ async function listen(server) {
   return server.address().port
 }
 
-test('sqlite stores a real profile and case', async () => {
+test('reference API health, faq, anchor', async () => {
   const dir = mkdtempSync(join(tmpdir(), 'bimabol-'))
   const db = openDb(join(dir, 't.sqlite'))
-  const server = createApp(db)
+  const server = createApp(db, { dataDir: dir })
   const port = await listen(server)
   const base = `http://127.0.0.1:${port}`
 
   const health = await fetch(`${base}/api/health`).then((r) => r.json())
-  assert.equal(health.store, 'sqlite')
+  assert.equal(health.store, 'reference')
+  assert.ok(health.faqs >= 40)
 
-  const profile = await fetch(`${base}/api/profiles`, {
-    method: 'PUT',
+  const crops = await fetch(`${base}/api/reference/crops`).then((r) => r.json())
+  assert.ok(crops.length >= 5)
+
+  const faq = await fetch(`${base}/api/faq?q=${encodeURIComponent('१४४४७ ला काय सांगू')}`).then((r) => r.json())
+  assert.equal(faq.match, true)
+
+  const voice = await fetch(`${base}/api/voice/answer`, {
+    method: 'POST',
     headers: { 'content-type': 'application/json' },
-    body: JSON.stringify({ id: 'p1', name: 'सुनिता कदम', mobile: '9876543210', bankBranch: 'वर्धा' }),
+    body: JSON.stringify({ text: '७२ तास कधी सुरू', lang: 'mr-IN' }),
   }).then((r) => r.json())
-  assert.equal(profile.name, 'सुनिता कदम')
+  assert.ok(voice.confidence > 0.3)
 
-  const bad = await fetch(`${base}/api/profiles`, {
-    method: 'PUT',
+  const hash = 'a'.repeat(64)
+  const anchor = await fetch(`${base}/api/anchor`, {
+    method: 'POST',
     headers: { 'content-type': 'application/json' },
-    body: JSON.stringify({ id: 'p2', name: 'x', mobile: '123' }),
-  })
-  assert.equal(bad.status, 400)
+    body: JSON.stringify({ hash }),
+  }).then((r) => r.json())
+  assert.ok(anchor.signature)
 
-  const saved = {
-    id: 'c1',
-    profileId: 'p1',
-    createdAt: '2026-11-30T06:00:00+05:30',
-    forOtherFarmer: false,
-    mobile: '9876543210',
-    village: 'खेडगाव',
-    crop: 'soybean',
-    loss: 'hail',
-    eventTimeIso: '2026-11-30T06:00:00+05:30',
-    evidence: { photos: false, policy: false, passbook: false, witness: false, survey: false },
-    events: [],
-  }
-  const put = await fetch(`${base}/api/cases/c1`, {
-    method: 'PUT',
-    headers: { 'content-type': 'application/json' },
-    body: JSON.stringify(saved),
-  })
-  assert.equal(put.status, 200)
+  const verify = await fetch(
+    `${base}/api/anchor/verify?hash=${hash}&sig=${anchor.signature}`,
+  ).then((r) => r.json())
+  assert.equal(verify.valid, true)
 
-  const got = await fetch(`${base}/api/cases/c1`).then((r) => r.json())
-  assert.equal(got.village, 'खेडगाव')
-  const list = await fetch(`${base}/api/cases?profileId=p1`).then((r) => r.json())
-  assert.equal(list.length, 1)
+  const stt = await fetch(`${base}/api/stt`, { method: 'POST' })
+  assert.equal(stt.status, 501)
 
   const extract = await fetch(`${base}/api/extract`, {
     method: 'POST',
@@ -67,8 +58,10 @@ test('sqlite stores a real profile and case', async () => {
       known: { village: 'खेडगाव' },
     }),
   }).then((r) => r.json())
-  assert.equal(extract.village, undefined)
   assert.equal(extract.crop, 'soybean')
+
+  const badProfile = await fetch(`${base}/api/profiles`)
+  assert.equal(badProfile.status, 404)
 
   server.close()
   db.close()

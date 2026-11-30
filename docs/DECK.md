@@ -10,7 +10,7 @@ Insured smallholders in Maharashtra, family members, and service-centre operator
 
 ## Depends on / what if costly or stops
 
-No backend, no paid API, no login. Hosting cost stays small. Web Speech needs a network because the browser vendor recognises speech. 14447, the Crop Insurance App, the bank, and the agriculture office remain the official route. A paid speech API is not part of this build.
+Optional Docker **reference API** (sourced FAQs, timelines, call scripts; anchor receipts without farmer data). Vercel static build bundles the same reference snapshot. No login, no cloud copy of farmer records. Web Speech may use the browser vendor. 14447 remains the official route.
 
 ## Launch plan
 

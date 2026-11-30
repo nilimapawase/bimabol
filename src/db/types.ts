@@ -29,6 +29,8 @@ export type CaseRecord = {
   discoveryTimeIso?: string
   ticket?: string
   ticketSavedAt?: string
+  surveyorVisitAt?: string
+  anchorReceipt?: { hash: string; signature: string; signedAt: string }
   evidence: {
     photos: boolean
     policy: boolean

@@ -1,0 +1,74 @@
+[
+  {
+    "id": "soybean",
+    "name_mr": "सोयाबीन",
+    "name_en": "Soybean",
+    "source_name": "PMFBY / insurer pages",
+    "source_url": "https://pmfby.gov.in/krph/",
+    "verified_on": "2026-11-30"
+  },
+  {
+    "id": "cotton",
+    "name_mr": "कापूस",
+    "name_en": "Cotton",
+    "source_name": "PMFBY / insurer pages",
+    "source_url": "https://pmfby.gov.in/krph/",
+    "verified_on": "2026-11-30"
+  },
+  {
+    "id": "tur",
+    "name_mr": "तूर",
+    "name_en": "Tur",
+    "source_name": "PMFBY / insurer pages",
+    "source_url": "https://pmfby.gov.in/krph/",
+    "verified_on": "2026-11-30"
+  },
+  {
+    "id": "jowar",
+    "name_mr": "ज्वारी",
+    "name_en": "Jowar",
+    "source_name": "PMFBY / insurer pages",
+    "source_url": "https://pmfby.gov.in/krph/",
+    "verified_on": "2026-11-30"
+  },
+  {
+    "id": "paddy",
+    "name_mr": "भात",
+    "name_en": "Paddy",
+    "source_name": "PMFBY / insurer pages",
+    "source_url": "https://pmfby.gov.in/krph/",
+    "verified_on": "2026-11-30"
+  },
+  {
+    "id": "wheat",
+    "name_mr": "गहू",
+    "name_en": "Wheat",
+    "source_name": "PMFBY / insurer pages",
+    "source_url": "https://pmfby.gov.in/krph/",
+    "verified_on": "2026-11-30"
+  },
+  {
+    "id": "onion",
+    "name_mr": "कांदा",
+    "name_en": "Onion",
+    "source_name": "PMFBY / insurer pages",
+    "source_url": "https://pmfby.gov.in/krph/",
+    "verified_on": "2026-11-30"
+  },
+  {
+    "id": "sugarcane",
+    "name_mr": "ऊस",
+    "name_en": "Sugarcane",
+    "source_name": "PMFBY / insurer pages",
+    "source_url": "https://pmfby.gov.in/krph/",
+    "verified_on": "2026-11-30"
+  },
+  {
+    "id": "banana",
+    "name_mr": "केळी",
+    "name_en": "Banana",
+    "source_name": "PMFBY / insurer pages",
+    "source_url": "https://pmfby.gov.in/krph/",
+    "verified_on": "2026-11-30"
+  }
+]

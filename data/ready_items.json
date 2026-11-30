@@ -1,0 +1,44 @@
+[
+  {
+    "id": "mobile",
+    "label_mr": "१० अंकी मोबाईल",
+    "source_name": "PMFBY / insurer pages",
+    "source_url": "https://pmfby.gov.in/krph/",
+    "verified_on": "2026-11-30"
+  },
+  {
+    "id": "policy",
+    "label_mr": "पॉलिसी किंवा नोंदणी क्रमांक",
+    "source_name": "PMFBY / insurer pages",
+    "source_url": "https://pmfby.gov.in/krph/",
+    "verified_on": "2026-11-30"
+  },
+  {
+    "id": "crop",
+    "label_mr": "पीक आणि सर्वे/गट नंबर",
+    "source_name": "PMFBY / insurer pages",
+    "source_url": "https://pmfby.gov.in/krph/",
+    "verified_on": "2026-11-30"
+  },
+  {
+    "id": "area",
+    "label_mr": "प्रभावित शेता क्षेत्र",
+    "source_name": "PMFBY / insurer pages",
+    "source_url": "https://pmfby.gov.in/krph/",
+    "verified_on": "2026-11-30"
+  },
+  {
+    "id": "time",
+    "label_mr": "नुकसानाची तारीख आणि वेळ",
+    "source_name": "PMFBY / insurer pages",
+    "source_url": "https://pmfby.gov.in/krph/",
+    "verified_on": "2026-11-30"
+  },
+  {
+    "id": "passbook",
+    "label_mr": "बँक पासबुक (खाते क्रमांक सांगू नका)",
+    "source_name": "PMFBY / insurer pages",
+    "source_url": "https://pmfby.gov.in/krph/",
+    "verified_on": "2026-11-30"
+  }
+]

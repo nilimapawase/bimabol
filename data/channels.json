@@ -1,0 +1,44 @@
+[
+  {
+    "id": "14447",
+    "name_mr": "कृषी रक्षक हेल्पलाइन १४४४७",
+    "name_en": "KRPH 14447",
+    "action": "tel:14447",
+    "source_name": "PMFBY / insurer pages",
+    "source_url": "https://pmfby.gov.in/krph/",
+    "verified_on": "2026-11-30"
+  },
+  {
+    "id": "wa",
+    "name_mr": "PMFBY WhatsApp ७०६५५१४४४७",
+    "name_en": "PMFBY WhatsApp",
+    "action": "https://wa.me/917065514447",
+    "source_name": "PMFBY / insurer pages",
+    "source_url": "https://pmfby.gov.in/contact",
+    "verified_on": "2026-11-30"
+  },
+  {
+    "id": "app",
+    "name_mr": "Crop Insurance अॅप",
+    "name_en": "Crop Insurance App",
+    "source_name": "PMFBY / insurer pages",
+    "source_url": "https://pmfby.gov.in/krph/",
+    "verified_on": "2026-11-30"
+  },
+  {
+    "id": "bank",
+    "name_mr": "बँक शाखा",
+    "name_en": "Bank branch",
+    "source_name": "PMFBY / insurer pages",
+    "source_url": "https://pmfby.gov.in/krph/",
+    "verified_on": "2026-11-30"
+  },
+  {
+    "id": "agri",
+    "name_mr": "कृषी विभाग",
+    "name_en": "Agriculture office",
+    "source_name": "PMFBY / insurer pages",
+    "source_url": "https://pmfby.gov.in/krph/",
+    "verified_on": "2026-11-30"
+  }
+]

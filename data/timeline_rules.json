@@ -1,0 +1,29 @@
+[
+  {
+    "id": "intimation-72h",
+    "rule_mr": "स्थानिक आपत्तीनंतर ७२ तासांत नुकसानाची माहिती द्या.",
+    "hours_from": "event",
+    "offset_hours": 72,
+    "source_name": "PMFBY / insurer pages",
+    "source_url": "https://www.sbigeneral.in/claimprocess",
+    "verified_on": "2026-11-30"
+  },
+  {
+    "id": "surveyor-48h",
+    "rule_mr": "शेतकऱ्याच्या माहितीनंतर ४८ तासांत सर्व्हेक्षक नेमणे अपेक्षित.",
+    "hours_from": "ticket",
+    "offset_hours": 48,
+    "source_name": "PMFBY / insurer pages",
+    "source_url": "https://www.sbigeneral.in/claimprocess",
+    "verified_on": "2026-11-30"
+  },
+  {
+    "id": "assessment-10d",
+    "rule_mr": "सर्व्हेक्षक नेमण्यानंतर १० दिवसांत नुकसान पडताळणी (अधिकृत मार्गदर्शक).",
+    "hours_from": "surveyor_visit",
+    "offset_hours": 240,
+    "source_name": "PMFBY / insurer pages",
+    "source_url": "https://www.iffcotokio.co.in/pradhan-mantri-fasal-bima-yojana",
+    "verified_on": "2026-11-30"
+  }
+]

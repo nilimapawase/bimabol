@@ -4,7 +4,7 @@ Marathi voice assistant for the first hours after hail, flood, or a similar loca
 
 The farmer speaks. BimaBol turns that into a record (crop, village, loss, time), reads it back, starts a conservative clock, reads the words for helpline **14447**, saves the SMS ticket, and keeps evidence on the phone. It does not file a claim, predict a payout, or replace 14447, the Crop Insurance App, the bank, or the agriculture office.
 
-Speaking and listening complete every step. There is no typing fallback. A gold microphone stays on every screen. Large tap buttons (who, confirm, evidence) sit beside the voice path.
+Speaking and listening complete every step. After two failed recognitions, offline use, or no mic, a typed fallback appears for that step. A gold microphone stays on every screen.
 
 ## 72-hour clock (where to see it)
 
@@ -56,7 +56,7 @@ From the Round 1 starter: speech hooks, the step flow, and the basic parser. Wri
 docker compose up --build
 ```
 
-Open **http://localhost:9091**. Port 8080 on this PC is used by Oracle, so Docker publishes BimaBol only on 9091. No `.env` is required. The API and SQLite database start in the same compose file; nginx on 9091 proxies `/api` to that database. The header shows **सर्व्हर नोंद (SQLite)** when the API is connected. Only one **डेमो डेटा** profile is seeded; every real farmer profile you add by voice is stored in SQLite on this machine. On the public HTTPS Vercel link with no API, the same screens store the record in the phone's own database.
+Open **http://localhost:8080** (or set `BIMABOL_PORT=9091` in a local `.env` if port 8080 is taken). No secret keys. Docker runs nginx plus a **reference API** (sourced PMFBY data, FAQ, optional time receipts). **Farmer profiles, cases, and photos stay on the phone** (IndexedDB). The header shows **संदर्भ सर्व्हर जोडला** when `/api/health` reports `reference`. Vercel serves the static app with bundled `public/reference-snapshot.json`.
 
 **14447** is a `tel:14447` link. Android Chrome opens the dialer. A Windows PC has no dialer, so Windows asks which app should handle the call (choose Phone Link, then Always).
 
@@ -75,7 +75,7 @@ After you change code: run `docker compose up --build` again to refresh the cont
 
 ## Where a spoken report is stored
 
-Nothing is copied to a cloud account. On this PC, Docker and `npm run dev` save the farmer, the spoken facts, the 14447 script, the ticket, and the evidence ticks in SQLite (`data/bimabol.sqlite`, API `GET /api/cases`). On the public HTTPS site there is no database server, so the same record stays in the phone browser (IndexedDB `bimabol-phone`).
+Nothing is copied to a cloud account. Farmer records stay in IndexedDB (`bimabol-phone`) on every deploy. Docker SQLite holds only reference tables and anchor hashes (`data/bimabol.sqlite` on the API volume).
 
 Open **मुख्य**. **सर्व शेतकऱ्यांच्या नोंदी** lists every farmer saved on this phone. Say **सर्व नोंदी** and the app reads the latest ones aloud. Open a row to hear the 14447 script again.
 
@@ -93,7 +93,7 @@ Open **मुख्य**. **सर्व शेतकऱ्यांच्या
 
 ## Demo data
 
-Profile **डेमो डेटा — राजू पाटील** (9876543210). On **`/demo`**, tap **10 Marathi, 10 Hindi, and 5 mixed** sentences (`src/config/demoReportSentences.ts`) to inject parser output. Parser tests use the same sentences in `src/parse/reportParser.test.ts`.
+On **Home**, tap **डेमो डेटा तयार करा** to create the labelled demo profile (deletable). On **`/demo`**, tap **10 Marathi, 10 Hindi, and 5 mixed** sentences (`src/config/demoReportSentences.ts`) to inject parser output.
 
 ```bash
 npm run e2e

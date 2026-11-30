@@ -17,6 +17,7 @@ import { appendEvent } from '../domain/hashChain'
 import { processPhotoFile } from '../utils/photo'
 import { useSpeech } from '../speech/useSpeech'
 import { useVoiceSession } from '../speech/voiceSession'
+import { CaseReferencePanel } from '../components/CaseReferencePanel'
 
 export function CasePage({ lang }: { lang: SpeechLang }) {
   const { speak } = useSpeech(lang)
@@ -327,6 +328,7 @@ export function CasePage({ lang }: { lang: SpeechLang }) {
           ))}
         </div>
       </section>
+      <CaseReferencePanel c={c} lang={lang} onCase={setC} />
       <section className="flex flex-wrap gap-3">
         <button type="button" className="btn" onClick={exportJson}>
           {t(lang, 'json')}

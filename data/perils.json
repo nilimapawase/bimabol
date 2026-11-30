@@ -1,0 +1,34 @@
+[
+  {
+    "id": "hail",
+    "name_mr": "गारपीट",
+    "name_en": "Hailstorm",
+    "source_name": "PMFBY / insurer pages",
+    "source_url": "https://pmfby.gov.in/krph/",
+    "verified_on": "2026-11-30"
+  },
+  {
+    "id": "flood",
+    "name_mr": "पूर / पाणी साचले",
+    "name_en": "Inundation",
+    "source_name": "PMFBY / insurer pages",
+    "source_url": "https://pmfby.gov.in/krph/",
+    "verified_on": "2026-11-30"
+  },
+  {
+    "id": "cloudburst",
+    "name_mr": "ढगफुटी",
+    "name_en": "Cloud burst",
+    "source_name": "PMFBY / insurer pages",
+    "source_url": "https://pmfby.gov.in/krph/",
+    "verified_on": "2026-11-30"
+  },
+  {
+    "id": "landslide",
+    "name_mr": "भूस्खलन",
+    "name_en": "Landslide",
+    "source_name": "PMFBY / insurer pages",
+    "source_url": "https://pmfby.gov.in/krph/",
+    "verified_on": "2026-11-30"
+  }
+]

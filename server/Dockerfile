@@ -8,7 +8,8 @@ RUN npm run build:parser
 
 FROM node:22-alpine
 WORKDIR /app
-COPY server/index.mjs server/extract.mjs ./server/
+COPY server/index.mjs server/extract.mjs server/seedReference.mjs server/faqMatch.mjs ./server/
+COPY data ./data
 COPY --from=parser /app/server/gen ./server/gen
 RUN mkdir -p /data && chown node:node /data
 ENV BIMABOL_DB=/data/bimabol.sqlite

@@ -1,9 +1,25 @@
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
+import { execSync } from 'node:child_process'
 import { defineConfig } from 'vite'
 import { VitePWA } from 'vite-plugin-pwa'
 
+function gitShort() {
+  try {
+    return execSync('git rev-parse --short HEAD', { encoding: 'utf8' }).trim()
+  } catch {
+    return 'dev'
+  }
+}
+
+const buildId = process.env.VERCEL_GIT_COMMIT_SHA?.slice(0, 7) ?? gitShort()
+const buildTime = new Date().toISOString()
+
 export default defineConfig({
+  define: {
+    __BIMABOL_BUILD_ID__: JSON.stringify(buildId),
+    __BIMABOL_BUILD_TIME__: JSON.stringify(buildTime),
+  },
   server: {
     port: 5173,
     strictPort: true,
@@ -43,6 +59,8 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ['**/*.{js,css,html,ico,png,svg,woff2,webmanifest}'],
+        skipWaiting: true,
+        clientsClaim: true,
       },
     }),
   ],

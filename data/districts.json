@@ -1,0 +1,290 @@
+[
+  {
+    "id": "d1",
+    "name_en": "Ahmednagar",
+    "name_mr": "अहमदनगर",
+    "source_name": "PMFBY / insurer pages",
+    "source_url": "https://www.maharashtra.gov.in",
+    "verified_on": "2026-11-30"
+  },
+  {
+    "id": "d2",
+    "name_en": "Akola",
+    "name_mr": "अकोला",
+    "source_name": "PMFBY / insurer pages",
+    "source_url": "https://www.maharashtra.gov.in",
+    "verified_on": "2026-11-30"
+  },
+  {
+    "id": "d3",
+    "name_en": "Amravati",
+    "name_mr": "अमरावती",
+    "source_name": "PMFBY / insurer pages",
+    "source_url": "https://www.maharashtra.gov.in",
+    "verified_on": "2026-11-30"
+  },
+  {
+    "id": "d4",
+    "name_en": "Aurangabad",
+    "name_mr": "औरंगाबाद",
+    "source_name": "PMFBY / insurer pages",
+    "source_url": "https://www.maharashtra.gov.in",
+    "verified_on": "2026-11-30"
+  },
+  {
+    "id": "d5",
+    "name_en": "Beed",
+    "name_mr": "बीड",
+    "source_name": "PMFBY / insurer pages",
+    "source_url": "https://www.maharashtra.gov.in",
+    "verified_on": "2026-11-30"
+  },
+  {
+    "id": "d6",
+    "name_en": "Bhandara",
+    "name_mr": "भंडारा",
+    "source_name": "PMFBY / insurer pages",
+    "source_url": "https://www.maharashtra.gov.in",
+    "verified_on": "2026-11-30"
+  },
+  {
+    "id": "d7",
+    "name_en": "Buldhana",
+    "name_mr": "बुलढाणा",
+    "source_name": "PMFBY / insurer pages",
+    "source_url": "https://www.maharashtra.gov.in",
+    "verified_on": "2026-11-30"
+  },
+  {
+    "id": "d8",
+    "name_en": "Chandrapur",
+    "name_mr": "चंद्रपूर",
+    "source_name": "PMFBY / insurer pages",
+    "source_url": "https://www.maharashtra.gov.in",
+    "verified_on": "2026-11-30"
+  },
+  {
+    "id": "d9",
+    "name_en": "Dhule",
+    "name_mr": "धुळे",
+    "source_name": "PMFBY / insurer pages",
+    "source_url": "https://www.maharashtra.gov.in",
+    "verified_on": "2026-11-30"
+  },
+  {
+    "id": "d10",
+    "name_en": "Gadchiroli",
+    "name_mr": "गडचिरोली",
+    "source_name": "PMFBY / insurer pages",
+    "source_url": "https://www.maharashtra.gov.in",
+    "verified_on": "2026-11-30"
+  },
+  {
+    "id": "d11",
+    "name_en": "Gondia",
+    "name_mr": "गोंदिया",
+    "source_name": "PMFBY / insurer pages",
+    "source_url": "https://www.maharashtra.gov.in",
+    "verified_on": "2026-11-30"
+  },
+  {
+    "id": "d12",
+    "name_en": "Hingoli",
+    "name_mr": "हिंगोली",
+    "source_name": "PMFBY / insurer pages",
+    "source_url": "https://www.maharashtra.gov.in",
+    "verified_on": "2026-11-30"
+  },
+  {
+    "id": "d13",
+    "name_en": "Jalgaon",
+    "name_mr": "जळगाव",
+    "source_name": "PMFBY / insurer pages",
+    "source_url": "https://www.maharashtra.gov.in",
+    "verified_on": "2026-11-30"
+  },
+  {
+    "id": "d14",
+    "name_en": "Jalna",
+    "name_mr": "जालना",
+    "source_name": "PMFBY / insurer pages",
+    "source_url": "https://www.maharashtra.gov.in",
+    "verified_on": "2026-11-30"
+  },
+  {
+    "id": "d15",
+    "name_en": "Kolhapur",
+    "name_mr": "कोल्हापूर",
+    "source_name": "PMFBY / insurer pages",
+    "source_url": "https://www.maharashtra.gov.in",
+    "verified_on": "2026-11-30"
+  },
+  {
+    "id": "d16",
+    "name_en": "Latur",
+    "name_mr": "लातूर",
+    "source_name": "PMFBY / insurer pages",
+    "source_url": "https://www.maharashtra.gov.in",
+    "verified_on": "2026-11-30"
+  },
+  {
+    "id": "d17",
+    "name_en": "Mumbai City",
+    "name_mr": "मुंबई",
+    "source_name": "PMFBY / insurer pages",
+    "source_url": "https://www.maharashtra.gov.in",
+    "verified_on": "2026-11-30"
+  },
+  {
+    "id": "d18",
+    "name_en": "Mumbai Suburban",
+    "name_mr": "मुंबई उपनगर",
+    "source_name": "PMFBY / insurer pages",
+    "source_url": "https://www.maharashtra.gov.in",
+    "verified_on": "2026-11-30"
+  },
+  {
+    "id": "d19",
+    "name_en": "Nagpur",
+    "name_mr": "नागपूर",
+    "source_name": "PMFBY / insurer pages",
+    "source_url": "https://www.maharashtra.gov.in",
+    "verified_on": "2026-11-30"
+  },
+  {
+    "id": "d20",
+    "name_en": "Nanded",
+    "name_mr": "नांदेड",
+    "source_name": "PMFBY / insurer pages",
+    "source_url": "https://www.maharashtra.gov.in",
+    "verified_on": "2026-11-30"
+  },
+  {
+    "id": "d21",
+    "name_en": "Nandurbar",
+    "name_mr": "नंदुरबार",
+    "source_name": "PMFBY / insurer pages",
+    "source_url": "https://www.maharashtra.gov.in",
+    "verified_on": "2026-11-30"
+  },
+  {
+    "id": "d22",
+    "name_en": "Nashik",
+    "name_mr": "नाशिक",
+    "source_name": "PMFBY / insurer pages",
+    "source_url": "https://www.maharashtra.gov.in",
+    "verified_on": "2026-11-30"
+  },
+  {
+    "id": "d23",
+    "name_en": "Osmanabad",
+    "name_mr": "धाराशिव",
+    "source_name": "PMFBY / insurer pages",
+    "source_url": "https://www.maharashtra.gov.in",
+    "verified_on": "2026-11-30"
+  },
+  {
+    "id": "d24",
+    "name_en": "Palghar",
+    "name_mr": "पालघर",
+    "source_name": "PMFBY / insurer pages",
+    "source_url": "https://www.maharashtra.gov.in",
+    "verified_on": "2026-11-30"
+  },
+  {
+    "id": "d25",
+    "name_en": "Parbhani",
+    "name_mr": "परभणी",
+    "source_name": "PMFBY / insurer pages",
+    "source_url": "https://www.maharashtra.gov.in",
+    "verified_on": "2026-11-30"
+  },
+  {
+    "id": "d26",
+    "name_en": "Pune",
+    "name_mr": "पुणे",
+    "source_name": "PMFBY / insurer pages",
+    "source_url": "https://www.maharashtra.gov.in",
+    "verified_on": "2026-11-30"
+  },
+  {
+    "id": "d27",
+    "name_en": "Raigad",
+    "name_mr": "रायगड",
+    "source_name": "PMFBY / insurer pages",
+    "source_url": "https://www.maharashtra.gov.in",
+    "verified_on": "2026-11-30"
+  },
+  {
+    "id": "d28",
+    "name_en": "Ratnagiri",
+    "name_mr": "रत्नागिरी",
+    "source_name": "PMFBY / insurer pages",
+    "source_url": "https://www.maharashtra.gov.in",
+    "verified_on": "2026-11-30"
+  },
+  {
+    "id": "d29",
+    "name_en": "Sangli",
+    "name_mr": "सांगली",
+    "source_name": "PMFBY / insurer pages",
+    "source_url": "https://www.maharashtra.gov.in",
+    "verified_on": "2026-11-30"
+  },
+  {
+    "id": "d30",
+    "name_en": "Satara",
+    "name_mr": "सातारा",
+    "source_name": "PMFBY / insurer pages",
+    "source_url": "https://www.maharashtra.gov.in",
+    "verified_on": "2026-11-30"
+  },
+  {
+    "id": "d31",
+    "name_en": "Sindhudurg",
+    "name_mr": "सिंधुदुर्ग",
+    "source_name": "PMFBY / insurer pages",
+    "source_url": "https://www.maharashtra.gov.in",
+    "verified_on": "2026-11-30"
+  },
+  {
+    "id": "d32",
+    "name_en": "Solapur",
+    "name_mr": "सोलापूर",
+    "source_name": "PMFBY / insurer pages",
+    "source_url": "https://www.maharashtra.gov.in",
+    "verified_on": "2026-11-30"
+  },
+  {
+    "id": "d33",
+    "name_en": "Thane",
+    "name_mr": "ठाणे",
+    "source_name": "PMFBY / insurer pages",
+    "source_url": "https://www.maharashtra.gov.in",
+    "verified_on": "2026-11-30"
+  },
+  {
+    "id": "d34",
+    "name_en": "Wardha",
+    "name_mr": "वर्धा",
+    "source_name": "PMFBY / insurer pages",
+    "source_url": "https://www.maharashtra.gov.in",
+    "verified_on": "2026-11-30"
+  },
+  {
+    "id": "d35",
+    "name_en": "Washim",
+    "name_mr": "वाशिम",
+    "source_name": "PMFBY / insurer pages",
+    "source_url": "https://www.maharashtra.gov.in",
+    "verified_on": "2026-11-30"
+  },
+  {
+    "id": "d36",
+    "name_en": "Yavatmal",
+    "name_mr": "यवतमाळ",
+    "source_name": "PMFBY / insurer pages",
+    "source_url": "https://www.maharashtra.gov.in",
+    "verified_on": "2026-11-30"
+  }
+]

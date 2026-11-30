@@ -17,7 +17,7 @@ Status: **Done** | **Partial** | **Missing**
 | R11 | Operator profiles | `HomePage`, `database.ensureDemoProfiles` | Done | Manual |
 | R12 | Demo 10+10+5 parser box | `DemoPage`, `demoReportSentences.ts` | Done | Manual |
 | R13 | Voice: beep, 8s, conf 0.6/0.35, latin retry | `VoiceMic.tsx`, `useRecognition.ts` | Done | Manual |
-| R14 | Voice only (no typing fallback) | `VoiceMic.tsx`, pages | Done | e2e + manual |
+| R14 | Typed fallback after 2 failures / offline | `VoiceMic.tsx` | Done | e2e + manual |
 | R15 | Global mic dock all screens | `Shell.tsx`, `voiceSession.tsx` | Done | e2e |
 | R16 | docker compose on port 8080, no keys | `Dockerfile`, `docker-compose.yml` | Done | CI workflow |
 | R17 | Security headers CSP | `nginx/nginx.conf`, `vercel.json` | Done | curl in CI |
@@ -26,3 +26,10 @@ Status: **Done** | **Partial** | **Missing**
 | R20 | Playwright e2e | `e2e/app.spec.ts` | Done | `npm run e2e` |
 | R21 | docs/round1.txt | `docs/round1.txt` | Done | read |
 | R22 | PWA BimaBol name, lang mr | `vite.config.ts`, `index.html` | Done | Manual |
+| R23 | Reference API + snapshot | `server/index.mjs`, `public/reference-snapshot.json` | Done | `server/api.test.mjs` |
+| R24 | Farmer data phone-only | `src/db/database.ts`, `phoneStore.ts` | Done | api.test + manual |
+| R25 | Voice FAQ + sources | `CaseReferencePanel`, `/api/voice/answer` | Done | api.test |
+| R26 | Time receipt anchor | `/api/anchor`, Case screen | Done | api.test |
+| R27 | 48h/10d follow-up UI | `followUp.ts`, `CaseReferencePanel` | Done | unit test |
+| R28 | Build ID + SW refresh | `buildMeta.ts`, `Shell.tsx` | Done | build |
+| R29 | Demo via button only | `HomePage`, `phoneStore` | Done | manual |

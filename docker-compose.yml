@@ -20,7 +20,7 @@ services:
   bimabol:
     build: .
     ports:
-      - "9091:8080"
+      - "${BIMABOL_PORT:-8080}:8080"
     depends_on:
       api:
         condition: service_healthy

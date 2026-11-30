@@ -10,6 +10,9 @@ import { VoiceMic } from './VoiceMic'
 import { useVoiceDock } from '../speech/voiceSession'
 import { clockState } from '../domain/clock'
 import { getActiveProfileId, getCase, listAllCases, listCases, listProfiles } from '../db/database'
+import { registerSW } from 'virtual:pwa-register'
+import { BUILD_ID, BUILD_TIME } from '../config/buildMeta'
+import { askVoice } from '../reference/referenceClient'
 
 type Props = {
   lang: SpeechLang
@@ -28,6 +31,7 @@ export function Shell({ lang, onLangChange, children, onDeleteAll }: Props) {
     typeof navigator !== 'undefined' ? navigator.onLine : true,
   )
   const [confirmDelete, setConfirmDelete] = useState(false)
+  const [needRefresh, setNeedRefresh] = useState(false)
   const location = useLocation()
   const links = [
     { to: '/', label: t(lang, 'navHome') },
@@ -35,6 +39,14 @@ export function Shell({ lang, onLangChange, children, onDeleteAll }: Props) {
     { to: '/demo', label: t(lang, 'navDemo') },
     { to: '/about', label: t(lang, 'navAbout') },
   ]
+
+  useEffect(() => {
+    registerSW({
+      onNeedRefresh() {
+        setNeedRefresh(true)
+      },
+    })
+  }, [])
 
   useEffect(() => {
     const on = () => setOnline(true)
@@ -101,6 +113,14 @@ export function Shell({ lang, onLangChange, children, onDeleteAll }: Props) {
       navigate('/report')
       return
     }
+    if (command === 'ask') {
+      void (async () => {
+        const res = await askVoice(text, lang)
+        if (res.answer) speak(res.answer)
+        else speak(t(lang, 'faqNone'))
+      })()
+      return
+    }
     if (command === 'allReports') {
       void (async () => {
         const [cases, profiles] = await Promise.all([listAllCases(), listProfiles()])
@@ -127,6 +147,14 @@ export function Shell({ lang, onLangChange, children, onDeleteAll }: Props) {
       {!online && (
         <div className="card" role="status">
           {t(lang, 'offline')}
+        </div>
+      )}
+      {needRefresh && (
+        <div className="card flex flex-wrap items-center justify-between gap-2" role="status">
+          <span>{t(lang, 'swUpdate')}</span>
+          <button type="button" className="btn primary" onClick={() => window.location.reload()}>
+            {t(lang, 'refreshApp')}
+          </button>
         </div>
       )}
       <header className="flex flex-col gap-3">
@@ -192,6 +220,10 @@ export function Shell({ lang, onLangChange, children, onDeleteAll }: Props) {
       {confirmDelete && (
         <p className="text-center text-sm text-[var(--gold)]">{tMode(lang, 'deleteAsk', serverStore)}</p>
       )}
+      <p className="text-center text-xs text-[var(--muted)]">
+        {t(lang, 'buildId')}: {BUILD_ID}
+        {BUILD_TIME ? ` · ${BUILD_TIME.slice(0, 19)}` : ''}
+      </p>
     </div>
   )
 }

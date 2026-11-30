@@ -1,57 +1,53 @@
 import { createServer } from 'node:http'
 import { mkdirSync } from 'node:fs'
-import { dirname } from 'node:path'
+import { dirname, join } from 'node:path'
 import { DatabaseSync } from 'node:sqlite'
 import { extractNullsOnly, loadParser } from './extract.mjs'
+import {
+  migrateSchema,
+  seedReference,
+  loadAnchorKey,
+  signHash,
+  verifyHash,
+} from './seedReference.mjs'
+import { matchFaq } from './faqMatch.mjs'
 
-const MAX_BODY = 2_000_000
+const MAX_BODY = 64_000
+const RATE_WINDOW_MS = 60_000
+const RATE_MAX = 120
+const REFERENCE_TABLES = new Set([
+  'districts',
+  'crops',
+  'perils',
+  'channels',
+  'timeline',
+  'timeline_rules',
+  'scripts',
+  'call_scripts',
+  'ready',
+  'ready_items',
+  'insurers',
+  'faqs',
+])
 
-export function seedDemoProfiles(db) {
-  const count = db.prepare('SELECT COUNT(*) AS n FROM profiles').get()
-  if (count.n > 0) return
-  const now = new Date().toISOString()
-  db.prepare(
-    `INSERT INTO profiles (id, name, mobile, policy_number, bank_branch, created_at)
-     VALUES (?, ?, ?, ?, ?, ?)`,
-  ).run('demo-farmer', 'डेमो डेटा — राजू पाटील', '9876543210', 'MH-WARDHA-1001', 'वर्धा', now)
-  db.prepare(
-    `INSERT INTO meta (key, value) VALUES ('active-profile', 'demo-farmer')`,
-  ).run()
+const rateMap = new Map()
+
+function allowRate(ip) {
+  const now = Date.now()
+  let row = rateMap.get(ip)
+  if (!row || now - row.start > RATE_WINDOW_MS) {
+    row = { start: now, n: 0 }
+    rateMap.set(ip, row)
+  }
+  row.n += 1
+  return row.n <= RATE_MAX
 }
 
 export function openDb(file) {
   mkdirSync(dirname(file), { recursive: true })
   const db = new DatabaseSync(file)
-  db.exec(`
-    CREATE TABLE IF NOT EXISTS profiles (
-      id TEXT PRIMARY KEY,
-      name TEXT NOT NULL,
-      mobile TEXT NOT NULL DEFAULT '',
-      policy_number TEXT,
-      bank_branch TEXT,
-      created_at TEXT NOT NULL
-    );
-    CREATE TABLE IF NOT EXISTS cases (
-      id TEXT PRIMARY KEY,
-      profile_id TEXT NOT NULL,
-      payload TEXT NOT NULL,
-      created_at TEXT NOT NULL
-    );
-    CREATE TABLE IF NOT EXISTS photos (
-      id TEXT PRIMARY KEY,
-      case_id TEXT NOT NULL,
-      sha256 TEXT NOT NULL,
-      captured_at TEXT NOT NULL,
-      mime TEXT NOT NULL,
-      bytes BLOB NOT NULL
-    );
-    CREATE TABLE IF NOT EXISTS meta (
-      key TEXT PRIMARY KEY,
-      value TEXT NOT NULL
-    );
-  `)
-  db.prepare(`DELETE FROM profiles WHERE id = 'operator-1'`).run()
-  seedDemoProfiles(db)
+  migrateSchema(db)
+  seedReference(db)
   return db
 }
 
@@ -92,30 +88,125 @@ function readBody(req) {
   })
 }
 
-function profileRow(row) {
-  if (!row) return undefined
-  return {
-    id: row.id,
-    name: row.name,
-    mobile: row.mobile,
-    policyNumber: row.policy_number ?? '',
-    bankBranch: row.bank_branch ?? '',
-  }
+function tableName(short) {
+  if (short === 'timeline') return 'timeline_rules'
+  if (short === 'scripts') return 'call_scripts'
+  if (short === 'ready') return 'ready_items'
+  return short
 }
 
-function validMobile(value) {
-  return value === '' || /^\d{10}$/.test(String(value))
+function listReference(db, table) {
+  const rows = db.prepare(`SELECT payload FROM ${table} ORDER BY id`).all()
+  return rows.map((r) => JSON.parse(r.payload))
 }
 
-export function createApp(db) {
+function allFaqs(db) {
+  return listReference(db, 'faqs')
+}
+
+export function createApp(db, opts = {}) {
+  const dataDir = opts.dataDir ?? dirname(db.filename ?? '')
+  const anchorKey = () => loadAnchorKey(dataDir)
   return createServer(async (req, res) => {
+    const ip = req.socket.remoteAddress ?? 'local'
+    if (!allowRate(ip)) {
+      send(res, 429, { error: 'rate-limit' })
+      return
+    }
     const url = new URL(req.url ?? '/', 'http://localhost')
     const path = url.pathname
     try {
       if (req.method === 'GET' && path === '/api/health') {
-        const profiles = db.prepare('SELECT COUNT(*) AS n FROM profiles').get()
-        const cases = db.prepare('SELECT COUNT(*) AS n FROM cases').get()
-        send(res, 200, { ok: true, store: 'sqlite', profiles: profiles.n, cases: cases.n })
+        const faqs = db.prepare('SELECT COUNT(*) AS n FROM faqs').get()
+        send(res, 200, { ok: true, store: 'reference', faqs: faqs.n })
+        return
+      }
+
+      const ref = path.match(/^\/api\/reference\/([a-z_]+)$/)
+      if (req.method === 'GET' && ref) {
+        const raw = ref[1]
+        if (!REFERENCE_TABLES.has(raw)) {
+          send(res, 404, { error: 'unknown-table' })
+          return
+        }
+        const table = tableName(raw)
+        if (!['faqs', 'districts', 'crops', 'perils', 'channels', 'timeline_rules', 'call_scripts', 'ready_items'].includes(table)) {
+          send(res, 200, [])
+          return
+        }
+        send(res, 200, listReference(db, table))
+        return
+      }
+
+      if (req.method === 'GET' && path === '/api/faq') {
+        const q = url.searchParams.get('q') ?? ''
+        const m = matchFaq(q, allFaqs(db))
+        if (!m) {
+          send(res, 200, { match: false })
+          return
+        }
+        send(res, 200, {
+          match: true,
+          confidence: m.confidence,
+          answer: m.faq,
+        })
+        return
+      }
+
+      if (req.method === 'POST' && path === '/api/voice/answer') {
+        const body = await readBody(req)
+        const text = String(body.text ?? '').slice(0, 500)
+        const lang = String(body.lang ?? 'mr-IN')
+        const m = matchFaq(text, allFaqs(db))
+        if (!m) {
+          send(res, 200, {
+            confidence: 0,
+            answer: null,
+            lang,
+            fallback: 'no-answer',
+          })
+          return
+        }
+        const f = m.faq
+        const answer =
+          lang.startsWith('en') ? f.answer_en ?? f.answer_mr : lang.startsWith('hi') ? f.answer_mr : f.answer_mr
+        send(res, 200, {
+          confidence: m.confidence,
+          answer,
+          sources: [{ url: f.source_url, verified_on: f.verified_on, name: f.source_name }],
+          lang,
+        })
+        return
+      }
+
+      if (req.method === 'POST' && path === '/api/anchor') {
+        const body = await readBody(req)
+        const hash = String(body.hash ?? '').toLowerCase()
+        if (!/^[a-f0-9]{64}$/.test(hash)) {
+          send(res, 400, { error: 'invalid-hash' })
+          return
+        }
+        const signedAt = new Date().toISOString()
+        const key = anchorKey()
+        const signature = signHash(key, hash, signedAt)
+        db.prepare(
+          `INSERT INTO anchors (hash, signed_at, signature) VALUES (?, ?, ?)
+           ON CONFLICT(hash) DO UPDATE SET signed_at = excluded.signed_at, signature = excluded.signature`,
+        ).run(hash, signedAt, signature)
+        send(res, 200, { hash, signedAt, signature })
+        return
+      }
+
+      if (req.method === 'GET' && path === '/api/anchor/verify') {
+        const hash = String(url.searchParams.get('hash') ?? '').toLowerCase()
+        const signature = String(url.searchParams.get('sig') ?? '')
+        const row = db.prepare('SELECT signed_at, signature FROM anchors WHERE hash = ?').get(hash)
+        if (!row) {
+          send(res, 404, { error: 'not-found' })
+          return
+        }
+        const ok = verifyHash(anchorKey(), hash, row.signed_at, signature || row.signature)
+        send(res, 200, { valid: ok, signedAt: row.signed_at })
         return
       }
 
@@ -138,150 +229,12 @@ export function createApp(db) {
         return
       }
 
-      if (req.method === 'GET' && path === '/api/profiles') {
-        const rows = db.prepare('SELECT * FROM profiles ORDER BY created_at').all()
-        send(res, 200, rows.map(profileRow))
-        return
-      }
-
-      const oneProfile = path.match(/^\/api\/profiles\/([^/]+)$/)
-      if (req.method === 'GET' && oneProfile) {
-        const row = db.prepare('SELECT * FROM profiles WHERE id = ?').get(oneProfile[1])
-        if (!row) {
-          send(res, 404, { error: 'profile-not-found' })
+      if (req.method === 'POST' && path === '/api/stt') {
+        if (!process.env.SARVAM_API_KEY) {
+          send(res, 501, { error: 'key-not-set' })
           return
         }
-        send(res, 200, profileRow(row))
-        return
-      }
-
-      if (req.method === 'PUT' && path === '/api/profiles') {
-        const body = await readBody(req)
-        const name = String(body.name ?? '').trim().slice(0, 80)
-        const mobile = String(body.mobile ?? '').replace(/\D/g, '').slice(0, 10)
-        if (!name || !validMobile(mobile)) {
-          send(res, 400, { error: 'invalid-profile' })
-          return
-        }
-        const id = String(body.id ?? crypto.randomUUID())
-        const now = new Date().toISOString()
-        db.prepare(
-          `INSERT INTO profiles (id, name, mobile, policy_number, bank_branch, created_at)
-           VALUES (?, ?, ?, ?, ?, ?)
-           ON CONFLICT(id) DO UPDATE SET
-             name = excluded.name,
-             mobile = excluded.mobile,
-             policy_number = excluded.policy_number,
-             bank_branch = excluded.bank_branch`,
-        ).run(
-          id,
-          name,
-          mobile,
-          String(body.policyNumber ?? '').slice(0, 40),
-          String(body.bankBranch ?? '').slice(0, 80),
-          now,
-        )
-        send(res, 200, profileRow(db.prepare('SELECT * FROM profiles WHERE id = ?').get(id)))
-        return
-      }
-
-      if (req.method === 'GET' && path === '/api/active-profile') {
-        const row = db.prepare(`SELECT value FROM meta WHERE key = 'active-profile'`).get()
-        send(res, 200, { id: row?.value ?? '' })
-        return
-      }
-
-      if (req.method === 'PUT' && path === '/api/active-profile') {
-        const body = await readBody(req)
-        const id = String(body.id ?? '')
-        if (id && !db.prepare('SELECT id FROM profiles WHERE id = ?').get(id)) {
-          send(res, 404, { error: 'profile-not-found' })
-          return
-        }
-        db.prepare(
-          `INSERT INTO meta (key, value) VALUES ('active-profile', ?)
-           ON CONFLICT(key) DO UPDATE SET value = excluded.value`,
-        ).run(id)
-        send(res, 200, { id })
-        return
-      }
-
-      if (req.method === 'GET' && path === '/api/cases') {
-        const profileId = url.searchParams.get('profileId') ?? ''
-        const rows = profileId
-          ? db
-              .prepare('SELECT payload FROM cases WHERE profile_id = ? ORDER BY created_at DESC')
-              .all(profileId)
-          : db.prepare('SELECT payload FROM cases ORDER BY created_at DESC').all()
-        send(res, 200, rows.map((row) => JSON.parse(row.payload)))
-        return
-      }
-
-      const oneCase = path.match(/^\/api\/cases\/([^/]+)$/)
-      if (oneCase && req.method === 'GET') {
-        const row = db.prepare('SELECT payload FROM cases WHERE id = ?').get(oneCase[1])
-        if (!row) {
-          send(res, 404, { error: 'case-not-found' })
-          return
-        }
-        send(res, 200, JSON.parse(row.payload))
-        return
-      }
-
-      if (oneCase && req.method === 'PUT') {
-        const body = await readBody(req)
-        if (!body.id || !body.profileId || !body.eventTimeIso) {
-          send(res, 400, { error: 'invalid-case' })
-          return
-        }
-        if (body.mobile && !validMobile(String(body.mobile))) {
-          send(res, 400, { error: 'invalid-mobile' })
-          return
-        }
-        if (body.ticket && !/^[A-Za-z0-9]{4,30}$/.test(String(body.ticket))) {
-          send(res, 400, { error: 'invalid-ticket' })
-          return
-        }
-        delete body.blob
-        delete body.gps
-        delete body.aadhaar
-        delete body.accountNumber
-        db.prepare(
-          `INSERT INTO cases (id, profile_id, payload, created_at)
-           VALUES (?, ?, ?, ?)
-           ON CONFLICT(id) DO UPDATE SET payload = excluded.payload, profile_id = excluded.profile_id`,
-        ).run(body.id, body.profileId, JSON.stringify(body), body.createdAt ?? new Date().toISOString())
-        send(res, 200, body)
-        return
-      }
-
-      const photos = path.match(/^\/api\/cases\/([^/]+)\/photos$/)
-      if (photos && req.method === 'POST') {
-        const body = await readBody(req)
-        if (!body.sha256 || !body.base64) {
-          send(res, 400, { error: 'invalid-photo' })
-          return
-        }
-        const id = String(body.id ?? crypto.randomUUID())
-        db.prepare(
-          `INSERT INTO photos (id, case_id, sha256, captured_at, mime, bytes)
-           VALUES (?, ?, ?, ?, ?, ?)`,
-        ).run(
-          id,
-          photos[1],
-          String(body.sha256),
-          String(body.capturedAt ?? new Date().toISOString()),
-          'image/jpeg',
-          Buffer.from(String(body.base64), 'base64'),
-        )
-        send(res, 200, { id, sha256: body.sha256 })
-        return
-      }
-
-      if (req.method === 'DELETE' && path === '/api/data') {
-        db.exec('DELETE FROM photos; DELETE FROM cases; DELETE FROM profiles; DELETE FROM meta;')
-        seedDemoProfiles(db)
-        send(res, 200, { ok: true })
+        send(res, 501, { error: 'not-implemented' })
         return
       }
 
@@ -298,11 +251,12 @@ function isMain() {
 }
 
 if (isMain()) {
-  const file = process.env.BIMABOL_DB || 'data/bimabol.sqlite'
+  const file = process.env.BIMABOL_DB || join(process.cwd(), 'data', 'bimabol.sqlite')
   const port = Number(process.env.PORT || 8787)
   const db = openDb(file)
-  const server = createApp(db)
+  const dataDir = dirname(file)
+  const server = createApp(db, { dataDir })
   server.listen(port, '0.0.0.0', () => {
-    console.log(`BimaBol API sqlite ${file} on ${port}`)
+    console.log(`BimaBol reference API ${file} on ${port}`)
   })
 }

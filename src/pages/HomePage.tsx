@@ -8,6 +8,7 @@ import {
   listAllCases,
   listCases,
   listProfiles,
+  phoneStore,
   setActiveProfileId,
   upsertProfile,
 } from '../db/database'
@@ -115,6 +116,23 @@ export function HomePage({ lang }: { lang: SpeechLang }) {
             />
           </div>
         )}
+      </section>
+
+      <section className="card flex flex-wrap gap-2">
+        <button
+          type="button"
+          className="btn"
+          onClick={() => void phoneStore.createDemoProfile().then(reload)}
+        >
+          {t(lang, 'demoCreate')}
+        </button>
+        <button
+          type="button"
+          className="btn"
+          onClick={() => void phoneStore.deleteDemoProfile().then(reload)}
+        >
+          {t(lang, 'demoDelete')}
+        </button>
       </section>
 
       <section className="card">
